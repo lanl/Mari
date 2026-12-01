@@ -44,6 +44,7 @@ set(CMAKE_AUTOMOC ON)
 set(headers 
   #GUI classes
   ${PROJECT_SOURCE_DIR}/Qt/include/mainwindow.h
+  ${PROJECT_SOURCE_DIR}/Qt/include/aboutmarihelpdialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/loadspectrumdialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/analyzedialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/calibratekeddialog.h
@@ -102,6 +103,7 @@ set(headers
 set(sources
   #GUI classes
   ${PROJECT_SOURCE_DIR}/Qt/src/mainwindow.cpp
+  ${PROJECT_SOURCE_DIR}/Qt/src/aboutmarihelpdialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/loadspectrumdialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/analyzedialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/calibratekeddialog.cpp

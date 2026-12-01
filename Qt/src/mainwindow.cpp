@@ -2362,11 +2362,11 @@ void MainWindow::create_actions()
   connect(newParamAct, &QAction::triggered, this, &MainWindow::new_parameter_set);
 
   editParamAct = new QAction(tr("&Edit"), this);
-  editParamAct->setStatusTip(tr("New Parameter Set"));
+  editParamAct->setStatusTip(tr("Edit Parameter Set"));
   connect(editParamAct, &QAction::triggered, this, &MainWindow::edit_parameter_set);
 
   deleteParamAct = new QAction(tr("&Delete"), this);
-  deleteParamAct->setStatusTip(tr("New Parameter Set"));
+  deleteParamAct->setStatusTip(tr("Delete Parameter Set"));
   connect(deleteParamAct, &QAction::triggered, this, &MainWindow::delete_parameter_set);
 
   calSpectrumAct = new QAction(tr("&Calibrate Spectrum"), this);
@@ -2380,6 +2380,14 @@ void MainWindow::create_actions()
   calXRFAct = new QAction(tr("&Calibrate XRF instrument"), this);
   calXRFAct->setStatusTip(tr("Calibrate the XRF instrument"));
   connect(calXRFAct, &QAction::triggered, this, &MainWindow::calibrate_XRF);
+  
+  aboutHelpAct = new QAction(tr("&About Mari"), this);
+  aboutHelpAct->setStatusTip(tr("About Mari"));
+  connect(aboutHelpAct, &QAction::triggered, this, &MainWindow::about_mari_help);
+
+  topicsHelpAct = new QAction(tr("&Topics Mari"), this);
+  topicsHelpAct->setStatusTip(tr("Topics Mari"));
+  connect(topicsHelpAct, &QAction::triggered, this, &MainWindow::topics_help);
 }
 
 void MainWindow::create_menus() 
@@ -2403,6 +2411,10 @@ void MainWindow::create_menus()
   calibrateMenu->addAction(calSpectrumAct);
   calibrateMenu->addAction(calKEDAct);
   calibrateMenu->addAction(calXRFAct);
+
+  helpMenu = menuBar()->addMenu(tr("&Help"));
+  helpMenu->addAction(aboutHelpAct);
+  helpMenu->addAction(topicsHelpAct);
 }
 
 
@@ -2452,6 +2464,19 @@ void MainWindow::calibrate_XRF()
   connect(dialog, &CalibrateXRFDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
   dialog->setAttribute(Qt::WA_DeleteOnClose);
   dialog->exec(); // Show modally
+}
+
+void MainWindow::about_mari_help() 
+{
+  KDevLogger::getInstance().logEvent("User selected Help | About Mari");
+  AboutMariHelpDialog* dialog = new AboutMariHelpDialog(this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec(); // Show modally
+}
+
+void MainWindow::topics_help() 
+{
+  KDevLogger::getInstance().logEvent("User selected Help | Topics");
 }
 
 void MainWindow::save_file() 

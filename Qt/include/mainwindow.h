@@ -50,6 +50,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "newparameterdialog.h"
 #include "editparameterdialog.h"
 #include "deleteparameterdialog.h"
+#include "aboutmarihelpdialog.h"
 #include "custommsgbox.h"
 //Project includes
 #include "kvkedplotstate.h"
@@ -206,6 +207,17 @@ private slots:
    * Slot for "calibrate XRF instrument" action
    **/
   void calibrate_XRF();
+
+  /**
+   * Slot for "About Mari" action in help menu
+   **/
+  void about_mari_help();
+
+  /**
+   * Slot for "Topics" action in help menu
+   **/
+  void topics_help();
+
 
   /**
    * Slot for "Save" action
@@ -575,6 +587,12 @@ private:
   QAction* calSpectrumAct;
   QAction* calKEDAct;
   QAction* calXRFAct;
+
+  //Help menu & options
+  QMenu*   helpMenu; 
+  QAction* aboutHelpAct;
+  QAction* topicsHelpAct;
+
 
   //Tab widget for main window. Has the Spectrum Viewer, Results Tabs
   QTabWidget* m_mainTabWidget;
