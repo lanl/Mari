@@ -239,16 +239,16 @@ private:
     //                p[8]*exp( -(E - T(KAtomicData::m_uKO23_energy))*(   E - T(KAtomicData::m_uKO23_energy))/(T(2.*0.315*0.315))) + 
     //                p[9]*exp( -(E - T(KAtomicData::m_uKP23_energy))*(   E - T(KAtomicData::m_uKP23_energy))/(T(2.*0.315*0.315)));
 
-    const T uPks =  p[0]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha1_width/1000.), T(0.315), T(KAtomicData::m_uKalpha1_energy)) + 
-                    p[1]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha2_width/1000.), T(0.315), T(KAtomicData::m_uKalpha2_energy)) + 
-                    p[2]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha3_width/1000.), T(0.315), T(KAtomicData::m_uKalpha3_energy)) + 
-                    p[3]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta1_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta1_energy)) + 
-                    p[4]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta2_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta2_energy)) + 
-                    p[5]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta3_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta3_energy)) + 
-                    p[6]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta4_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta4_energy)) + 
-                    p[7]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta5_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta5_energy)) + 
-                    p[8]*czosnyka_voigt(E, T(KAtomicData::m_uKO23_width/1000.),    T(0.315), T(KAtomicData::m_uKO23_energy)) + 
-                    p[9]*czosnyka_voigt(E, T(KAtomicData::m_uKP23_width/1000.),    T(0.315), T(KAtomicData::m_uKP23_energy));
+    const T uPks =  p[0]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha1_width/1000.), T(0.3), T(KAtomicData::m_uKalpha1_energy)) + 
+                    p[1]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha2_width/1000.), T(0.3), T(KAtomicData::m_uKalpha2_energy)) + 
+                    p[2]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha3_width/1000.), T(0.3), T(KAtomicData::m_uKalpha3_energy)) + 
+                    p[3]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta1_width/1000.),  T(0.3), T(KAtomicData::m_uKbeta1_energy)) + 
+                    p[4]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta2_width/1000.),  T(0.3), T(KAtomicData::m_uKbeta2_energy)) + 
+                    p[5]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta3_width/1000.),  T(0.3), T(KAtomicData::m_uKbeta3_energy)) + 
+                    p[6]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta4_width/1000.),  T(0.3), T(KAtomicData::m_uKbeta4_energy)) + 
+                    p[7]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta5_width/1000.),  T(0.3), T(KAtomicData::m_uKbeta5_energy)) + 
+                    p[8]*czosnyka_voigt(E, T(KAtomicData::m_uKO23_width/1000.),    T(0.3), T(KAtomicData::m_uKO23_energy)) + 
+                    p[9]*czosnyka_voigt(E, T(KAtomicData::m_uKP23_width/1000.),    T(0.3), T(KAtomicData::m_uKP23_energy));
 
     return uPks;
   }
@@ -273,16 +273,16 @@ private:
     //                 p[18]*exp( -(E - T(KAtomicData::m_puKO23_energy))*(   E - T(KAtomicData::m_puKO23_energy))/(T(2.*0.315*0.315))) + 
     //                 p[19]*exp( -(E - T(KAtomicData::m_puKP23_energy))*(   E - T(KAtomicData::m_puKP23_energy))/(T(2.*0.315*0.315)));
 
-    const T puPks =  p[10]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha1_width/1000.), T(0.315), T(KAtomicData::m_puKalpha1_energy)) + 
-                     p[11]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha2_width/1000.), T(0.315), T(KAtomicData::m_puKalpha2_energy)) + 
-                     p[12]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha3_width/1000.), T(0.315), T(KAtomicData::m_puKalpha3_energy)) + 
-                     p[13]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta1_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta1_energy)) + 
-                     p[14]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta2_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta2_energy)) + 
-                     p[15]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta3_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta3_energy)) + 
-                     p[16]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta4_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta4_energy)) + 
-                     p[17]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta5_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta5_energy)) + 
-                     p[18]*czosnyka_voigt(E, T(KAtomicData::m_puKO23_width/1000.),    T(0.315), T(KAtomicData::m_puKO23_energy)) + 
-                     p[19]*czosnyka_voigt(E, T(KAtomicData::m_puKP23_width/1000.),    T(0.315), T(KAtomicData::m_puKP23_energy));
+    const T puPks =  p[10]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha1_width/1000.), T(0.3), T(KAtomicData::m_puKalpha1_energy)) + 
+                     p[11]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha2_width/1000.), T(0.3), T(KAtomicData::m_puKalpha2_energy)) + 
+                     p[12]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha3_width/1000.), T(0.3), T(KAtomicData::m_puKalpha3_energy)) + 
+                     p[13]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta1_width/1000.),  T(0.3), T(KAtomicData::m_puKbeta1_energy)) + 
+                     p[14]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta2_width/1000.),  T(0.3), T(KAtomicData::m_puKbeta2_energy)) + 
+                     p[15]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta3_width/1000.),  T(0.3), T(KAtomicData::m_puKbeta3_energy)) + 
+                     p[16]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta4_width/1000.),  T(0.3), T(KAtomicData::m_puKbeta4_energy)) + 
+                     p[17]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta5_width/1000.),  T(0.3), T(KAtomicData::m_puKbeta5_energy)) + 
+                     p[18]*czosnyka_voigt(E, T(KAtomicData::m_puKO23_width/1000.),    T(0.3), T(KAtomicData::m_puKO23_energy)) + 
+                     p[19]*czosnyka_voigt(E, T(KAtomicData::m_puKP23_width/1000.),    T(0.3), T(KAtomicData::m_puKP23_energy));
 
     return puPks;
   }
@@ -296,17 +296,27 @@ private:
   {
     using ceres::exp;
 
-    const T npPks =  p[20]*exp( -(E - T(KAtomicData::m_npKalpha1_energy))*(E - T(KAtomicData::m_npKalpha1_energy))/(T(2.*0.315*0.315))) +
-                     p[21]*exp( -(E - T(KAtomicData::m_npKalpha2_energy))*(E - T(KAtomicData::m_npKalpha2_energy))/(T(2.*0.315*0.315))) +
-                     p[22]*exp( -(E - T(KAtomicData::m_npKalpha3_energy))*(E - T(KAtomicData::m_npKalpha3_energy))/(T(2.*0.315*0.315))) +
-                     p[23]*exp( -(E - T(KAtomicData::m_npKbeta1_energy))*( E - T(KAtomicData::m_npKbeta1_energy))/(T(2.*0.315*0.315))) +
-                     p[24]*exp( -(E - T(KAtomicData::m_npKbeta2_energy))*( E - T(KAtomicData::m_npKbeta2_energy))/(T(2.*0.315*0.315))) +
-                     p[25]*exp( -(E - T(KAtomicData::m_npKbeta3_energy))*( E - T(KAtomicData::m_npKbeta3_energy))/(T(2.*0.315*0.315))) + 
-                     p[26]*exp( -(E - T(KAtomicData::m_npKbeta4_energy))*( E - T(KAtomicData::m_npKbeta4_energy))/(T(2.*0.315*0.315))) + 
-                     p[27]*exp( -(E - T(KAtomicData::m_npKbeta5_energy))*( E - T(KAtomicData::m_npKbeta5_energy))/(T(2.*0.315*0.315))) +
-                     p[28]*exp( -(E - T(KAtomicData::m_npKO23_energy))*(   E - T(KAtomicData::m_npKO23_energy))/(T(2.*0.315*0.315))) + 
-                     p[29]*exp( -(E - T(KAtomicData::m_npKP23_energy))*(   E - T(KAtomicData::m_npKP23_energy))/(T(2.*0.315*0.315)));
+    //const T npPks =  p[20]*exp( -(E - T(KAtomicData::m_npKalpha1_energy))*(E - T(KAtomicData::m_npKalpha1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[21]*exp( -(E - T(KAtomicData::m_npKalpha2_energy))*(E - T(KAtomicData::m_npKalpha2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[22]*exp( -(E - T(KAtomicData::m_npKalpha3_energy))*(E - T(KAtomicData::m_npKalpha3_energy))/(T(2.*0.315*0.315))) +
+    //                 p[23]*exp( -(E - T(KAtomicData::m_npKbeta1_energy))*( E - T(KAtomicData::m_npKbeta1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[24]*exp( -(E - T(KAtomicData::m_npKbeta2_energy))*( E - T(KAtomicData::m_npKbeta2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[25]*exp( -(E - T(KAtomicData::m_npKbeta3_energy))*( E - T(KAtomicData::m_npKbeta3_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[26]*exp( -(E - T(KAtomicData::m_npKbeta4_energy))*( E - T(KAtomicData::m_npKbeta4_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[27]*exp( -(E - T(KAtomicData::m_npKbeta5_energy))*( E - T(KAtomicData::m_npKbeta5_energy))/(T(2.*0.315*0.315))) +
+    //                 p[28]*exp( -(E - T(KAtomicData::m_npKO23_energy))*(   E - T(KAtomicData::m_npKO23_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[29]*exp( -(E - T(KAtomicData::m_npKP23_energy))*(   E - T(KAtomicData::m_npKP23_energy))/(T(2.*0.315*0.315)));
 
+    const T npPks =  p[20]*czosnyka_voigt(E, T(KAtomicData::m_npKalpha1_width/1000.), T(0.3), T(KAtomicData::m_npKalpha1_energy)) + 
+                     p[21]*czosnyka_voigt(E, T(KAtomicData::m_npKalpha2_width/1000.), T(0.3), T(KAtomicData::m_npKalpha2_energy)) + 
+                     p[22]*czosnyka_voigt(E, T(KAtomicData::m_npKalpha3_width/1000.), T(0.3), T(KAtomicData::m_npKalpha3_energy)) + 
+                     p[23]*czosnyka_voigt(E, T(KAtomicData::m_npKbeta1_width/1000.),  T(0.3), T(KAtomicData::m_npKbeta1_energy)) + 
+                     p[24]*czosnyka_voigt(E, T(KAtomicData::m_npKbeta2_width/1000.),  T(0.3), T(KAtomicData::m_npKbeta2_energy)) + 
+                     p[25]*czosnyka_voigt(E, T(KAtomicData::m_npKbeta3_width/1000.),  T(0.3), T(KAtomicData::m_npKbeta3_energy)) + 
+                     p[26]*czosnyka_voigt(E, T(KAtomicData::m_npKbeta4_width/1000.),  T(0.3), T(KAtomicData::m_npKbeta4_energy)) + 
+                     p[27]*czosnyka_voigt(E, T(KAtomicData::m_npKbeta5_width/1000.),  T(0.3), T(KAtomicData::m_npKbeta5_energy)) + 
+                     p[28]*czosnyka_voigt(E, T(KAtomicData::m_npKO23_width/1000.),    T(0.3), T(KAtomicData::m_npKO23_energy)) + 
+                     p[29]*czosnyka_voigt(E, T(KAtomicData::m_npKP23_width/1000.),    T(0.3), T(KAtomicData::m_npKP23_energy));
     return npPks;
   }
 
@@ -319,17 +329,27 @@ private:
   {
     using ceres::exp;
 
-    const T amPks =  p[30]*exp( -(E - T(KAtomicData::m_amKalpha1_energy))*(E - T(KAtomicData::m_amKalpha1_energy))/(T(2.*0.315*0.315))) +
-                     p[31]*exp( -(E - T(KAtomicData::m_amKalpha2_energy))*(E - T(KAtomicData::m_amKalpha2_energy))/(T(2.*0.315*0.315))) +
-                     p[32]*exp( -(E - T(KAtomicData::m_amKalpha3_energy))*(E - T(KAtomicData::m_amKalpha3_energy))/(T(2.*0.315*0.315))) +
-                     p[33]*exp( -(E - T(KAtomicData::m_amKbeta1_energy))*( E - T(KAtomicData::m_amKbeta1_energy))/(T(2.*0.315*0.315))) +
-                     p[34]*exp( -(E - T(KAtomicData::m_amKbeta2_energy))*( E - T(KAtomicData::m_amKbeta2_energy))/(T(2.*0.315*0.315))) +
-                     p[35]*exp( -(E - T(KAtomicData::m_amKbeta3_energy))*( E - T(KAtomicData::m_amKbeta3_energy))/(T(2.*0.315*0.315))) + 
-                     p[36]*exp( -(E - T(KAtomicData::m_amKbeta4_energy))*( E - T(KAtomicData::m_amKbeta4_energy))/(T(2.*0.315*0.315))) + 
-                     p[37]*exp( -(E - T(KAtomicData::m_amKbeta5_energy))*( E - T(KAtomicData::m_amKbeta5_energy))/(T(2.*0.315*0.315))) +
-                     p[38]*exp( -(E - T(KAtomicData::m_amKO23_energy))*(   E - T(KAtomicData::m_amKO23_energy))/(T(2.*0.315*0.315))) + 
-                     p[39]*exp( -(E - T(KAtomicData::m_amKP23_energy))*(   E - T(KAtomicData::m_amKP23_energy))/(T(2.*0.315*0.315)));
+    //const T amPks =  p[30]*exp( -(E - T(KAtomicData::m_amKalpha1_energy))*(E - T(KAtomicData::m_amKalpha1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[31]*exp( -(E - T(KAtomicData::m_amKalpha2_energy))*(E - T(KAtomicData::m_amKalpha2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[32]*exp( -(E - T(KAtomicData::m_amKalpha3_energy))*(E - T(KAtomicData::m_amKalpha3_energy))/(T(2.*0.315*0.315))) +
+    //                 p[33]*exp( -(E - T(KAtomicData::m_amKbeta1_energy))*( E - T(KAtomicData::m_amKbeta1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[34]*exp( -(E - T(KAtomicData::m_amKbeta2_energy))*( E - T(KAtomicData::m_amKbeta2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[35]*exp( -(E - T(KAtomicData::m_amKbeta3_energy))*( E - T(KAtomicData::m_amKbeta3_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[36]*exp( -(E - T(KAtomicData::m_amKbeta4_energy))*( E - T(KAtomicData::m_amKbeta4_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[37]*exp( -(E - T(KAtomicData::m_amKbeta5_energy))*( E - T(KAtomicData::m_amKbeta5_energy))/(T(2.*0.315*0.315))) +
+    //                 p[38]*exp( -(E - T(KAtomicData::m_amKO23_energy))*(   E - T(KAtomicData::m_amKO23_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[39]*exp( -(E - T(KAtomicData::m_amKP23_energy))*(   E - T(KAtomicData::m_amKP23_energy))/(T(2.*0.315*0.315)));
 
+    const T amPks =  p[30]*czosnyka_voigt(E, T(KAtomicData::m_amKalpha1_width/1000.), T(0.3), T(KAtomicData::m_amKalpha1_energy)) + 
+                     p[31]*czosnyka_voigt(E, T(KAtomicData::m_amKalpha2_width/1000.), T(0.3), T(KAtomicData::m_amKalpha2_energy)) + 
+                     p[32]*czosnyka_voigt(E, T(KAtomicData::m_amKalpha3_width/1000.), T(0.3), T(KAtomicData::m_amKalpha3_energy)) + 
+                     p[33]*czosnyka_voigt(E, T(KAtomicData::m_amKbeta1_width/1000.),  T(0.3), T(KAtomicData::m_amKbeta1_energy)) + 
+                     p[34]*czosnyka_voigt(E, T(KAtomicData::m_amKbeta2_width/1000.),  T(0.3), T(KAtomicData::m_amKbeta2_energy)) + 
+                     p[35]*czosnyka_voigt(E, T(KAtomicData::m_amKbeta3_width/1000.),  T(0.3), T(KAtomicData::m_amKbeta3_energy)) + 
+                     p[36]*czosnyka_voigt(E, T(KAtomicData::m_amKbeta4_width/1000.),  T(0.3), T(KAtomicData::m_amKbeta4_energy)) + 
+                     p[37]*czosnyka_voigt(E, T(KAtomicData::m_amKbeta5_width/1000.),  T(0.3), T(KAtomicData::m_amKbeta5_energy)) + 
+                     p[38]*czosnyka_voigt(E, T(KAtomicData::m_amKO23_width/1000.),    T(0.3), T(KAtomicData::m_amKO23_energy)) + 
+                     p[39]*czosnyka_voigt(E, T(KAtomicData::m_amKP23_width/1000.),    T(0.3), T(KAtomicData::m_amKP23_energy));
     return amPks;
   }
 
@@ -342,17 +362,27 @@ private:
   {
     using ceres::exp;
 
-    const T cmPks =  p[40]*exp( -(E - T(KAtomicData::m_cmKalpha1_energy))*(E - T(KAtomicData::m_cmKalpha1_energy))/(T(2.*0.315*0.315))) +
-                     p[41]*exp( -(E - T(KAtomicData::m_cmKalpha2_energy))*(E - T(KAtomicData::m_cmKalpha2_energy))/(T(2.*0.315*0.315))) +
-                     p[42]*exp( -(E - T(KAtomicData::m_cmKalpha3_energy))*(E - T(KAtomicData::m_cmKalpha3_energy))/(T(2.*0.315*0.315))) +
-                     p[43]*exp( -(E - T(KAtomicData::m_cmKbeta1_energy))*( E - T(KAtomicData::m_cmKbeta1_energy))/(T(2.*0.315*0.315))) +
-                     p[44]*exp( -(E - T(KAtomicData::m_cmKbeta2_energy))*( E - T(KAtomicData::m_cmKbeta2_energy))/(T(2.*0.315*0.315))) +
-                     p[45]*exp( -(E - T(KAtomicData::m_cmKbeta3_energy))*( E - T(KAtomicData::m_cmKbeta3_energy))/(T(2.*0.315*0.315))) + 
-                     p[46]*exp( -(E - T(KAtomicData::m_cmKbeta4_energy))*( E - T(KAtomicData::m_cmKbeta4_energy))/(T(2.*0.315*0.315))) + 
-                     p[47]*exp( -(E - T(KAtomicData::m_cmKbeta5_energy))*( E - T(KAtomicData::m_cmKbeta5_energy))/(T(2.*0.315*0.315))) +
-                     p[48]*exp( -(E - T(KAtomicData::m_cmKO23_energy))*(   E - T(KAtomicData::m_cmKO23_energy))/(T(2.*0.315*0.315))) + 
-                     p[49]*exp( -(E - T(KAtomicData::m_cmKP23_energy))*(   E - T(KAtomicData::m_cmKP23_energy))/(T(2.*0.315*0.315)));
+    //const T cmPks =  p[40]*exp( -(E - T(KAtomicData::m_cmKalpha1_energy))*(E - T(KAtomicData::m_cmKalpha1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[41]*exp( -(E - T(KAtomicData::m_cmKalpha2_energy))*(E - T(KAtomicData::m_cmKalpha2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[42]*exp( -(E - T(KAtomicData::m_cmKalpha3_energy))*(E - T(KAtomicData::m_cmKalpha3_energy))/(T(2.*0.315*0.315))) +
+    //                 p[43]*exp( -(E - T(KAtomicData::m_cmKbeta1_energy))*( E - T(KAtomicData::m_cmKbeta1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[44]*exp( -(E - T(KAtomicData::m_cmKbeta2_energy))*( E - T(KAtomicData::m_cmKbeta2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[45]*exp( -(E - T(KAtomicData::m_cmKbeta3_energy))*( E - T(KAtomicData::m_cmKbeta3_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[46]*exp( -(E - T(KAtomicData::m_cmKbeta4_energy))*( E - T(KAtomicData::m_cmKbeta4_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[47]*exp( -(E - T(KAtomicData::m_cmKbeta5_energy))*( E - T(KAtomicData::m_cmKbeta5_energy))/(T(2.*0.315*0.315))) +
+    //                 p[48]*exp( -(E - T(KAtomicData::m_cmKO23_energy))*(   E - T(KAtomicData::m_cmKO23_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[49]*exp( -(E - T(KAtomicData::m_cmKP23_energy))*(   E - T(KAtomicData::m_cmKP23_energy))/(T(2.*0.315*0.315)));
 
+    const T cmPks =  p[40]*czosnyka_voigt(E, T(KAtomicData::m_cmKalpha1_width/1000.), T(0.3), T(KAtomicData::m_cmKalpha1_energy)) + 
+                     p[41]*czosnyka_voigt(E, T(KAtomicData::m_cmKalpha2_width/1000.), T(0.3), T(KAtomicData::m_cmKalpha2_energy)) + 
+                     p[42]*czosnyka_voigt(E, T(KAtomicData::m_cmKalpha3_width/1000.), T(0.3), T(KAtomicData::m_cmKalpha3_energy)) + 
+                     p[43]*czosnyka_voigt(E, T(KAtomicData::m_cmKbeta1_width/1000.),  T(0.3), T(KAtomicData::m_cmKbeta1_energy)) + 
+                     p[44]*czosnyka_voigt(E, T(KAtomicData::m_cmKbeta2_width/1000.),  T(0.3), T(KAtomicData::m_cmKbeta2_energy)) + 
+                     p[45]*czosnyka_voigt(E, T(KAtomicData::m_cmKbeta3_width/1000.),  T(0.3), T(KAtomicData::m_cmKbeta3_energy)) + 
+                     p[46]*czosnyka_voigt(E, T(KAtomicData::m_cmKbeta4_width/1000.),  T(0.3), T(KAtomicData::m_cmKbeta4_energy)) + 
+                     p[47]*czosnyka_voigt(E, T(KAtomicData::m_cmKbeta5_width/1000.),  T(0.3), T(KAtomicData::m_cmKbeta5_energy)) + 
+                     p[48]*czosnyka_voigt(E, T(KAtomicData::m_cmKO23_width/1000.),    T(0.3), T(KAtomicData::m_cmKO23_energy)) + 
+                     p[49]*czosnyka_voigt(E, T(KAtomicData::m_cmKP23_width/1000.),    T(0.3), T(KAtomicData::m_cmKP23_energy));
     return cmPks;
   }
 
@@ -363,18 +393,20 @@ private:
   static T bremm_cont_impl(const T& E,
                            const T* const p)
   {
-    const double b3  =  4.312;
-    const double b4  =  348.879;
-    const double b5  = -27.491;
-    const double b6  =  275.427;
-    const double b7  = -28.125;
-    const double b8  =  1419.462;
-    const double b9  =  111.853;
-    const double b10 =  644.646;
-    const double b11 =  2352.294;
-    const double b12 =  2725.173;
-    const double b13 =  3448.158;
-    const double b14 =  11.291;
+    const parameter_data::KParameterData& constants = 
+          KFileManager::getInstance().m_workingParameterSet;
+    const double b3  = constants.m_backScattb3;
+    const double b4  = constants.m_backScattb4;
+    const double b5  = constants.m_backScattb5;
+    const double b6  = constants.m_backScattb6;
+    const double b7  = constants.m_backScattb7;
+    const double b8  = constants.m_backScattb8;
+    const double b9  = constants.m_backScattb9;
+    const double b10 = constants.m_backScattb10;
+    const double b11 = constants.m_backScattb11;
+    const double b12 = constants.m_backScattb12;
+    const double b13 = constants.m_backScattb13;
+    const double b14 = constants.m_backScattb14;
 
     using ceres::cosh;
     using ceres::pow;
