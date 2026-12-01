@@ -228,16 +228,27 @@ private:
   {
     using ceres::exp;
 
-    const T uPks =  p[0]*exp( -(E - T(KAtomicData::m_uKalpha1_energy))*(E - T(KAtomicData::m_uKalpha1_energy))/(T(2.*0.315*0.315))) +
-                    p[1]*exp( -(E - T(KAtomicData::m_uKalpha2_energy))*(E - T(KAtomicData::m_uKalpha2_energy))/(T(2.*0.315*0.315))) +
-                    p[2]*exp( -(E - T(KAtomicData::m_uKalpha3_energy))*(E - T(KAtomicData::m_uKalpha3_energy))/(T(2.*0.315*0.315))) +
-                    p[3]*exp( -(E - T(KAtomicData::m_uKbeta1_energy))*( E - T(KAtomicData::m_uKbeta1_energy))/(T(2.*0.315*0.315))) +
-                    p[4]*exp( -(E - T(KAtomicData::m_uKbeta2_energy))*( E - T(KAtomicData::m_uKbeta2_energy))/(T(2.*0.315*0.315))) +
-                    p[5]*exp( -(E - T(KAtomicData::m_uKbeta3_energy))*( E - T(KAtomicData::m_uKbeta3_energy))/(T(2.*0.315*0.315))) + 
-                    p[6]*exp( -(E - T(KAtomicData::m_uKbeta4_energy))*( E - T(KAtomicData::m_uKbeta4_energy))/(T(2.*0.315*0.315))) + 
-                    p[7]*exp( -(E - T(KAtomicData::m_uKbeta5_energy))*( E - T(KAtomicData::m_uKbeta5_energy))/(T(2.*0.315*0.315))) +
-                    p[8]*exp( -(E - T(KAtomicData::m_uKO23_energy))*(   E - T(KAtomicData::m_uKO23_energy))/(T(2.*0.315*0.315))) + 
-                    p[9]*exp( -(E - T(KAtomicData::m_uKP23_energy))*(   E - T(KAtomicData::m_uKP23_energy))/(T(2.*0.315*0.315)));
+    //const T uPks =  p[0]*exp( -(E - T(KAtomicData::m_uKalpha1_energy))*(E - T(KAtomicData::m_uKalpha1_energy))/(T(2.*0.315*0.315))) +
+    //                p[1]*exp( -(E - T(KAtomicData::m_uKalpha2_energy))*(E - T(KAtomicData::m_uKalpha2_energy))/(T(2.*0.315*0.315))) +
+    //                p[2]*exp( -(E - T(KAtomicData::m_uKalpha3_energy))*(E - T(KAtomicData::m_uKalpha3_energy))/(T(2.*0.315*0.315))) +
+    //                p[3]*exp( -(E - T(KAtomicData::m_uKbeta1_energy))*( E - T(KAtomicData::m_uKbeta1_energy))/(T(2.*0.315*0.315))) +
+    //                p[4]*exp( -(E - T(KAtomicData::m_uKbeta2_energy))*( E - T(KAtomicData::m_uKbeta2_energy))/(T(2.*0.315*0.315))) +
+    //                p[5]*exp( -(E - T(KAtomicData::m_uKbeta3_energy))*( E - T(KAtomicData::m_uKbeta3_energy))/(T(2.*0.315*0.315))) + 
+    //                p[6]*exp( -(E - T(KAtomicData::m_uKbeta4_energy))*( E - T(KAtomicData::m_uKbeta4_energy))/(T(2.*0.315*0.315))) + 
+    //                p[7]*exp( -(E - T(KAtomicData::m_uKbeta5_energy))*( E - T(KAtomicData::m_uKbeta5_energy))/(T(2.*0.315*0.315))) +
+    //                p[8]*exp( -(E - T(KAtomicData::m_uKO23_energy))*(   E - T(KAtomicData::m_uKO23_energy))/(T(2.*0.315*0.315))) + 
+    //                p[9]*exp( -(E - T(KAtomicData::m_uKP23_energy))*(   E - T(KAtomicData::m_uKP23_energy))/(T(2.*0.315*0.315)));
+
+    const T uPks =  p[0]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha1_width/1000.), T(0.315), T(KAtomicData::m_uKalpha1_energy)) + 
+                    p[1]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha2_width/1000.), T(0.315), T(KAtomicData::m_uKalpha2_energy)) + 
+                    p[2]*czosnyka_voigt(E, T(KAtomicData::m_uKalpha3_width/1000.), T(0.315), T(KAtomicData::m_uKalpha3_energy)) + 
+                    p[3]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta1_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta1_energy)) + 
+                    p[4]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta2_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta2_energy)) + 
+                    p[5]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta3_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta3_energy)) + 
+                    p[6]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta4_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta4_energy)) + 
+                    p[7]*czosnyka_voigt(E, T(KAtomicData::m_uKbeta5_width/1000.),  T(0.315), T(KAtomicData::m_uKbeta5_energy)) + 
+                    p[8]*czosnyka_voigt(E, T(KAtomicData::m_uKO23_width/1000.),    T(0.315), T(KAtomicData::m_uKO23_energy)) + 
+                    p[9]*czosnyka_voigt(E, T(KAtomicData::m_uKP23_width/1000.),    T(0.315), T(KAtomicData::m_uKP23_energy));
 
     return uPks;
   }
@@ -251,16 +262,27 @@ private:
   {
     using ceres::exp;
 
-    const T puPks =  p[10]*exp( -(E - T(KAtomicData::m_puKalpha1_energy))*(E - T(KAtomicData::m_puKalpha1_energy))/(T(2.*0.315*0.315))) +
-                     p[11]*exp( -(E - T(KAtomicData::m_puKalpha2_energy))*(E - T(KAtomicData::m_puKalpha2_energy))/(T(2.*0.315*0.315))) +
-                     p[12]*exp( -(E - T(KAtomicData::m_puKalpha3_energy))*(E - T(KAtomicData::m_puKalpha3_energy))/(T(2.*0.315*0.315))) +
-                     p[13]*exp( -(E - T(KAtomicData::m_puKbeta1_energy))*( E - T(KAtomicData::m_puKbeta1_energy))/(T(2.*0.315*0.315))) +
-                     p[14]*exp( -(E - T(KAtomicData::m_puKbeta2_energy))*( E - T(KAtomicData::m_puKbeta2_energy))/(T(2.*0.315*0.315))) +
-                     p[15]*exp( -(E - T(KAtomicData::m_puKbeta3_energy))*( E - T(KAtomicData::m_puKbeta3_energy))/(T(2.*0.315*0.315))) + 
-                     p[16]*exp( -(E - T(KAtomicData::m_puKbeta4_energy))*( E - T(KAtomicData::m_puKbeta4_energy))/(T(2.*0.315*0.315))) + 
-                     p[17]*exp( -(E - T(KAtomicData::m_puKbeta5_energy))*( E - T(KAtomicData::m_puKbeta5_energy))/(T(2.*0.315*0.315))) +
-                     p[18]*exp( -(E - T(KAtomicData::m_puKO23_energy))*(   E - T(KAtomicData::m_puKO23_energy))/(T(2.*0.315*0.315))) + 
-                     p[19]*exp( -(E - T(KAtomicData::m_puKP23_energy))*(   E - T(KAtomicData::m_puKP23_energy))/(T(2.*0.315*0.315)));
+    //const T puPks =  p[10]*exp( -(E - T(KAtomicData::m_puKalpha1_energy))*(E - T(KAtomicData::m_puKalpha1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[11]*exp( -(E - T(KAtomicData::m_puKalpha2_energy))*(E - T(KAtomicData::m_puKalpha2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[12]*exp( -(E - T(KAtomicData::m_puKalpha3_energy))*(E - T(KAtomicData::m_puKalpha3_energy))/(T(2.*0.315*0.315))) +
+    //                 p[13]*exp( -(E - T(KAtomicData::m_puKbeta1_energy))*( E - T(KAtomicData::m_puKbeta1_energy))/(T(2.*0.315*0.315))) +
+    //                 p[14]*exp( -(E - T(KAtomicData::m_puKbeta2_energy))*( E - T(KAtomicData::m_puKbeta2_energy))/(T(2.*0.315*0.315))) +
+    //                 p[15]*exp( -(E - T(KAtomicData::m_puKbeta3_energy))*( E - T(KAtomicData::m_puKbeta3_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[16]*exp( -(E - T(KAtomicData::m_puKbeta4_energy))*( E - T(KAtomicData::m_puKbeta4_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[17]*exp( -(E - T(KAtomicData::m_puKbeta5_energy))*( E - T(KAtomicData::m_puKbeta5_energy))/(T(2.*0.315*0.315))) +
+    //                 p[18]*exp( -(E - T(KAtomicData::m_puKO23_energy))*(   E - T(KAtomicData::m_puKO23_energy))/(T(2.*0.315*0.315))) + 
+    //                 p[19]*exp( -(E - T(KAtomicData::m_puKP23_energy))*(   E - T(KAtomicData::m_puKP23_energy))/(T(2.*0.315*0.315)));
+
+    const T puPks =  p[10]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha1_width/1000.), T(0.315), T(KAtomicData::m_puKalpha1_energy)) + 
+                     p[11]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha2_width/1000.), T(0.315), T(KAtomicData::m_puKalpha2_energy)) + 
+                     p[12]*czosnyka_voigt(E, T(KAtomicData::m_puKalpha3_width/1000.), T(0.315), T(KAtomicData::m_puKalpha3_energy)) + 
+                     p[13]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta1_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta1_energy)) + 
+                     p[14]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta2_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta2_energy)) + 
+                     p[15]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta3_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta3_energy)) + 
+                     p[16]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta4_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta4_energy)) + 
+                     p[17]*czosnyka_voigt(E, T(KAtomicData::m_puKbeta5_width/1000.),  T(0.315), T(KAtomicData::m_puKbeta5_energy)) + 
+                     p[18]*czosnyka_voigt(E, T(KAtomicData::m_puKO23_width/1000.),    T(0.315), T(KAtomicData::m_puKO23_energy)) + 
+                     p[19]*czosnyka_voigt(E, T(KAtomicData::m_puKP23_width/1000.),    T(0.315), T(KAtomicData::m_puKP23_energy));
 
     return puPks;
   }
@@ -520,6 +542,49 @@ private:
             am_xray_impl<T>(E, p) + 
             cm_xray_impl<T>(E, p) + 
             bremm_cont_impl<T>(E, p);
+  }
+
+
+  // -----------------------------------------------------------------------
+  //  Czosnyka approximation to Voigt. 
+  // -----------------------------------------------------------------------
+  template <typename T>
+  static T czosnyka_voigt(const T& a_energy, 
+                          const T& a_lambda, 
+                          const T& a_sigma,
+                          const T& a_mu)
+  {
+    //default czosnyka parameters
+    const T ka1 =  T(0.);
+    const T la1 =  T(0.);
+    const T ma1 =  T(1.32272);
+    const T na1 =  T(0.081905);
+    const T ka2 =  T(1.09148);
+    const T la2 =  T(0.090227);
+    const T ma2 =  T(1.29081);
+    const T na2 =  T(0.0093116);
+    const T ka3 =  T(2.30556);
+    const T la3 =  T(0.0035776);
+    const T ma3 =  T(1.17417);
+    const T na3 = -T(0.0116099);
+
+    //non-indexed common parameters
+    const T a = a_lambda/(T(2.0) * a_sigma);
+    const T v = (a_energy - a_mu)/a_sigma;
+
+    const T voigt =  (T(2.0) * a_lambda)/(a * a_sigma) *
+        ( 
+           ( (ka1*la1 + na1*(a + ma1))*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(2.0) * ka1 * la1 * v * v)/
+           ( (ka1*ka1 + (a + ma1)*(a + ma1) + v*v)*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(4.0)*ka1*ka1*v*v ) +  
+
+           ( (ka2*la2 + na2*(a + ma2))*(ka2*ka2 + (a + ma2)*(a + ma2) + v*v) - T(2.0) * ka2 * la2 * v * v)/
+           ( (ka2*ka2 + (a + ma2)*(a + ma2) + v*v)*(ka2*ka2 + (a + ma2)*(a + ma2) + v*v) - T(4.0)*ka2*ka2*v*v ) + 
+
+           ( (ka3*la3 + na3*(a + ma3))*(ka3*ka3 + (a + ma3)*(a + ma3) + v*v) - T(2.0) * ka3 * la3 * v * v)/
+           ( (ka3*ka3 + (a + ma3)*(a + ma3) + v*v)*(ka3*ka3 + (a + ma3)*(a + ma3) + v*v) - T(4.0)*ka3*ka3*v*v )
+        );
+
+    return voigt;
   }
 
   const double x_;  //x values (Energies in keV)

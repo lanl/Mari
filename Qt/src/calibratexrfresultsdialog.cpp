@@ -976,8 +976,6 @@ void CalibrateXRFResultsDialog::on_stepNorm_button_clicked()
   <li> <b>Decreasing</b> The solver is settling into a solution.</li>
   <li> <b>Very small </b> Further parameter updates are negligible.</li>
   </ul>
-
-  <p>See User's Manual for a more detailed description.</p>
   )";
 
   CustomMsgBox msgBox(message);
