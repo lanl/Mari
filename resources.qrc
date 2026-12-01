@@ -3,5 +3,6 @@
     </qresource>
     <qresource prefix="/images">
         <file>Mari.png</file>
+        <file>Mari_m.png</file>
     </qresource>
 </RCC>

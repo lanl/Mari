@@ -57,7 +57,7 @@ CalibrateXRFDialog::CalibrateXRFDialog(QWidget *parent)
   //Horizontal layout for KED/XRF label
   QHBoxLayout* XRFLabelHLayout = new QHBoxLayout();
   QLabel* xrfLabel = new QLabel();
-  xrfLabel->setText("Choose a Calibration (Reference) Spectrum:");
+  xrfLabel->setText("Choose a reference (blank) spectrum:");
   xrfLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
   XRFLabelHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   XRFLabelHLayout->addWidget(xrfLabel);

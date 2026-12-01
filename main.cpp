@@ -115,7 +115,7 @@ int main(int argc, char *argv[])
 
   MainWindow w;
   w.setObjectName("mainwindow");
-  w.setWindowIcon(QIcon(":/images/Kanji.png")); //program logo
+  w.setWindowIcon(QIcon(":/images/Mari_m.png")); //program logo
   w.resize(1200, 700);
   w.setStyleSheet("QMainWindow {background-color: white}");
 

@@ -853,8 +853,7 @@ void CalibrateXRFResultsDialog::on_initCost_button_clicked()
                          "<p><b>Large drop:</b> Confirms the initial guesses were highly inaccurate but the solver successfully "
                          "navigated to a far superior configuration. </p>"
                          "<p><b>Small drop:</b> Signals either an already optimal starting point, a completely frozen/constrained system, "
-                         "or a solver stuck instantly in a local trap.</p>"
-                         "<p>See User's Manual for a more detailed description.</p>"));
+                         "or a solver stuck instantly in a local trap.</p>"));
   int ret = msgBox.exec();
 }
 
@@ -867,8 +866,7 @@ void CalibrateXRFResultsDialog::on_finalCost_button_clicked()
                          "<p><b>Large drop:</b> Confirms the initial guesses were highly inaccurate but the solver successfully "
                          "navigated to a far superior configuration. </p>"
                          "<p><b>Small drop:</b> Signals either an already optimal starting point, a completely frozen/constrained system, "
-                         "or a solver stuck instantly in a local trap.</p>"
-                         "<p>See User's Manual for a more detailed description.</p>"));
+                         "or a solver stuck instantly in a local trap.</p>"));
 
 
   int ret = msgBox.exec();
@@ -877,8 +875,7 @@ void CalibrateXRFResultsDialog::on_finalCost_button_clicked()
 void CalibrateXRFResultsDialog::on_stepSuccess_button_clicked()
 {
   CustomMsgBox msgBox(tr("<p><b>Success of the last recorded iteration</b></p>"
-                         "<p>May be a failed or rejected trial step, depending on why Ceres terminated</p>"
-                         "<p>See User's Manual for a more detailed description.</p>"));
+                         "<p>May be a failed or rejected trial step, depending on why Ceres terminated</p>"));
 
   int ret = msgBox.exec();
 }
@@ -917,14 +914,13 @@ void CalibrateXRFResultsDialog::on_chiSq_button_clicked()
     &nu; = N &minus; M = Degrees of Freedom (DoF)
 
   <ul>
-  <li> <b>&chi;<sup>2</sup> &asymp; 1.0 Ideal Fit. </b> The residual errors match your expected measurement noise perfectly.</li>
+  <li> <b>&chi;<sup>2</sup> &asymp; 1.0 Ideal Fit. </b> The residual errors match the expected measurement noise.</li>
   <li> <b>&chi;<sup>2</sup> &#8811; 1.0 Underfitting or Underestimated Noise. </b>The model fails to capture the data variance, 
   or the data is very noisy.</li>
   <li> <b>&chi;<sup>2</sup> &#8810; 1.0 Overfitting or Overestimated Noise. </b> The model is fitting random noise, 
   or the error bars are artificially inflated.</li>
   </ul>
 
-  <p>See User's Manual for a more detailed description.</p>
   )";
 
   CustomMsgBox msgBox(message);
@@ -963,8 +959,6 @@ void CalibrateXRFResultsDialog::on_relDecrease_button_clicked()
   <li> <b>Near 0 </b> The step produced almost none of the predicted improvement</li>
   <li> <b>Negative </b> The actual cost increased</li>
   </ul>
-
-  <p>See User's Manual for a more detailed description.</p>
   )";
 
   CustomMsgBox msgBox(message);
