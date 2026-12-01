@@ -24,6 +24,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include <QPushButton>
 #include <QLabel>
 #include <QTabWidget>
+#include <QTextEdit>
 //Project Qt includes
 #include "okbutton.h"
 #include "custommsgbox.h"
