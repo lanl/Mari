@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
   //    freopen_s(&pCerr, "CONOUT$", "w", stderr);
   //  }
   //#endif
-  
+
   QStyle* chosenStyle = QStyleFactory::create("cleanlooks");
   if (chosenStyle) 
   {
@@ -111,7 +111,7 @@ int main(int argc, char *argv[])
 
   //set org and app names for QSettings
   QCoreApplication::setOrganizationName("LANL");
-  QCoreApplication::setApplicationName("UMAREKAWARI");
+  QCoreApplication::setApplicationName("UMAREKAWARI (Mari)");
 
   MainWindow w;
   w.setObjectName("mainwindow");

@@ -2327,26 +2327,28 @@ QWidget* MainWindow::layout_compare_tab()
 
 void MainWindow::create_actions() 
 {
+  //---------- File Options --------------------------------------------------//
   openAct = new QAction(tr("&Open Spectrum"), this);
   openAct->setShortcut(QKeySequence::Open);
   openAct->setStatusTip(tr("Open an existing file"));
   connect(openAct, &QAction::triggered, this, &MainWindow::open_file);
 
-  analyzeAct = new QAction(tr("&Analyze"), this);
-  analyzeAct->setShortcut(QKeySequence::New);
-  analyzeAct->setStatusTip(tr("Analyze a spectrum"));
-  connect(analyzeAct, &QAction::triggered, this, &MainWindow::analyze);
+  //analyzeAct = new QAction(tr("&Analyze"), this);
+  //analyzeAct->setShortcut(QKeySequence::New);
+  //analyzeAct->setStatusTip(tr("Analyze a spectrum"));
+  //connect(analyzeAct, &QAction::triggered, this, &MainWindow::analyze);
 
-  saveAct = new QAction(tr("&Save"), this);
-  saveAct->setShortcut(QKeySequence::Save);
-  saveAct->setStatusTip(tr("Save the document to disk"));
-  connect(saveAct, &QAction::triggered, this, &MainWindow::save_file);
+  //saveAct = new QAction(tr("&Save"), this);
+  //saveAct->setShortcut(QKeySequence::Save);
+  //saveAct->setStatusTip(tr("Save the document to disk"));
+  //connect(saveAct, &QAction::triggered, this, &MainWindow::save_file);
 
   quitAct = new QAction(tr("&Quit"), this);
   quitAct->setShortcut(tr("Ctrl+Q"));
   quitAct->setStatusTip(tr("quit the app"));
   connect(quitAct, &QAction::triggered, this, &MainWindow::quit_app);
 
+  //---------- View Options --------------------------------------------------//
   hideKEDAct = new QAction(tr("&Hide/Show KED Window"), this);
   hideKEDAct->setShortcut(tr("Ctrl+K"));
   hideKEDAct->setStatusTip(tr("Hide KED Window"));
@@ -2357,6 +2359,24 @@ void MainWindow::create_actions()
   hideXRFAct->setStatusTip(tr("Hide XRF Window"));
   connect(hideXRFAct, &QAction::triggered, this, &MainWindow::hide_XRF_window);
 
+  //---------- Analyze Options -----------------------------------------------//
+  analyzeAct = new QAction(tr("&HKED Analysis"), this);
+  analyzeAct->setStatusTip(tr("Perform HKED Analysis"));
+  connect(analyzeAct, &QAction::triggered, this, &MainWindow::analyze_HKED);
+
+  loadAnaAct = new QAction(tr("&Load Prev. HKED Analysis"), this);
+  loadAnaAct->setStatusTip(tr("Load Prev. HKED Analysis"));
+  connect(loadAnaAct, &QAction::triggered, this, &MainWindow::load_prev_HKED_ana);
+
+  saveAnaAct = new QAction(tr("&Save Current HKED Analysis"), this);
+  saveAnaAct->setStatusTip(tr("Save Current HKED Analysis"));
+  connect(saveAnaAct, &QAction::triggered, this, &MainWindow::save_current_HKED_ana);
+
+  enrichAct = new QAction(tr("&U Enrichment Analysis"), this);
+  enrichAct->setStatusTip(tr("Perform U Enrichment Analysis"));
+  connect(enrichAct, &QAction::triggered, this, &MainWindow::analyze_enrich);
+
+  //---------- Parameter Options ---------------------------------------------//
   newParamAct = new QAction(tr("&New"), this);
   newParamAct->setStatusTip(tr("New Parameter Set"));
   connect(newParamAct, &QAction::triggered, this, &MainWindow::new_parameter_set);
@@ -2369,6 +2389,7 @@ void MainWindow::create_actions()
   deleteParamAct->setStatusTip(tr("Delete Parameter Set"));
   connect(deleteParamAct, &QAction::triggered, this, &MainWindow::delete_parameter_set);
 
+  //---------- Calibrate Options ---------------------------------------------//
   calSpectrumAct = new QAction(tr("&Calibrate Spectrum"), this);
   calSpectrumAct->setStatusTip(tr("Calibrate a spectrum"));
   connect(calSpectrumAct, &QAction::triggered, this, &MainWindow::calibrate_spectrum);
@@ -2381,6 +2402,7 @@ void MainWindow::create_actions()
   calXRFAct->setStatusTip(tr("Calibrate the XRF instrument"));
   connect(calXRFAct, &QAction::triggered, this, &MainWindow::calibrate_XRF);
   
+  //---------- Help Options --------------------------------------------------//
   aboutHelpAct = new QAction(tr("&About Mari"), this);
   aboutHelpAct->setStatusTip(tr("About Mari"));
   connect(aboutHelpAct, &QAction::triggered, this, &MainWindow::about_mari_help);
@@ -2394,13 +2416,20 @@ void MainWindow::create_menus()
 {
   fileMenu = menuBar()->addMenu(tr("&File"));
   fileMenu->addAction(openAct);
-  fileMenu->addAction(analyzeAct);
-  fileMenu->addAction(saveAct);
+  //fileMenu->addAction(analyzeAct);
+  //fileMenu->addAction(saveAct);
   fileMenu->addAction(quitAct);
 
   viewMenu = menuBar()->addMenu(tr("&View"));
   viewMenu->addAction(hideKEDAct);
   viewMenu->addAction(hideXRFAct);
+
+  analyzeMenu = menuBar()->addMenu(tr("&Analyze"));
+  analyzeMenu->addAction(analyzeAct);
+  analyzeMenu->addAction(loadAnaAct);
+  analyzeMenu->addAction(saveAnaAct);
+  analyzeMenu->addAction(enrichAct);
+
 
   paramMenu = menuBar()->addMenu(tr("&Parameter"));
   paramMenu->addAction(newParamAct);
@@ -2426,75 +2455,6 @@ void MainWindow::open_file()
   connect(dialog, &LoadSpectrumDialog::update_state_fields, this, &MainWindow::handle_state_fields_update);
   dialog->setAttribute(Qt::WA_DeleteOnClose);
   dialog->exec(); // Show modally
-}
-
-void MainWindow::analyze() 
-{
-  KDevLogger::getInstance().logEvent("User selected File | Analyze");
-  AnalyzeDialog* dialog = new AnalyzeDialog(this);
-  connect(dialog, &AnalyzeDialog::load_new_spectra, this, &MainWindow::handle_graphing);
-  connect(dialog, &AnalyzeDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec(); // Show modally
-}
-
-void MainWindow::calibrate_spectrum() 
-{
-  KDevLogger::getInstance().logEvent("User selected File | Calibrate Spectrum");
-  CalibrateXRFResultsDialog* dialog = new CalibrateXRFResultsDialog(this);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec(); // Show modally
-}
-
-void MainWindow::calibrate_KED() 
-{
-  KDevLogger::getInstance().logEvent("User selected File | Calibrate KED");
-  CalibrateKEDDialog* dialog = new CalibrateKEDDialog(this);
-  connect(dialog, &CalibrateKEDDialog::load_new_spectra, this, &MainWindow::handle_graphing);
-  connect(dialog, &CalibrateKEDDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec(); // Show modally
-}
-
-void MainWindow::calibrate_XRF() 
-{
-  KDevLogger::getInstance().logEvent("User selected File | Calibrate XRF");
-  CalibrateXRFDialog* dialog = new CalibrateXRFDialog(this);
-  connect(dialog, &CalibrateXRFDialog::load_new_spectra, this, &MainWindow::handle_graphing);
-  connect(dialog, &CalibrateXRFDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec(); // Show modally
-}
-
-void MainWindow::about_mari_help() 
-{
-  KDevLogger::getInstance().logEvent("User selected Help | About Mari");
-  AboutMariHelpDialog* dialog = new AboutMariHelpDialog(this);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec(); // Show modally
-}
-
-void MainWindow::topics_help() 
-{
-  KDevLogger::getInstance().logEvent("User selected Help | Topics");
-}
-
-void MainWindow::save_file() 
-{
-  //KDevLogger::getInstance().logEvent("User selected File | Save");
-  //QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"), QString(), tr("Text Files (*.txt);;All Files (*)"));
-  //if (!fileName.isEmpty()) 
-  //{
-  //  QMessageBox::information(this, tr("Save File"), tr("Saving file: %1").arg(fileName));
-  //}
-
-    QPrinter printer(QPrinter::HighResolution);
-    QPrintDialog dialog(&printer, m_summaryTextEdit);
-
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-
-    m_summaryTextEdit->print(&printer);
 }
 
 void MainWindow::quit_app() 
@@ -2531,6 +2491,38 @@ void MainWindow::hide_XRF_window()
   }
 }
 
+void MainWindow::analyze_HKED() 
+{
+  KDevLogger::getInstance().logEvent("User selected Analyze | HKED Analysis");
+  AnalyzeDialog* dialog = new AnalyzeDialog(this);
+  connect(dialog, &AnalyzeDialog::load_new_spectra, this, &MainWindow::handle_graphing);
+  connect(dialog, &AnalyzeDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec(); // Show modally
+}
+
+
+void MainWindow::load_prev_HKED_ana() 
+{
+  KDevLogger::getInstance().logEvent("User selected Analyze | Load Prev. HKED Analysis");
+}
+
+void MainWindow::save_current_HKED_ana() 
+{
+  KDevLogger::getInstance().logEvent("User selected File | Save Current HKED Analysis");
+  //QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"), QString(), tr("Text Files (*.txt);;All Files (*)"));
+  //QPrinter printer(QPrinter::HighResolution);
+  //QPrintDialog dialog(&printer, m_summaryTextEdit);
+  //if (dialog.exec() != QDialog::Accepted)
+  //    return;
+  //m_summaryTextEdit->print(&printer);
+}
+
+void MainWindow::analyze_enrich() 
+{
+  KDevLogger::getInstance().logEvent("User selected Analyze | U Enrichment Analysis");
+}
+
 void MainWindow::new_parameter_set() 
 {
   KDevLogger::getInstance().logEvent("User selected Parameter | New");
@@ -2561,6 +2553,44 @@ void MainWindow::delete_parameter_set()
   DeleteParameterDialog* deleteDialog = new DeleteParameterDialog(this);
   deleteDialog->setAttribute(Qt::WA_DeleteOnClose);
   deleteDialog->exec();
+}
+
+void MainWindow::calibrate_spectrum() 
+{
+  KDevLogger::getInstance().logEvent("User selected File | Calibrate Spectrum");
+}
+
+void MainWindow::calibrate_KED() 
+{
+  KDevLogger::getInstance().logEvent("User selected File | Calibrate KED");
+  CalibrateKEDDialog* dialog = new CalibrateKEDDialog(this);
+  connect(dialog, &CalibrateKEDDialog::load_new_spectra, this, &MainWindow::handle_graphing);
+  connect(dialog, &CalibrateKEDDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec(); // Show modally
+}
+
+void MainWindow::calibrate_XRF() 
+{
+  KDevLogger::getInstance().logEvent("User selected File | Calibrate XRF");
+  CalibrateXRFDialog* dialog = new CalibrateXRFDialog(this);
+  connect(dialog, &CalibrateXRFDialog::load_new_spectra, this, &MainWindow::handle_graphing);
+  connect(dialog, &CalibrateXRFDialog::load_new_spectra, this, &MainWindow::handle_state_fields_update);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec(); // Show modally
+}
+
+void MainWindow::about_mari_help() 
+{
+  KDevLogger::getInstance().logEvent("User selected Help | About Mari");
+  AboutMariHelpDialog* dialog = new AboutMariHelpDialog(this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec(); // Show modally
+}
+
+void MainWindow::topics_help() 
+{
+  KDevLogger::getInstance().logEvent("User selected Help | Topics");
 }
 
 void MainWindow::handle_graphing()

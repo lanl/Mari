@@ -189,9 +189,50 @@ private slots:
   void open_file();
 
   /**
-   * Slot for "analyze" action
+   * Slot for "Quit" action
    **/
-  void analyze();
+  void quit_app();
+
+  /**
+   * Slots for "hideKED" & "hideXRF" actions
+   **/
+  void hide_KED_window();
+  void hide_XRF_window();
+
+  /**
+   * Slot for "analyze HKED" action
+   **/
+  void analyze_HKED();
+
+  /**
+   * Slot for "Load ana" action
+   **/
+  void load_prev_HKED_ana();
+
+  /**
+   * Slot for "Save Ana" action
+   **/
+  void save_current_HKED_ana();
+
+  /**
+   * Slot for "Analyze Enrichment" action
+   **/
+  void analyze_enrich();
+
+  /**
+   * Slot for "New Paramter set" action
+   **/
+  void new_parameter_set();
+
+  /**
+   * Slot for "Edit Paramter set" action
+   **/
+  void edit_parameter_set();
+
+  /**
+   * Slot for "Delete Paramter set" action
+   **/
+  void delete_parameter_set();
 
   /**
    * Slot for "calibrate spectrum" action
@@ -219,36 +260,6 @@ private slots:
   void topics_help();
 
 
-  /**
-   * Slot for "Save" action
-   **/
-  void save_file();
-
-  /**
-   * Slot for "Quit" action
-   **/
-  void quit_app();
-
-  /**
-   * Slot for "New Paramter set" action
-   **/
-  void new_parameter_set();
-
-  /**
-   * Slot for "Edit Paramter set" action
-   **/
-  void edit_parameter_set();
-
-  /**
-   * Slot for "Delete Paramter set" action
-   **/
-  void delete_parameter_set();
-
-  /**
-   * Slots for "hideKED" & "hideXRF" actions
-   **/
-  void hide_KED_window();
-  void hide_XRF_window();
 
   /**
    * Toggle for setting log y-axis 
@@ -566,15 +577,21 @@ private:
   //File menu & options
   QMenu*   fileMenu; 
   QAction* openAct; // "Open" action
-  QAction* analyzeAct; // "analyze" action
-  QAction* calibrateAct; // "calibrate" action
-  QAction* saveAct; // "Save" action
+  //QAction* analyzeAct; // "analyze" action
+  //QAction* saveAct; // "Save" action
   QAction* quitAct; // "Quit" action
 
   //View menu & options
   QMenu*   viewMenu; 
   QAction* hideKEDAct;
   QAction* hideXRFAct;
+
+ //Analyze menu & options
+  QMenu*   analyzeMenu; 
+  QAction* analyzeAct;
+  QAction* loadAnaAct;
+  QAction* saveAnaAct;
+  QAction* enrichAct;
 
   //Paramter set menu & options
   QMenu*   paramMenu; 
