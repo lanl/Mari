@@ -189,6 +189,11 @@ private slots:
   void open_file();
 
   /**
+   * Slot for "Clear Session" action
+   **/
+  void clear_session();
+
+  /**
    * Slot for "Quit" action
    **/
   void quit_app();
@@ -577,8 +582,7 @@ private:
   //File menu & options
   QMenu*   fileMenu; 
   QAction* openAct; // "Open" action
-  //QAction* analyzeAct; // "analyze" action
-  //QAction* saveAct; // "Save" action
+  QAction* clearSessionAct; // "Clear Session" action
   QAction* quitAct; // "Quit" action
 
   //View menu & options

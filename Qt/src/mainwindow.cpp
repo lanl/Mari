@@ -2333,15 +2333,9 @@ void MainWindow::create_actions()
   openAct->setStatusTip(tr("Open an existing file"));
   connect(openAct, &QAction::triggered, this, &MainWindow::open_file);
 
-  //analyzeAct = new QAction(tr("&Analyze"), this);
-  //analyzeAct->setShortcut(QKeySequence::New);
-  //analyzeAct->setStatusTip(tr("Analyze a spectrum"));
-  //connect(analyzeAct, &QAction::triggered, this, &MainWindow::analyze);
-
-  //saveAct = new QAction(tr("&Save"), this);
-  //saveAct->setShortcut(QKeySequence::Save);
-  //saveAct->setStatusTip(tr("Save the document to disk"));
-  //connect(saveAct, &QAction::triggered, this, &MainWindow::save_file);
+  clearSessionAct = new QAction(tr("&Clear Session"), this);
+  clearSessionAct->setStatusTip(tr("Clear the Session"));
+  connect(clearSessionAct, &QAction::triggered, this, &MainWindow::clear_session);
 
   quitAct = new QAction(tr("&Quit"), this);
   quitAct->setShortcut(tr("Ctrl+Q"));
@@ -2416,8 +2410,7 @@ void MainWindow::create_menus()
 {
   fileMenu = menuBar()->addMenu(tr("&File"));
   fileMenu->addAction(openAct);
-  //fileMenu->addAction(analyzeAct);
-  //fileMenu->addAction(saveAct);
+  fileMenu->addAction(clearSessionAct);
   fileMenu->addAction(quitAct);
 
   viewMenu = menuBar()->addMenu(tr("&View"));
@@ -2429,7 +2422,6 @@ void MainWindow::create_menus()
   analyzeMenu->addAction(loadAnaAct);
   analyzeMenu->addAction(saveAnaAct);
   analyzeMenu->addAction(enrichAct);
-
 
   paramMenu = menuBar()->addMenu(tr("&Parameter"));
   paramMenu->addAction(newParamAct);
@@ -2455,6 +2447,25 @@ void MainWindow::open_file()
   connect(dialog, &LoadSpectrumDialog::update_state_fields, this, &MainWindow::handle_state_fields_update);
   dialog->setAttribute(Qt::WA_DeleteOnClose);
   dialog->exec(); // Show modally
+}
+
+void MainWindow::clear_session() 
+{
+  KDevLogger::getInstance().logEvent("User selected File | Clear Session");
+  
+  KFileManager::getInstance().m_kedSampData.clear_data();
+  KFileManager::getInstance().m_kedBkgdData.clear_data();
+  KFileManager::getInstance().m_kedRefData.clear_data();
+  KFileManager::getInstance().m_xrfSampData.clear_data();
+  KFileManager::getInstance().m_xrfBkgdData.clear_data();
+  KFileManager::getInstance().m_xrfRefData.clear_data();
+  
+  m_kedPlot->clearGraphs();
+  m_kedPlot->replot();
+  m_xrfPlot->clearGraphs();
+  m_xrfPlot->replot();
+
+  handle_state_fields_update();
 }
 
 void MainWindow::quit_app() 
