@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
   m_eu154_123Line(nullptr),
   m_eu155_105Line(nullptr)
 {
-  setWindowTitle("UMAREKAWARI v1.0     Hybrid K-Edge Densitometry Software");
+  setWindowTitle("UMAREKAWARI (Mari) v1.0     Hybrid K-Edge Densitometry Software");
   //load settings from previous session
   load_settings();
   //Make the  central widget.
