@@ -34,6 +34,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "updatablelabel.h"
 #include "nonupdatablelabel.h"
 #include "custommsgbox.h"
+#include "ceresdiagnosticswidget.h"
 //Project includes
 #include "kfilemanager.h"
 #include "kresultsmanager.h"
@@ -78,24 +79,8 @@ private:
   QCustomPlot* m_XRFPlot;
   QCustomPlot* m_residualsPlot;
 
-  NonUpdatableLabel* m_algoField;
-  QuestionButton*    m_algoAndConvButton;
-  NonUpdatableLabel* m_terminationField;
-  NonUpdatableLabel* m_msgField;
-  QuestionButton*    m_chiSqButton;
-  NonUpdatableLabel* m_chiSqField;
-  QuestionButton*    m_initCostButton;
-  NonUpdatableLabel* m_initCostField;
-  QuestionButton*    m_finalCostButton;
-  NonUpdatableLabel* m_finalCostField;
-  QuestionButton*    m_stepSuccessButton;
-  NonUpdatableLabel* m_stepSuccessField;
-  QuestionButton*    m_gradMaxButton;
-  NonUpdatableLabel* m_gradMaxField;
-  QuestionButton*    m_relDecreaseButton;
-  NonUpdatableLabel* m_relDecreaseField;
-  QuestionButton*    m_stepNormButton;
-  NonUpdatableLabel* m_stepNormField;
+  CeresDiagnosticsWidget* m_ceresDiagnostics;
+  
   NonUpdatableLabel* m_CField;
   NonUpdatableLabel* m_B3Field;
   NonUpdatableLabel* m_B4Field;
@@ -119,14 +104,6 @@ signals:
 
 
 private slots:
-  void on_algoAndConv_button_clicked();
-  void on_initCost_button_clicked();
-  void on_finalCost_button_clicked();
-  void on_stepSuccess_button_clicked();
-  void on_chiSq_button_clicked();
-  void on_gradMax_button_clicked();
-  void on_relDecrease_button_clicked();
-  void on_stepNorm_button_clicked();
 
   void on_accept_button_clicked();
 };

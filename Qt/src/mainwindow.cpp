@@ -2453,6 +2453,7 @@ void MainWindow::clear_session()
 {
   KDevLogger::getInstance().logEvent("User selected File | Clear Session");
   
+  //clear spectra from memory
   KFileManager::getInstance().m_kedSampData.clear_data();
   KFileManager::getInstance().m_kedBkgdData.clear_data();
   KFileManager::getInstance().m_kedRefData.clear_data();
@@ -2460,12 +2461,54 @@ void MainWindow::clear_session()
   KFileManager::getInstance().m_xrfBkgdData.clear_data();
   KFileManager::getInstance().m_xrfRefData.clear_data();
   
+  //reset main plots
   m_kedPlot->clearGraphs();
+  m_kedPlot->xAxis->setRange(0.0, 5.0);
+  m_kedPlot->yAxis->setRange(0.0, 5.0);
   m_kedPlot->replot();
   m_xrfPlot->clearGraphs();
+  m_xrfPlot->xAxis->setRange(0.0, 5.0);
+  m_xrfPlot->yAxis->setRange(0.0, 5.0);
   m_xrfPlot->replot();
+  m_numKEDPlots = 0.;
+  m_numXRFPlots = 0.;
 
+  //reset the sliders
+  m_kedSampSliderPosition = 500;
+  m_kedBkgdSliderPosition = 500;
+  m_kedRefSliderPosition  = 500;
+  m_xrfSampSliderPosition = 500;
+  m_xrfBkgdSliderPosition = 500;
+  m_xrfRefSliderPosition  = 500;
+
+  //reset the spectrum info fields
   handle_state_fields_update();
+
+  //reset plot visibility
+  bool kedIsVisible = true;
+  bool xrfIsVisible = true;
+
+  //clear the results data
+  m_kedResults.clear_data();
+  m_xrfResults.clear_data();
+
+  //reset the results plots
+  m_kedResultsPlot->clearGraphs();
+  m_kedResultsPlot->xAxis->setRange(0.0, 5.0);
+  m_kedResultsPlot->yAxis->setRange(0.0, 5.0);
+  m_kedResultsPlot->replot();
+  m_kedResidualsPlot->clearGraphs();
+  m_kedResidualsPlot->xAxis->setRange(0.0, 5.0);
+  m_kedResidualsPlot->yAxis->setRange(0.0, 5.0);
+  m_kedResidualsPlot->replot();
+  m_xrfResultsPlot->clearGraphs();
+  m_xrfResultsPlot->xAxis->setRange(0.0, 5.0);
+  m_xrfResultsPlot->yAxis->setRange(0.0, 5.0);
+  m_xrfResultsPlot->replot();
+  m_xrfResidualsPlot->clearGraphs();
+  m_xrfResidualsPlot->xAxis->setRange(0.0, 5.0);
+  m_xrfResidualsPlot->yAxis->setRange(0.0, 5.0);
+  m_xrfResidualsPlot->replot();
 }
 
 void MainWindow::quit_app() 
@@ -2886,6 +2929,11 @@ void MainWindow::print_KED_results(const KKEDResults& a_kedResults)
   plot_KED_fit_curve();
   m_kedFitCheckBox->setVisible(true);
   m_kedFitCheckBox->setChecked(true);
+  update_KED_results_state_fields();
+}
+
+void MainWindow::update_KED_results_state_fields()
+{
   //print the Ceres results
   m_KEDFitDetailsAlgoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
   m_KEDFitDetailsTermField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
@@ -2907,6 +2955,26 @@ void MainWindow::print_XRF_results(const KXRFResults& a_xrfResults)
 {
   m_xrfResults = a_xrfResults;
   plot_XRF_fit_curve();
+  update_XRF_results_state_fields();
+}
+
+void MainWindow::update_XRF_results_state_fields()
+{
+  //print the Ceres results
+  //m_XRFFitDetailsAlgoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
+  //m_XRFFitDetailsTermField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
+  //m_XRFFitDetailsMsgField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_message));
+  //m_XRFFitDetailsInitCostField->setText(QString::number(m_kedResults.m_ceresResults.m_initialCost));
+  //m_XRFFitDetailsFinalCostField->setText(QString::number(m_kedResults.m_ceresResults.m_finalCost));
+  //m_XRFFitDetailsCostDropField->setText(QString::number(m_kedResults.m_ceresResults.m_costDrop));
+  //m_XRFFitDetailsResidualField->setText(QString::number(m_kedResults.m_ceresResults.m_numResidualEvals));
+  //m_XRFFitDetailsJacobianField->setText(QString::number(m_kedResults.m_ceresResults.m_numJacobianEvals));
+  //m_XRFFitDetailsTotalItField->setText(QString::number(m_kedResults.m_ceresResults.m_totalIterations));
+  //m_XRFFitDetailsSuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numSuccessfulSteps));
+  //m_XRFFitDetailsUnsuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numUnsuccessfulSteps));
+  //m_XRFFitDetailsTotalTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_totalTime));
+  //m_XRFFitDetailsJacobTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_jacobianTime));
+  //m_XRFFitDetailsLinSolveTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_linearSolverTime));
 }
 
 void MainWindow::print_results_summary(const KResultsSummary& a_resultsSummary)

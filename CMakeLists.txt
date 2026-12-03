@@ -62,6 +62,7 @@ set(headers
   ${PROJECT_SOURCE_DIR}/Qt/include/nonupdatablelabel.h
   ${PROJECT_SOURCE_DIR}/Qt/include/custommsgbox.h
   ${PROJECT_SOURCE_DIR}/Qt/include/customtextedit.h
+  ${PROJECT_SOURCE_DIR}/Qt/include/ceresdiagnosticswidget.h
   #Externals
   #${PROJECT_SOURCE_DIR}/external/QCustomPlot/qcustomplot.h
   #Manager classes
@@ -122,6 +123,7 @@ set(sources
   ${PROJECT_SOURCE_DIR}/Qt/src/nonupdatablelabel.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/custommsgbox.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/customtextedit.cpp
+  ${PROJECT_SOURCE_DIR}/Qt/src/ceresdiagnosticswidget.cpp
   ${PROJECT_SOURCE_DIR}/resources.qrc
   #Externals
   ${PROJECT_SOURCE_DIR}/external/QCustomPlot/qcustomplot.cpp

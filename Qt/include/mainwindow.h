@@ -151,10 +151,20 @@ public slots:
   void print_KED_results(const KKEDResults& a_kedResults);
 
   /**
+   * Print the KED Ceres resutls to results page
+   **/
+  void update_KED_results_state_fields();
+
+  /**
    * Print the XRF results to the KED results tab
    **/
   void print_XRF_results(const KXRFResults& a_xrfResults);
  
+   /**
+   * Print the XRF Ceres resutls to results page
+   **/
+  void update_XRF_results_state_fields();
+
    /**
    * Print the final results to the results summary tab
    **/
