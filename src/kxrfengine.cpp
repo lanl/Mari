@@ -240,26 +240,26 @@ bool KXRFEngine::fitting_analysis()
   // --------------------------------------------------------------
   // Store results and emit signals
   // --------------------------------------------------------------
-  m_xrfResults.m_ceresResults.m_terminationType = ceres::TerminationTypeToString(summary.termination_type);
-  m_xrfResults.m_ceresResults.m_message = summary.message;
-  m_xrfResults.m_ceresResults.m_initialCost = summary.initial_cost;
-  m_xrfResults.m_ceresResults.m_finalCost = summary.final_cost;
-  m_xrfResults.m_ceresResults.m_costDrop = summary.initial_cost - summary.final_cost;
-  m_xrfResults.m_ceresResults.m_numResidualEvals = summary.num_residual_evaluations;
-  m_xrfResults.m_ceresResults.m_numJacobianEvals = summary.num_jacobian_evaluations;
-  m_xrfResults.m_ceresResults.m_numSuccessfulSteps = summary.num_successful_steps;
-  m_xrfResults.m_ceresResults.m_numUnsuccessfulSteps = summary.num_unsuccessful_steps;
-  m_xrfResults.m_ceresResults.m_totalIterations = summary.num_successful_steps + summary.num_unsuccessful_steps;
-  m_xrfResults.m_ceresResults.m_totalTime = summary.total_time_in_seconds;
-  m_xrfResults.m_ceresResults.m_jacobianTime = summary.jacobian_evaluation_time_in_seconds;
-  m_xrfResults.m_ceresResults.m_linearSolverTime = summary.linear_solver_time_in_seconds;
-  m_xrfResults.m_ceresResults.m_linearSolverType = ceres::LinearSolverTypeToString(summary.linear_solver_type_given);
+  m_XRFResults.m_ceresResults.m_terminationType = ceres::TerminationTypeToString(summary.termination_type);
+  m_XRFResults.m_ceresResults.m_message = summary.message;
+  m_XRFResults.m_ceresResults.m_initialCost = summary.initial_cost;
+  m_XRFResults.m_ceresResults.m_finalCost = summary.final_cost;
+  m_XRFResults.m_ceresResults.m_costDrop = summary.initial_cost - summary.final_cost;
+  m_XRFResults.m_ceresResults.m_numResidualEvals = summary.num_residual_evaluations;
+  m_XRFResults.m_ceresResults.m_numJacobianEvals = summary.num_jacobian_evaluations;
+  m_XRFResults.m_ceresResults.m_numSuccessfulSteps = summary.num_successful_steps;
+  m_XRFResults.m_ceresResults.m_numUnsuccessfulSteps = summary.num_unsuccessful_steps;
+  m_XRFResults.m_ceresResults.m_totalIterations = summary.num_successful_steps + summary.num_unsuccessful_steps;
+  m_XRFResults.m_ceresResults.m_totalTime = summary.total_time_in_seconds;
+  m_XRFResults.m_ceresResults.m_jacobianTime = summary.jacobian_evaluation_time_in_seconds;
+  m_XRFResults.m_ceresResults.m_linearSolverTime = summary.linear_solver_time_in_seconds;
+  m_XRFResults.m_ceresResults.m_linearSolverType = ceres::LinearSolverTypeToString(summary.linear_solver_type_given);
 
-  m_xrfResults.m_initialCost = summary.initial_cost;
-  m_xrfResults.m_finalCost = summary.final_cost;
-  m_xrfResults.m_numResiduals = summary.num_residuals;
-  m_xrfResults.m_numParams = 5;
-  m_xrfResults.m_converged = summary.IsSolutionUsable();
+  m_XRFResults.m_initialCost = summary.initial_cost;
+  m_XRFResults.m_finalCost = summary.final_cost;
+  m_XRFResults.m_numResiduals = summary.num_residuals;
+  m_XRFResults.m_numParams = 5;
+  m_XRFResults.m_converged = summary.IsSolutionUsable();
 
 
   //std::cout << "cd " << cdFilterDx <<std::endl;
@@ -280,14 +280,14 @@ bool KXRFEngine::fitting_analysis()
   }
  
   //save the fit to the results object
-  m_xrfResults.m_fitROIEnergies = fittedEs;
-  m_xrfResults.m_fitROIDataCounts = fitROIData;
-  m_xrfResults.m_fitROIModelCounts = fittedYs;
-  m_xrfResults.m_continuumCounts = fittedContinuums;
-  m_xrfResults.m_coincCounts = fittedCoinces;
+  m_XRFResults.m_fitROIEnergies = fittedEs;
+  m_XRFResults.m_fitROIDataCounts = fitROIData;
+  m_XRFResults.m_fitROIModelCounts = fittedYs;
+  m_XRFResults.m_continuumCounts = fittedContinuums;
+  m_XRFResults.m_coincCounts = fittedCoinces;
 
   //send the results to the analysisworker
-  emit send_XRF_results(m_xrfResults);
+  emit send_XRF_results(m_XRFResults);
 
   return true;
 }
@@ -484,13 +484,13 @@ bool KXRFEngine::fitting_analysis()
     fittedCoinces.push_back(coincCounts[i]);
   }
 
-  m_xrfResults.m_fitROIEnergies = std::move(fittedEs);
-  m_xrfResults.m_fitROIDataCounts = std::move(fitROIData);
-  m_xrfResults.m_fitROIModelCounts = std::move(fittedYs);
-  m_xrfResults.m_continuumCounts.clear();
-  m_xrfResults.m_coincCounts = std::move(fittedCoinces);
+  m_XRFResults.m_fitROIEnergies = std::move(fittedEs);
+  m_XRFResults.m_fitROIDataCounts = std::move(fitROIData);
+  m_XRFResults.m_fitROIModelCounts = std::move(fittedYs);
+  m_XRFResults.m_continuumCounts.clear();
+  m_XRFResults.m_coincCounts = std::move(fittedCoinces);
 
-  emit send_XRF_results(m_xrfResults);
+  emit send_XRF_results(m_XRFResults);
   return true;
 }
 
@@ -626,6 +626,28 @@ bool KXRFEngine::solve_stage(ceres::Problem& a_problem,
     return false;
   }
 
+  //save the fit to the results object
+  double final_cost = summary.final_cost; 
+  int num_residuals = summary.num_residuals;
+  int num_parameters = summary.num_effective_parameters;
+  int dof = num_residuals - num_parameters;
+  double chiSquared = final_cost * 2.0;
+  double reducedChiSquared = chiSquared / dof;
+
+  m_XRFResults.m_ceresResults.m_linearSolverType = ceres::LinearSolverTypeToString(summary.linear_solver_type_given);
+  m_XRFResults.m_ceresResults.m_terminationType = ceres::TerminationTypeToString(summary.termination_type);
+  m_XRFResults.m_ceresResults.m_message = summary.message;
+  m_XRFResults.m_ceresResults.m_initialCost = summary.initial_cost;
+  m_XRFResults.m_ceresResults.m_finalCost = summary.final_cost;
+  m_XRFResults.m_ceresResults.m_reducedChiSquared = reducedChiSquared;
+  const auto& last = summary.iterations.back();
+  m_XRFResults.m_ceresResults.m_gradMaxNorm = last.gradient_max_norm;
+  m_XRFResults.m_ceresResults.m_relDecrease = last.relative_decrease;
+  m_XRFResults.m_ceresResults.m_stepNorm    = last.step_norm; 
+  m_XRFResults.m_ceresResults.m_stepSucess  = last.step_is_successful;
+  std::cout << "test" <<std::endl;
+
+
   return true;
 }
 
@@ -677,6 +699,7 @@ void KXRFEngine::compute_final_statistics(double* a_params,
     final_problem.SetManifold(a_params, subset_manifold);
   }
   
+
   // --------------------------------------------------------------
   // Compute goodness of fit statistics
   // --------------------------------------------------------------
@@ -721,7 +744,7 @@ void KXRFEngine::compute_final_statistics(double* a_params,
   std::cout << "Chi-squared: " << total_chi_squared << "\n";
   std::cout << "Degrees of freedom: " << dof << "\n";
   std::cout << "Reduced chi-squared: " << reduced_chi_squared << "\n";
-  
+
   // --------------------------------------------------------------
   // Compute covariance matrix
   // --------------------------------------------------------------
@@ -919,14 +942,14 @@ void KXRFEngine::compute_final_statistics(double* a_params,
   // --------------------------------------------------------------
   // Store results in member variable
   // --------------------------------------------------------------
-  m_xrfResults.m_finalCost = total_chi_squared / 2.0;
-  m_xrfResults.m_numResiduals = num_data_points;
-  m_xrfResults.m_numParams = num_active_params;
-  m_xrfResults.m_converged = (reduced_chi_squared > 0.5 && reduced_chi_squared < 2.0);
+ // m_XRFResults.m_finalCost = total_chi_squared / 2.0;
+ // m_XRFResults.m_numResiduals = num_data_points;
+ // m_XRFResults.m_numParams = num_active_params;
+ // m_XRFResults.m_converged = (reduced_chi_squared > 0.5 && reduced_chi_squared < 2.0);
   
-  m_xrfResults.m_fitROIEnergies = fitROIEnergies;
-  m_xrfResults.m_fitROIDataCounts = fitROIData;
-  m_xrfResults.m_fitROIModelCounts = fitROIModel;
+  m_XRFResults.m_fitROIEnergies = fitROIEnergies;
+  m_XRFResults.m_fitROIDataCounts = fitROIData;
+  m_XRFResults.m_fitROIModelCounts = fitROIModel;
   
   std::cout << "\n=== Statistics Computation Complete ===\n";
 }

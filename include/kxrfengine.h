@@ -118,7 +118,7 @@ private:
 
   int a_message;
 
-  KXRFResults   m_xrfResults;
+  KXRFResults   m_XRFResults;
 
 
 signals:

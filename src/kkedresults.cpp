@@ -12,11 +12,7 @@ KKEDResults::~KKEDResults()
 
 void KKEDResults::clear_data() 
 {
-  m_initialCost = 0.;
-  m_finalCost = 0.;
-  m_numResiduals = 0;
-  m_numParams = 0;
-  m_converged = false;
+  m_ceresResults.clear_data();
   m_uConcentration = 0.;
   m_uSigma = 0.;
   m_uRSD = 0.;
@@ -39,5 +35,4 @@ void KKEDResults::clear_data()
   m_coincCounts.clear();
   m_residualsX.clear();
   m_residualsY.clear();
-  m_ceresResults.clear_data();
 }

@@ -37,13 +37,9 @@ public:
   void clear_data();
 
   //fitting statistics
-  double m_initialCost;//cost = 0.5*chi-square
-  double m_finalCost;
-  int m_numResiduals;
-  int m_numParams;
-  bool m_converged;
+  KCeresResults m_ceresResults;
 
-  //results
+  //Analysis results
   double m_uConcentration{0.};
   double m_uSigma{0.};
   double m_uRSD{0.};
@@ -69,7 +65,7 @@ public:
   std::vector<double> m_residualsX;
   std::vector<double> m_residualsY;
 
-  KCeresResults m_ceresResults;
+
 };
 
 #endif 

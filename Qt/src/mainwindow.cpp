@@ -1666,205 +1666,15 @@ QWidget* MainWindow::layout_KED_results_ceres_tab()
   KEDFitDetailsSubsubtitleHLayout->addWidget(KEDFitDetailsSubsubtitleLabel);
   KEDFitDetailsSubsubtitleHLayout->setAlignment(KEDFitDetailsSubsubtitleLabel, Qt::AlignCenter);
 
-  //Horizontal layout for Algorithm & Convergence title.
-  QHBoxLayout* KEDFitDetailsConvTitleHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsConvTitleLabel = new QLabel;
-  KEDFitDetailsConvTitleLabel->setText("Algorithm & Convergence");
-  KEDFitDetailsConvTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  KEDFitDetailsConvTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsConvTitleHLayout->addWidget(KEDFitDetailsConvTitleLabel);
-  KEDFitDetailsConvTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for termination line.
-  QHBoxLayout* KEDFitDetailsTermHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsAlgoLabel = new QLabel;
-  KEDFitDetailsAlgoLabel->setText("Algorithm Type:");
-  m_KEDFitDetailsAlgoField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsTermLabel = new QLabel;
-  KEDFitDetailsTermLabel->setText("Termination Type:");
-  m_KEDFitDetailsTermField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsMsgLabel = new QLabel;
-  KEDFitDetailsMsgLabel->setText("Message:");
-  m_KEDFitDetailsMsgField = new NonUpdatableLabel;
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(KEDFitDetailsAlgoLabel);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(m_KEDFitDetailsAlgoField);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(KEDFitDetailsTermLabel);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(m_KEDFitDetailsTermField);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(KEDFitDetailsMsgLabel);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTermHLayout->addWidget(m_KEDFitDetailsMsgField);
-  KEDFitDetailsTermHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for Cost and Residuals title.
-  QHBoxLayout* KEDFitDetailsCostTitleHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsCostTitleLabel = new QLabel;
-  KEDFitDetailsCostTitleLabel->setText("Cost and Residuals");
-  KEDFitDetailsCostTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  KEDFitDetailsCostTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostTitleHLayout->addWidget(KEDFitDetailsCostTitleLabel);
-  KEDFitDetailsCostTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for cost line.
-  QHBoxLayout* KEDFitDetailsCostHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsInitCostLabel = new QLabel;
-  KEDFitDetailsInitCostLabel->setText("Initial Cost:");
-  m_KEDFitDetailsInitCostField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsFinalCostLabel = new QLabel;
-  KEDFitDetailsFinalCostLabel->setText("Final Cost:");
-  m_KEDFitDetailsFinalCostField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsCostDropLabel = new QLabel;
-  KEDFitDetailsCostDropLabel->setText("Cost Drop:");
-  m_KEDFitDetailsCostDropField = new NonUpdatableLabel;
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(KEDFitDetailsInitCostLabel);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(m_KEDFitDetailsInitCostField);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(KEDFitDetailsFinalCostLabel);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(m_KEDFitDetailsFinalCostField);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(KEDFitDetailsCostDropLabel);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsCostHLayout->addWidget(m_KEDFitDetailsCostDropField);
-  KEDFitDetailsCostHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for residuals line.
-  QHBoxLayout* KEDFitDetailsResidualHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsResidualLabel = new QLabel;
-  KEDFitDetailsResidualLabel->setText("Number of Residuals Evals:");
-  m_KEDFitDetailsResidualField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsJacobianLabel = new QLabel;
-  KEDFitDetailsJacobianLabel->setText("Number of Jacobian Evals:");
-  m_KEDFitDetailsJacobianField = new NonUpdatableLabel;
-  KEDFitDetailsResidualHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsResidualHLayout->addWidget(KEDFitDetailsResidualLabel);
-  KEDFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsResidualHLayout->addWidget(m_KEDFitDetailsResidualField);
-  KEDFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsResidualHLayout->addWidget(KEDFitDetailsJacobianLabel);
-  KEDFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsResidualHLayout->addWidget(m_KEDFitDetailsJacobianField);
-  KEDFitDetailsResidualHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for Execution Performance & Iterations title.
-  QHBoxLayout* KEDFitDetailsPerformTitleHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsPerformTitleLabel = new QLabel;
-  KEDFitDetailsPerformTitleLabel->setText("Execution Performance & Iterations");
-  KEDFitDetailsPerformTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  KEDFitDetailsPerformTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformTitleHLayout->addWidget(KEDFitDetailsPerformTitleLabel);
-  KEDFitDetailsPerformTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for performance line.
-  QHBoxLayout* KEDFitDetailsPerformHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsTotalItLabel = new QLabel;
-  KEDFitDetailsTotalItLabel->setText("Total Iterations:");
-  m_KEDFitDetailsTotalItField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsSuccItLabel = new QLabel;
-  KEDFitDetailsSuccItLabel->setText("Successful Iterations:");
-  m_KEDFitDetailsSuccItField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsUnsuccItLabel = new QLabel;
-  KEDFitDetailsUnsuccItLabel->setText("Unsuccessful Iterations:");
-  m_KEDFitDetailsUnsuccItField = new NonUpdatableLabel;
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(KEDFitDetailsTotalItLabel);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(m_KEDFitDetailsTotalItField);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(KEDFitDetailsSuccItLabel);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(m_KEDFitDetailsSuccItField);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(KEDFitDetailsUnsuccItLabel);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsPerformHLayout->addWidget(m_KEDFitDetailsUnsuccItField);
-  KEDFitDetailsPerformHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for time line.
-  QHBoxLayout* KEDFitDetailsTimeHLayout = new QHBoxLayout();
-  QLabel* KEDFitDetailsTotalTimeLabel = new QLabel;
-  KEDFitDetailsTotalTimeLabel->setText("Total Time (s):");
-  m_KEDFitDetailsTotalTimeField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsJacobTimeLabel = new QLabel;
-  KEDFitDetailsJacobTimeLabel->setText("Jacobian Eval. Time (s):");
-  m_KEDFitDetailsJacobTimeField = new NonUpdatableLabel;
-  QLabel* KEDFitDetailsLinSolveTimeLabel = new QLabel;
-  KEDFitDetailsLinSolveTimeLabel->setText("Linear Solver Time (s):");
-  m_KEDFitDetailsLinSolveTimeField = new NonUpdatableLabel;
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(KEDFitDetailsTotalTimeLabel);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(m_KEDFitDetailsTotalTimeField);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(KEDFitDetailsJacobTimeLabel);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(m_KEDFitDetailsJacobTimeField);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(KEDFitDetailsLinSolveTimeLabel);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsTimeHLayout->addWidget(m_KEDFitDetailsLinSolveTimeField);
-  KEDFitDetailsTimeHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for free parameter table.
-  QHBoxLayout* KEDFitDetailsFreeTableHLayout = new QHBoxLayout();
-  // Create a table with 4 rows and 4 columns
-  QTableWidget *tableWidget = new QTableWidget(4, 4, this);
-  //Hide the default built-in horizontal header
-  tableWidget->horizontalHeader()->setVisible(false);
-  //Merge the top row (Row 0) into two separate dual-column headers
-  //Arguments: setSpan(targetRow, targetColumn, rowSpan, columnSpan)
-  tableWidget->setSpan(0, 0, 1, 2); // Merges Col 0 and Col 1
-  tableWidget->setSpan(0, 2, 1, 2); // Merges Col 2 and Col 3
-  //Create and style Header 1 (Personal Info)
-  QTableWidgetItem *header1 = new QTableWidgetItem("Bremsstrahlung Shape");
-  header1->setTextAlignment(Qt::AlignCenter);
-  header1->setFlags(header1->flags() & ~Qt::ItemIsEditable); // Read-only
-  header1->setBackground(Qt::lightGray); 
-  tableWidget->setItem(0, 0, header1); // Must place in top-left cell of the span
-  //Create and style Header 2 (Contact Info)
-  QTableWidgetItem *header2 = new QTableWidgetItem("Sample Densities");
-  header2->setTextAlignment(Qt::AlignCenter);
-  header2->setFlags(header2->flags() & ~Qt::ItemIsEditable); // Read-only
-  header2->setBackground(Qt::lightGray); 
-  tableWidget->setItem(0, 2, header2); // Must place in top-left cell of the span
-  //Populate Row 1 (Sub-headers for the 4 individual columns)
-  tableWidget->setItem(1, 0, new QTableWidgetItem("Scaling Constant (C)"));
-  tableWidget->setItem(1, 2, new QTableWidgetItem("Rho U"));
-  //Populate Row 2 (Example Data)
-  tableWidget->setItem(2, 0, new QTableWidgetItem("Shape Constatnt (X)"));
-  tableWidget->setItem(2, 2, new QTableWidgetItem("Rho Pu"));
-  tableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
-  tableWidget->setSelectionBehavior(QAbstractItemView::SelectRows);
-  tableWidget->setSelectionMode(QAbstractItemView::SingleSelection);
-  tableWidget->resizeRowsToContents();
-  int h = tableWidget->horizontalHeader()->height() +
-          tableWidget->verticalHeader()->length() +
-          2 * tableWidget->frameWidth();
-  tableWidget->setFixedHeight(h);
-  tableWidget->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
-
-  KEDFitDetailsFreeTableHLayout->addWidget(tableWidget);
+  //Add in Ceres diagnostics group of widgets
+  m_ceresKEDDiagnostics = new CeresDiagnosticsWidget;
 
   //Add the H layouts to the V layout
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsTitleHLayout);
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsSubtitleHLayout);
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsSubsubtitleHLayout);
   KEDFitDetailsVLayout->addItem(new QSpacerItem(1, 30, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsConvTitleHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsTermHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsCostTitleHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsCostHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsResidualHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsPerformTitleHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsPerformHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsTimeHLayout);
-  KEDFitDetailsVLayout->addLayout(KEDFitDetailsFreeTableHLayout);
+  KEDFitDetailsVLayout->addWidget(m_ceresKEDDiagnostics);
   KEDFitDetailsVLayout->addStretch(1);
 
   return KEDResultsCeresPage;
@@ -2112,205 +1922,15 @@ QWidget* MainWindow::layout_XRF_results_ceres_tab()
   XRFFitDetailsSubsubtitleHLayout->addWidget(XRFFitDetailsSubsubtitleLabel);
   XRFFitDetailsSubsubtitleHLayout->setAlignment(XRFFitDetailsSubsubtitleLabel, Qt::AlignCenter);
 
-  //Horizontal layout for Algorithm & Convergence title.
-  QHBoxLayout* XRFFitDetailsConvTitleHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsConvTitleLabel = new QLabel;
-  XRFFitDetailsConvTitleLabel->setText("Algorithm & Convergence");
-  XRFFitDetailsConvTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  XRFFitDetailsConvTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsConvTitleHLayout->addWidget(XRFFitDetailsConvTitleLabel);
-  XRFFitDetailsConvTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for termination line.
-  QHBoxLayout* XRFFitDetailsTermHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsAlgoLabel = new QLabel;
-  XRFFitDetailsAlgoLabel->setText("Algorithm Type:");
-  m_XRFFitDetailsAlgoField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsTermLabel = new QLabel;
-  XRFFitDetailsTermLabel->setText("Termination Type:");
-  m_XRFFitDetailsTermField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsMsgLabel = new QLabel;
-  XRFFitDetailsMsgLabel->setText("Message:");
-  m_XRFFitDetailsMsgField = new NonUpdatableLabel;
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(XRFFitDetailsAlgoLabel);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(m_XRFFitDetailsAlgoField);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(XRFFitDetailsTermLabel);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(m_XRFFitDetailsTermField);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(XRFFitDetailsMsgLabel);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTermHLayout->addWidget(m_XRFFitDetailsMsgField);
-  XRFFitDetailsTermHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for Cost and Residuals title.
-  QHBoxLayout* XRFFitDetailsCostTitleHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsCostTitleLabel = new QLabel;
-  XRFFitDetailsCostTitleLabel->setText("Cost and Residuals");
-  XRFFitDetailsCostTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  XRFFitDetailsCostTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostTitleHLayout->addWidget(XRFFitDetailsCostTitleLabel);
-  XRFFitDetailsCostTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for cost line.
-  QHBoxLayout* XRFFitDetailsCostHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsInitCostLabel = new QLabel;
-  XRFFitDetailsInitCostLabel->setText("Initial Cost:");
-  m_XRFFitDetailsInitCostField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsFinalCostLabel = new QLabel;
-  XRFFitDetailsFinalCostLabel->setText("Final Cost:");
-  m_XRFFitDetailsFinalCostField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsCostDropLabel = new QLabel;
-  XRFFitDetailsCostDropLabel->setText("Cost Drop:");
-  m_XRFFitDetailsCostDropField = new NonUpdatableLabel;
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(XRFFitDetailsInitCostLabel);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(m_XRFFitDetailsInitCostField);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(XRFFitDetailsFinalCostLabel);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(m_XRFFitDetailsFinalCostField);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(XRFFitDetailsCostDropLabel);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsCostHLayout->addWidget(m_XRFFitDetailsCostDropField);
-  XRFFitDetailsCostHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for residuals line.
-  QHBoxLayout* XRFFitDetailsResidualHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsResidualLabel = new QLabel;
-  XRFFitDetailsResidualLabel->setText("Number of Residuals Evals:");
-  m_XRFFitDetailsResidualField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsJacobianLabel = new QLabel;
-  XRFFitDetailsJacobianLabel->setText("Number of Jacobian Evals:");
-  m_XRFFitDetailsJacobianField = new NonUpdatableLabel;
-  XRFFitDetailsResidualHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsResidualHLayout->addWidget(XRFFitDetailsResidualLabel);
-  XRFFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsResidualHLayout->addWidget(m_XRFFitDetailsResidualField);
-  XRFFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsResidualHLayout->addWidget(XRFFitDetailsJacobianLabel);
-  XRFFitDetailsResidualHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsResidualHLayout->addWidget(m_XRFFitDetailsJacobianField);
-  XRFFitDetailsResidualHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for Execution Performance & Iterations title.
-  QHBoxLayout* XRFFitDetailsPerformTitleHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsPerformTitleLabel = new QLabel;
-  XRFFitDetailsPerformTitleLabel->setText("Execution Performance & Iterations");
-  XRFFitDetailsPerformTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
-  XRFFitDetailsPerformTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformTitleHLayout->addWidget(XRFFitDetailsPerformTitleLabel);
-  XRFFitDetailsPerformTitleHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for performance line.
-  QHBoxLayout* XRFFitDetailsPerformHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsTotalItLabel = new QLabel;
-  XRFFitDetailsTotalItLabel->setText("Total Iterations:");
-  m_XRFFitDetailsTotalItField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsSuccItLabel = new QLabel;
-  XRFFitDetailsSuccItLabel->setText("Successful Iterations:");
-  m_XRFFitDetailsSuccItField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsUnsuccItLabel = new QLabel;
-  XRFFitDetailsUnsuccItLabel->setText("Unsuccessful Iterations:");
-  m_XRFFitDetailsUnsuccItField = new NonUpdatableLabel;
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(XRFFitDetailsTotalItLabel);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(m_XRFFitDetailsTotalItField);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(XRFFitDetailsSuccItLabel);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(m_XRFFitDetailsSuccItField);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(XRFFitDetailsUnsuccItLabel);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsPerformHLayout->addWidget(m_XRFFitDetailsUnsuccItField);
-  XRFFitDetailsPerformHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for time line.
-  QHBoxLayout* XRFFitDetailsTimeHLayout = new QHBoxLayout();
-  QLabel* XRFFitDetailsTotalTimeLabel = new QLabel;
-  XRFFitDetailsTotalTimeLabel->setText("Total Time (s):");
-  m_XRFFitDetailsTotalTimeField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsJacobTimeLabel = new QLabel;
-  XRFFitDetailsJacobTimeLabel->setText("Jacobian Eval. Time (s):");
-  m_XRFFitDetailsJacobTimeField = new NonUpdatableLabel;
-  QLabel* XRFFitDetailsLinSolveTimeLabel = new QLabel;
-  XRFFitDetailsLinSolveTimeLabel->setText("Linear Solver Time (s):");
-  m_XRFFitDetailsLinSolveTimeField = new NonUpdatableLabel;
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(XRFFitDetailsTotalTimeLabel);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(m_XRFFitDetailsTotalTimeField);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(XRFFitDetailsJacobTimeLabel);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(m_XRFFitDetailsJacobTimeField);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(XRFFitDetailsLinSolveTimeLabel);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(3, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsTimeHLayout->addWidget(m_XRFFitDetailsLinSolveTimeField);
-  XRFFitDetailsTimeHLayout->addItem(new QSpacerItem(100, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  ////Horizontal layout for free parameter table.
-  //QHBoxLayout* XRFFitDetailsFreeTableHLayout = new QHBoxLayout();
-  //// Create a table with 4 rows and 4 columns
-  //QTableWidget *tableWidget = new QTableWidget(4, 4, this);
-  ////Hide the default built-in horizontal header
-  //tableWidget->horizontalHeader()->setVisible(false);
-  ////Merge the top row (Row 0) into two separate dual-column headers
-  ////Arguments: setSpan(targetRow, targetColumn, rowSpan, columnSpan)
-  //tableWidget->setSpan(0, 0, 1, 2); // Merges Col 0 and Col 1
-  //tableWidget->setSpan(0, 2, 1, 2); // Merges Col 2 and Col 3
-  ////Create and style Header 1 (Personal Info)
-  //QTableWidgetItem *header1 = new QTableWidgetItem("Bremsstrahlung Shape");
-  //header1->setTextAlignment(Qt::AlignCenter);
-  //header1->setFlags(header1->flags() & ~Qt::ItemIsEditable); // Read-only
-  //header1->setBackground(Qt::lightGray); 
-  //tableWidget->setItem(0, 0, header1); // Must place in top-left cell of the span
-  ////Create and style Header 2 (Contact Info)
-  //QTableWidgetItem *header2 = new QTableWidgetItem("Sample Densities");
-  //header2->setTextAlignment(Qt::AlignCenter);
-  //header2->setFlags(header2->flags() & ~Qt::ItemIsEditable); // Read-only
-  //header2->setBackground(Qt::lightGray); 
-  //tableWidget->setItem(0, 2, header2); // Must place in top-left cell of the span
-  ////Populate Row 1 (Sub-headers for the 4 individual columns)
-  //tableWidget->setItem(1, 0, new QTableWidgetItem("Scaling Constant (C)"));
-  //tableWidget->setItem(1, 2, new QTableWidgetItem("Rho U"));
-  ////Populate Row 2 (Example Data)
-  //tableWidget->setItem(2, 0, new QTableWidgetItem("Shape Constatnt (X)"));
-  //tableWidget->setItem(2, 2, new QTableWidgetItem("Rho Pu"));
-  //tableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
-  //tableWidget->setSelectionBehavior(QAbstractItemView::SelectRows);
-  //tableWidget->setSelectionMode(QAbstractItemView::SingleSelection);
-  //tableWidget->resizeRowsToContents();
-  //int h = tableWidget->horizontalHeader()->height() +
-  //        tableWidget->verticalHeader()->length() +
-  //        2 * tableWidget->frameWidth();
-  //tableWidget->setFixedHeight(h);
-  //tableWidget->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
-  //
-  //XRFFitDetailsFreeTableHLayout->addWidget(tableWidget);
+  //Add in Ceres diagnostics group of widgets
+  m_ceresXRFDiagnostics = new CeresDiagnosticsWidget;
 
   //Add the H layouts to the V layout
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsTitleHLayout);
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsSubtitleHLayout);
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsSubsubtitleHLayout);
   XRFFitDetailsVLayout->addItem(new QSpacerItem(1, 30, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsConvTitleHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsTermHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsCostTitleHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsCostHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsResidualHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsPerformTitleHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsPerformHLayout);
-  XRFFitDetailsVLayout->addLayout(XRFFitDetailsTimeHLayout);
-  //XRFFitDetailsVLayout->addLayout(XRFFitDetailsFreeTableHLayout);
+  XRFFitDetailsVLayout->addWidget(m_ceresXRFDiagnostics);
   XRFFitDetailsVLayout->addStretch(1);
 
   return XRFResultsCeresPage;
@@ -2935,20 +2555,16 @@ void MainWindow::print_KED_results(const KKEDResults& a_kedResults)
 void MainWindow::update_KED_results_state_fields()
 {
   //print the Ceres results
-  m_KEDFitDetailsAlgoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
-  m_KEDFitDetailsTermField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
-  m_KEDFitDetailsMsgField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_message));
-  m_KEDFitDetailsInitCostField->setText(QString::number(m_kedResults.m_ceresResults.m_initialCost));
-  m_KEDFitDetailsFinalCostField->setText(QString::number(m_kedResults.m_ceresResults.m_finalCost));
-  m_KEDFitDetailsCostDropField->setText(QString::number(m_kedResults.m_ceresResults.m_costDrop));
-  m_KEDFitDetailsResidualField->setText(QString::number(m_kedResults.m_ceresResults.m_numResidualEvals));
-  m_KEDFitDetailsJacobianField->setText(QString::number(m_kedResults.m_ceresResults.m_numJacobianEvals));
-  m_KEDFitDetailsTotalItField->setText(QString::number(m_kedResults.m_ceresResults.m_totalIterations));
-  m_KEDFitDetailsSuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numSuccessfulSteps));
-  m_KEDFitDetailsUnsuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numUnsuccessfulSteps));
-  m_KEDFitDetailsTotalTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_totalTime));
-  m_KEDFitDetailsJacobTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_jacobianTime));
-  m_KEDFitDetailsLinSolveTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_linearSolverTime));
+  m_ceresKEDDiagnostics->m_algoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
+  m_ceresKEDDiagnostics->m_terminationField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
+  m_ceresKEDDiagnostics->m_msgField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_message));
+  m_ceresKEDDiagnostics->m_initCostField->setText(QString::number(m_kedResults.m_ceresResults.m_initialCost));
+  m_ceresKEDDiagnostics->m_finalCostField->setText(QString::number(m_kedResults.m_ceresResults.m_finalCost));
+  m_ceresKEDDiagnostics->m_chiSqField->setText(QString::number(m_kedResults.m_ceresResults.m_reducedChiSquared));
+  m_ceresKEDDiagnostics->m_gradMaxField->setText(QString::number(m_kedResults.m_ceresResults.m_gradMaxNorm));
+  m_ceresKEDDiagnostics->m_relDecreaseField->setText(QString::number(m_kedResults.m_ceresResults.m_relDecrease));
+  m_ceresKEDDiagnostics->m_stepSuccessField->setText(QString::number(m_kedResults.m_ceresResults.m_stepSucess));
+  m_ceresKEDDiagnostics->m_stepNormField->setText(QString::number(m_kedResults.m_ceresResults.m_stepNorm));
 }
 
 void MainWindow::print_XRF_results(const KXRFResults& a_xrfResults)
@@ -2961,20 +2577,16 @@ void MainWindow::print_XRF_results(const KXRFResults& a_xrfResults)
 void MainWindow::update_XRF_results_state_fields()
 {
   //print the Ceres results
-  //m_XRFFitDetailsAlgoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
-  //m_XRFFitDetailsTermField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
-  //m_XRFFitDetailsMsgField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_message));
-  //m_XRFFitDetailsInitCostField->setText(QString::number(m_kedResults.m_ceresResults.m_initialCost));
-  //m_XRFFitDetailsFinalCostField->setText(QString::number(m_kedResults.m_ceresResults.m_finalCost));
-  //m_XRFFitDetailsCostDropField->setText(QString::number(m_kedResults.m_ceresResults.m_costDrop));
-  //m_XRFFitDetailsResidualField->setText(QString::number(m_kedResults.m_ceresResults.m_numResidualEvals));
-  //m_XRFFitDetailsJacobianField->setText(QString::number(m_kedResults.m_ceresResults.m_numJacobianEvals));
-  //m_XRFFitDetailsTotalItField->setText(QString::number(m_kedResults.m_ceresResults.m_totalIterations));
-  //m_XRFFitDetailsSuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numSuccessfulSteps));
-  //m_XRFFitDetailsUnsuccItField->setText(QString::number(m_kedResults.m_ceresResults.m_numUnsuccessfulSteps));
-  //m_XRFFitDetailsTotalTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_totalTime));
-  //m_XRFFitDetailsJacobTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_jacobianTime));
-  //m_XRFFitDetailsLinSolveTimeField->setText(QString::number(m_kedResults.m_ceresResults.m_linearSolverTime));
+  m_ceresXRFDiagnostics->m_algoField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_linearSolverType));
+  m_ceresXRFDiagnostics->m_terminationField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_terminationType));
+  m_ceresXRFDiagnostics->m_msgField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_message));
+  m_ceresXRFDiagnostics->m_initCostField->setText(QString::number(m_xrfResults.m_ceresResults.m_initialCost));
+  m_ceresXRFDiagnostics->m_finalCostField->setText(QString::number(m_xrfResults.m_ceresResults.m_finalCost));
+  m_ceresXRFDiagnostics->m_chiSqField->setText(QString::number(m_xrfResults.m_ceresResults.m_reducedChiSquared));
+  m_ceresXRFDiagnostics->m_gradMaxField->setText(QString::number(m_xrfResults.m_ceresResults.m_gradMaxNorm));
+  m_ceresXRFDiagnostics->m_relDecreaseField->setText(QString::number(m_xrfResults.m_ceresResults.m_relDecrease));
+  m_ceresXRFDiagnostics->m_stepSuccessField->setText(QString::number(m_xrfResults.m_ceresResults.m_stepSucess));
+  m_ceresXRFDiagnostics->m_stepNormField->setText(QString::number(m_xrfResults.m_ceresResults.m_stepNorm));
 }
 
 void MainWindow::print_results_summary(const KResultsSummary& a_resultsSummary)

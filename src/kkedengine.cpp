@@ -266,42 +266,42 @@ bool KKEDEngine::fitting_analysis(const double a_sampTemp)
   // --------------------------------------------------------------
   // Store results and emit signals
   // --------------------------------------------------------------
-  m_kedResults.m_ceresResults.m_terminationType = ceres::TerminationTypeToString(summary.termination_type);
-  m_kedResults.m_ceresResults.m_message = summary.message;
-  m_kedResults.m_ceresResults.m_initialCost = summary.initial_cost;
-  m_kedResults.m_ceresResults.m_finalCost = summary.final_cost;
-  m_kedResults.m_ceresResults.m_costDrop = summary.initial_cost - summary.final_cost;
-  m_kedResults.m_ceresResults.m_numResidualEvals = summary.num_residual_evaluations;
-  m_kedResults.m_ceresResults.m_numJacobianEvals = summary.num_jacobian_evaluations;
-  m_kedResults.m_ceresResults.m_numSuccessfulSteps = summary.num_successful_steps;
-  m_kedResults.m_ceresResults.m_numUnsuccessfulSteps = summary.num_unsuccessful_steps;
-  m_kedResults.m_ceresResults.m_totalIterations = summary.num_successful_steps + summary.num_unsuccessful_steps;
-  m_kedResults.m_ceresResults.m_totalTime = summary.total_time_in_seconds;
-  m_kedResults.m_ceresResults.m_jacobianTime = summary.jacobian_evaluation_time_in_seconds;
-  m_kedResults.m_ceresResults.m_linearSolverTime = summary.linear_solver_time_in_seconds;
-  m_kedResults.m_ceresResults.m_linearSolverType = ceres::LinearSolverTypeToString(summary.linear_solver_type_given);
+  m_KEDResults.m_ceresResults.m_terminationType = ceres::TerminationTypeToString(summary.termination_type);
+  m_KEDResults.m_ceresResults.m_message = summary.message;
+  m_KEDResults.m_ceresResults.m_initialCost = summary.initial_cost;
+  m_KEDResults.m_ceresResults.m_finalCost = summary.final_cost;
+  m_KEDResults.m_ceresResults.m_costDrop = summary.initial_cost - summary.final_cost;
+  m_KEDResults.m_ceresResults.m_numResidualEvals = summary.num_residual_evaluations;
+  m_KEDResults.m_ceresResults.m_numJacobianEvals = summary.num_jacobian_evaluations;
+  m_KEDResults.m_ceresResults.m_numSuccessfulSteps = summary.num_successful_steps;
+  m_KEDResults.m_ceresResults.m_numUnsuccessfulSteps = summary.num_unsuccessful_steps;
+  m_KEDResults.m_ceresResults.m_totalIterations = summary.num_successful_steps + summary.num_unsuccessful_steps;
+  m_KEDResults.m_ceresResults.m_totalTime = summary.total_time_in_seconds;
+  m_KEDResults.m_ceresResults.m_jacobianTime = summary.jacobian_evaluation_time_in_seconds;
+  m_KEDResults.m_ceresResults.m_linearSolverTime = summary.linear_solver_time_in_seconds;
+  m_KEDResults.m_ceresResults.m_linearSolverType = ceres::LinearSolverTypeToString(summary.linear_solver_type_given);
+  m_KEDResults.m_ceresResults.m_reducedChiSquared = reducedChiSquared;
+  const auto& last = summary.iterations.back();
+  m_KEDResults.m_ceresResults.m_gradMaxNorm = last.gradient_max_norm;
+  m_KEDResults.m_ceresResults.m_relDecrease = last.relative_decrease;
+  m_KEDResults.m_ceresResults.m_stepNorm    = last.step_norm; 
+  m_KEDResults.m_ceresResults.m_stepSucess  = last.step_is_successful;
 
-  m_kedResults.m_initialCost = summary.initial_cost;
-  m_kedResults.m_finalCost = summary.final_cost;
-  m_kedResults.m_numResiduals = summary.num_residuals;
-  m_kedResults.m_numParams = 5;
-  m_kedResults.m_converged = summary.IsSolutionUsable();
-
-  m_kedResults.m_uConcentration = rhoU*1000.;//*1000 to get in g/L
-  m_kedResults.m_uSigma = scaledUncertaintyU*1000.;
-  m_kedResults.m_uRSD = m_kedResults.m_uSigma/m_kedResults.m_uConcentration*100.;//*100 to get in %
-  m_kedResults.m_puConcentration = rhoPu*1000.;
-  m_kedResults.m_puSigma = scaledUncertaintyPu*1000.;
-  m_kedResults.m_puRSD = m_kedResults.m_puSigma/m_kedResults.m_puConcentration*100.;//*100 to get in %
-  m_kedResults.m_npConcentration = 0.*1000.;
-  m_kedResults.m_npSigma = 0.*1000.;
-  m_kedResults.m_npRSD = 0.;
-  m_kedResults.m_amConcentration = 0.*1000.;
-  m_kedResults.m_amSigma = 0.*1000.;
-  m_kedResults.m_amRSD = 0.;
-  m_kedResults.m_cmConcentration = 0.*1000.;
-  m_kedResults.m_cmSigma = 0.*1000.;
-  m_kedResults.m_cmRSD = 0.;
+  m_KEDResults.m_uConcentration = rhoU*1000.;//*1000 to get in g/L
+  m_KEDResults.m_uSigma = scaledUncertaintyU*1000.;
+  m_KEDResults.m_uRSD = m_KEDResults.m_uSigma/m_KEDResults.m_uConcentration*100.;//*100 to get in %
+  m_KEDResults.m_puConcentration = rhoPu*1000.;
+  m_KEDResults.m_puSigma = scaledUncertaintyPu*1000.;
+  m_KEDResults.m_puRSD = m_KEDResults.m_puSigma/m_KEDResults.m_puConcentration*100.;//*100 to get in %
+  m_KEDResults.m_npConcentration = 0.*1000.;
+  m_KEDResults.m_npSigma = 0.*1000.;
+  m_KEDResults.m_npRSD = 0.;
+  m_KEDResults.m_amConcentration = 0.*1000.;
+  m_KEDResults.m_amSigma = 0.*1000.;
+  m_KEDResults.m_amRSD = 0.;
+  m_KEDResults.m_cmConcentration = 0.*1000.;
+  m_KEDResults.m_cmSigma = 0.*1000.;
+  m_KEDResults.m_cmRSD = 0.;
   std::cout << "cd " << cdFilterDx <<std::endl;
   std::cout << "fe " << feFilterDx <<std::endl;
   std::cout << "HNO3 " << rhoMatrixMat <<std::endl;
@@ -331,14 +331,14 @@ bool KKEDEngine::fitting_analysis(const double a_sampTemp)
     }
   }
   //save the fit to the results object
-  m_kedResults.m_fitROIEnergies = fittedEs;
-  m_kedResults.m_fitROIDataCounts = fitROIData;
-  m_kedResults.m_fitROIModelCounts = fittedYs;
-  m_kedResults.m_continuumCounts = fittedContinuums;
-  m_kedResults.m_coincCounts = fittedCoinces;
+  m_KEDResults.m_fitROIEnergies = fittedEs;
+  m_KEDResults.m_fitROIDataCounts = fitROIData;
+  m_KEDResults.m_fitROIModelCounts = fittedYs;
+  m_KEDResults.m_continuumCounts = fittedContinuums;
+  m_KEDResults.m_coincCounts = fittedCoinces;
 
   //send the results to the analysisworker
-  emit send_KED_results(m_kedResults);
+  emit send_KED_results(m_KEDResults);
 
   return true;
 }

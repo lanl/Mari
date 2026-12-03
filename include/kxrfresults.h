@@ -38,18 +38,7 @@ public:
   void clear_data();
 
   //fitting statistics
-  double m_initialCost;//cost = 0.5*chi-square
-  double m_finalCost;
-  int m_numResiduals;
-  int m_numParams;
-  bool m_converged;
-  int m_degreesOfFreedom;
-  double m_chiSquared;
-  double m_reducedChiSquared;
-  std::vector<double> m_finalParams;
-  std::vector<double> m_paramUncertainties;
-  std::map<std::string, double> m_elementTotals;
-
+  KCeresResults m_ceresResults;
 
   //Fitted curve values
   std::vector<double> m_fitROIEnergies;
@@ -60,7 +49,7 @@ public:
   std::vector<double> m_residualsX;
   std::vector<double> m_residualsY;
 
-  KCeresResults m_ceresResults;
+
 };
 
 #endif 

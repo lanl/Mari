@@ -84,7 +84,7 @@ public:
 private:
   int a_message;
 
-  KKEDResults   m_kedResults;
+  KKEDResults   m_KEDResults;
 
   inline static std::vector<std::pair<double, double>> m_muPuLorentz;
   inline static std::vector<std::pair<double, double>> m_muULorentz;

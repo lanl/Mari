@@ -791,20 +791,7 @@ private:
   QCheckBox* m_kedResultsCoincCheckBox;
   
   //KED Results Ceres page
-  NonUpdatableLabel* m_KEDFitDetailsAlgoField;
-  NonUpdatableLabel* m_KEDFitDetailsTermField;
-  NonUpdatableLabel* m_KEDFitDetailsMsgField;
-  NonUpdatableLabel* m_KEDFitDetailsInitCostField;
-  NonUpdatableLabel* m_KEDFitDetailsFinalCostField;
-  NonUpdatableLabel* m_KEDFitDetailsCostDropField;
-  NonUpdatableLabel* m_KEDFitDetailsResidualField;
-  NonUpdatableLabel* m_KEDFitDetailsJacobianField;
-  NonUpdatableLabel* m_KEDFitDetailsTotalItField;
-  NonUpdatableLabel* m_KEDFitDetailsSuccItField;
-  NonUpdatableLabel* m_KEDFitDetailsUnsuccItField;
-  NonUpdatableLabel* m_KEDFitDetailsTotalTimeField;
-  NonUpdatableLabel* m_KEDFitDetailsJacobTimeField;
-  NonUpdatableLabel* m_KEDFitDetailsLinSolveTimeField;
+  CeresDiagnosticsWidget* m_ceresKEDDiagnostics;
 
   //XRF Results Plot Page
   QCustomPlot* m_xrfResultsPlot;
@@ -819,20 +806,7 @@ private:
   QCheckBox* m_xrfResultsCoincCheckBox;
   
   //XRF Results Ceres page
-  NonUpdatableLabel* m_XRFFitDetailsAlgoField;
-  NonUpdatableLabel* m_XRFFitDetailsTermField;
-  NonUpdatableLabel* m_XRFFitDetailsMsgField;
-  NonUpdatableLabel* m_XRFFitDetailsInitCostField;
-  NonUpdatableLabel* m_XRFFitDetailsFinalCostField;
-  NonUpdatableLabel* m_XRFFitDetailsCostDropField;
-  NonUpdatableLabel* m_XRFFitDetailsResidualField;
-  NonUpdatableLabel* m_XRFFitDetailsJacobianField;
-  NonUpdatableLabel* m_XRFFitDetailsTotalItField;
-  NonUpdatableLabel* m_XRFFitDetailsSuccItField;
-  NonUpdatableLabel* m_XRFFitDetailsUnsuccItField;
-  NonUpdatableLabel* m_XRFFitDetailsTotalTimeField;
-  NonUpdatableLabel* m_XRFFitDetailsJacobTimeField;
-  NonUpdatableLabel* m_XRFFitDetailsLinSolveTimeField;
+  CeresDiagnosticsWidget* m_ceresXRFDiagnostics;
 
   QTextEdit* m_summaryTextEdit;//get rid of?
   
