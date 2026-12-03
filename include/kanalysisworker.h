@@ -121,11 +121,11 @@ public slots:
 
 private:
   //use optionals since we can run the two analyses separately 
-  std::optional<KKEDResults> m_kedResults;
-  std::optional<KXRFResults> m_xrfResults;
+  std::optional<KKEDResults> m_KEDResults;
+  std::optional<KXRFResults> m_XRFResults;
   //we will always have a Ceres results and a final results
-  //KCeresResults   m_kedCeresResults;
-  //KCeresResults   m_xrfCeresResults;
+  //KCeresResults   m_KEDCeresResults;
+  //KCeresResults   m_XRFCeresResults;
   KResultsSummary m_resultsSummary;
 
   /**

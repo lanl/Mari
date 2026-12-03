@@ -24,8 +24,8 @@ bool KCalibrateEngine::calibrate_XRF()
   // --------------------------------------------------------------
   // Load the data
   // --------------------------------------------------------------
-  const std::vector<double>& energies = KFileManager::getInstance().m_xrfRefData.m_energies;
-  std::vector<double>& counts   = KFileManager::getInstance().m_xrfRefData.m_originalCounts;
+  const std::vector<double>& energies = KFileManager::getInstance().m_XRFRefData.m_energies;
+  std::vector<double>& counts   = KFileManager::getInstance().m_XRFRefData.m_originalCounts;
   const std::size_t nObs = energies.size();
 
   const parameter_data::KParameterData& constants =
@@ -273,11 +273,11 @@ bool KCalibrateEngine::calibrate_KED()
         KFileManager::getInstance().m_workingParameterSet;
 
   //using SpecUtils method to integrate low E bkgd region
-  const double lowECountSum = KFileManager::getInstance().m_kedSampData.m_measurement->gamma_integral(constants.m_KEDBkgdLowLowBound, constants.m_KEDBkgdLowHighBound);
+  const double lowECountSum = KFileManager::getInstance().m_KEDSampData.m_measurement->gamma_integral(constants.m_KEDBkgdLowLowBound, constants.m_KEDBkgdLowHighBound);
   //FRY: needs to be updated to account for fractional bins FRY//
   const int lowEChannelSum = 
-            KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowHighBound) -
-            KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowLowBound);
+            KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowHighBound) -
+            KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowLowBound);
   
   double lowECountAvg, highECountAvg;
   //make sure num channels is not zero or negative. If it is, use the bin value
@@ -288,17 +288,17 @@ bool KCalibrateEngine::calibrate_KED()
   }
   else
   {
-    int bin = KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowHighBound);
-    lowECountAvg = KFileManager::getInstance().m_kedSampData.m_originalCounts.at(bin);
+    int bin = KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdLowHighBound);
+    lowECountAvg = KFileManager::getInstance().m_KEDSampData.m_originalCounts.at(bin);
   }
 
   //using SpecUtils method to integrate high E bkgd region
-  const double highECountSum = KFileManager::getInstance().m_kedSampData.m_measurement->gamma_integral(constants.m_KEDBkgdHighLowBound, constants.m_KEDBkgdHighHighBound);
+  const double highECountSum = KFileManager::getInstance().m_KEDSampData.m_measurement->gamma_integral(constants.m_KEDBkgdHighLowBound, constants.m_KEDBkgdHighHighBound);
 
   //FRY: needs to be updated to account for fractional bins FRY//
   const int highEChannelSum = 
-            KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighHighBound) -
-            KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighLowBound);
+            KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighHighBound) -
+            KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighLowBound);
   
   //make sure num channels is not zero or negative. If it is, use the bin value
   //at right side of bkgd region
@@ -308,12 +308,12 @@ bool KCalibrateEngine::calibrate_KED()
   }
   else
   {
-    int bin = KFileManager::getInstance().m_kedSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighHighBound);
-    highECountAvg = KFileManager::getInstance().m_kedSampData.m_originalCounts.at(bin);
+    int bin = KFileManager::getInstance().m_KEDSampData.m_measurement->find_gamma_channel(constants.m_KEDBkgdHighHighBound);
+    highECountAvg = KFileManager::getInstance().m_KEDSampData.m_originalCounts.at(bin);
   }
 
   //using SpecUtils method to integrate ROI denominator region
-  const double roiCountSum = KFileManager::getInstance().m_kedSampData.m_measurement->gamma_integral(constants.m_KEDBkgdLowHighBound, constants.m_KEDBkgdHighLowBound);
+  const double roiCountSum = KFileManager::getInstance().m_KEDSampData.m_measurement->gamma_integral(constants.m_KEDBkgdLowHighBound, constants.m_KEDBkgdHighLowBound);
 
   //loop over data and calculate the continuum spectrum
   for (int bin = 0; bin < numChannels; ++bin) 
@@ -332,7 +332,7 @@ bool KCalibrateEngine::calibrate_KED()
 std::vector<double> KCalibrateEngine::compute_coinc_summing(const std::vector<double>& a_counts)
 {
   std::vector<double> coincCounts;
-  const double liveTime = KFileManager::getInstance().m_kedSampData.m_measurement->live_time();
+  const double liveTime = KFileManager::getInstance().m_KEDSampData.m_measurement->live_time();
   //FRY: This constant needs to be added to paramter set //FRY
   const double coincTime = 0.00000085; 
   const int numChan = a_counts.size();
@@ -353,7 +353,7 @@ std::vector<double> KCalibrateEngine::compute_coinc_summing(const std::vector<do
 std::vector<double> KCalibrateEngine::compute_coinc_summing_tsn(const std::vector<double>& a_counts)
 {
   std::vector<double> coincCounts;
-  const double liveTime = KFileManager::getInstance().m_kedSampData.m_measurement->live_time();
+  const double liveTime = KFileManager::getInstance().m_KEDSampData.m_measurement->live_time();
   //FRY: This constant needs to be added to paramter set //FRY
   const double coincTime = 0.00000085; 
   const int numChan = a_counts.size();

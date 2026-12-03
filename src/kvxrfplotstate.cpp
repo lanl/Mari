@@ -58,12 +58,12 @@ void KXRFDefaultPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Sample only state-------------------------------------------------//
 KXRFSampPlotState::KXRFSampPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_xrfSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_xrfSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_xrfSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_XRFSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_XRFSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_XRFSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFSampPlotState object constructed");
 }
@@ -82,8 +82,8 @@ void KXRFSampPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -148,12 +148,12 @@ void KXRFSampPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Background only state---------------------------------------------//
 KXRFBkgdPlotState::KXRFBkgdPlotState()
-: m_qBkgdCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_xrfBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_xrfBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_energies.end())
+: m_qBkgdCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_XRFBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_XRFBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFBkgdPlotState object constructed");
 }
@@ -172,8 +172,8 @@ void KXRFBkgdPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfBkgdData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFBkgdData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -239,12 +239,12 @@ void KXRFBkgdPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Reference only state----------------------------------------------//
 KXRFRefPlotState::KXRFRefPlotState()
-: m_qRefCounts(KFileManager::getInstance().m_xrfRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_xrfRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_xrfRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_energies.end())
+: m_qRefCounts(KFileManager::getInstance().m_XRFRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_XRFRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_XRFRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFRefPlotState object constructed");
 }
@@ -263,8 +263,8 @@ void KXRFRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFRefData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -329,18 +329,18 @@ void KXRFRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Sample & background state-----------------------------------------//
 KXRFSampBkgdPlotState::KXRFSampBkgdPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_xrfSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_xrfSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_xrfSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_energies.end()),
-  m_qBkgdCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_xrfBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_xrfBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_XRFSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_XRFSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_XRFSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_energies.end()),
+  m_qBkgdCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_XRFBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_XRFBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFSampBkgdPlotState object constructed");
 }
@@ -359,10 +359,10 @@ void KXRFSampBkgdPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts,
-                               KFileManager::getInstance().m_xrfBkgdData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_energies,
-                               KFileManager::getInstance().m_xrfBkgdData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts,
+                               KFileManager::getInstance().m_XRFBkgdData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_energies,
+                               KFileManager::getInstance().m_XRFBkgdData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -432,18 +432,18 @@ void KXRFSampBkgdPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Sample & reference state------------------------------------------//
 KXRFSampRefPlotState::KXRFSampRefPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_xrfSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_xrfSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_xrfSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_xrfRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_xrfRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_xrfRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_XRFSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_XRFSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_XRFSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_XRFRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_XRFRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_XRFRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFSampRefPlotState object constructed");
 }
@@ -462,10 +462,10 @@ void KXRFSampRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts,
-                               KFileManager::getInstance().m_xrfRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_energies,
-                               KFileManager::getInstance().m_xrfRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts,
+                               KFileManager::getInstance().m_XRFRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_energies,
+                               KFileManager::getInstance().m_XRFRefData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -535,18 +535,18 @@ void KXRFSampRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------Background & reference state--------------------------------------//
 KXRFBkgdRefPlotState::KXRFBkgdRefPlotState()
-: m_qBkgdCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_xrfBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_xrfBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_xrfRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_xrfRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_xrfRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_energies.end())
+: m_qBkgdCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_XRFBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_XRFBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_XRFRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_XRFRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_XRFRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFBkgdRefPlotState object constructed");
 }
@@ -565,10 +565,10 @@ void KXRFBkgdRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts,
-                               KFileManager::getInstance().m_xrfRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfBkgdData.m_energies,
-                               KFileManager::getInstance().m_xrfRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts,
+                               KFileManager::getInstance().m_XRFRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFBkgdData.m_energies,
+                               KFileManager::getInstance().m_XRFRefData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -638,24 +638,24 @@ void KXRFBkgdRefPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 
 //----------All three state---------------------------------------------------//
 KXRFAllPlotState::KXRFAllPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_xrfSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_xrfSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_xrfSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfSampData.m_energies.end()),
-  m_qBkgdCounts(KFileManager::getInstance().m_xrfBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_xrfBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_xrfBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfBkgdData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_xrfRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_xrfRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_xrfRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_xrfRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_xrfRefData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_XRFSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_XRFSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_XRFSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFSampData.m_energies.end()),
+  m_qBkgdCounts(KFileManager::getInstance().m_XRFBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_XRFBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_XRFBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFBkgdData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_XRFRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_XRFRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_XRFRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_XRFRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_XRFRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KXRFAllPlotState object constructed");
 }
@@ -674,12 +674,12 @@ void KXRFAllPlotState::apply(QCustomPlot* xrfPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts,
-                               KFileManager::getInstance().m_xrfBkgdData.m_counts,
-                               KFileManager::getInstance().m_xrfRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_energies,
-                               KFileManager::getInstance().m_xrfBkgdData.m_energies,
-                               KFileManager::getInstance().m_xrfRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts,
+                               KFileManager::getInstance().m_XRFBkgdData.m_counts,
+                               KFileManager::getInstance().m_XRFRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_energies,
+                               KFileManager::getInstance().m_XRFBkgdData.m_energies,
+                               KFileManager::getInstance().m_XRFRefData.m_energies);
   if (xrfPlot) 
   {
     //not checking to make sure there is data since this already done

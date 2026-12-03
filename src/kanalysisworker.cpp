@@ -67,32 +67,32 @@ void KAnalysisWorker::set_temp(const double a_temp)
 
 void KAnalysisWorker::set_KED_sample_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedSampleFile = a_file;
+  m_resultsSummary.m_KEDSampleFile = a_file;
 }
 
 void KAnalysisWorker::set_KED_bkgd_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedBkgdFile = a_file;
+  m_resultsSummary.m_KEDBkgdFile = a_file;
 }
 
 void KAnalysisWorker::set_KED_ref_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedRefFile = a_file;
+  m_resultsSummary.m_KEDRefFile = a_file;
 }
 
 void KAnalysisWorker::set_XRF_sample_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfSampleFile = a_file;
+  m_resultsSummary.m_XRFSampleFile = a_file;
 }
 
 void KAnalysisWorker::set_XRF_bkgd_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfBkgdFile = a_file;
+  m_resultsSummary.m_XRFBkgdFile = a_file;
 }
 
 void KAnalysisWorker::set_XRF_ref_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfRefFile = a_file;
+  m_resultsSummary.m_XRFRefFile = a_file;
 }
 
 void KAnalysisWorker::set_param_set(const QString& a_paramSet)
@@ -183,54 +183,54 @@ void KAnalysisWorker::process_results()
     //
 
   //now emit the final results for printing in GUI
-  if (m_kedResults) 
+  if (m_KEDResults) 
   {
     //calculate the residuals and add to ked results
     std::vector<double> residualX;
-    std::vector<double> residualY = KMath::calculate_normalized_residuals<KKEDResults>(m_kedResults.value(),
+    std::vector<double> residualY = KMath::calculate_normalized_residuals<KKEDResults>(m_KEDResults.value(),
                                                                                 residualX);
-    m_kedResults->m_residualsX = residualX;
-    m_kedResults->m_residualsY = residualY;
+    m_KEDResults->m_residualsX = residualX;
+    m_KEDResults->m_residualsY = residualY;
 
     //For now we aren't doing any math and just setting final equal to KED fit
     //value
-    m_resultsSummary.m_uConcentration  = m_kedResults->m_uConcentration;
-    m_resultsSummary.m_npConcentration = m_kedResults->m_npConcentration;
-    m_resultsSummary.m_puConcentration = m_kedResults->m_puConcentration;
-    m_resultsSummary.m_amConcentration = m_kedResults->m_amConcentration;
-    m_resultsSummary.m_cmConcentration = m_kedResults->m_cmConcentration;
+    m_resultsSummary.m_uConcentration  = m_KEDResults->m_uConcentration;
+    m_resultsSummary.m_npConcentration = m_KEDResults->m_npConcentration;
+    m_resultsSummary.m_puConcentration = m_KEDResults->m_puConcentration;
+    m_resultsSummary.m_amConcentration = m_KEDResults->m_amConcentration;
+    m_resultsSummary.m_cmConcentration = m_KEDResults->m_cmConcentration;
     //sigma
-    m_resultsSummary.m_uSigma  = m_kedResults->m_uSigma;
-    m_resultsSummary.m_npSigma = m_kedResults->m_npSigma;
-    m_resultsSummary.m_puSigma = m_kedResults->m_puSigma;
-    m_resultsSummary.m_amSigma = m_kedResults->m_amSigma;
-    m_resultsSummary.m_cmSigma = m_kedResults->m_cmSigma;
+    m_resultsSummary.m_uSigma  = m_KEDResults->m_uSigma;
+    m_resultsSummary.m_npSigma = m_KEDResults->m_npSigma;
+    m_resultsSummary.m_puSigma = m_KEDResults->m_puSigma;
+    m_resultsSummary.m_amSigma = m_KEDResults->m_amSigma;
+    m_resultsSummary.m_cmSigma = m_KEDResults->m_cmSigma;
     //RSD
-    m_resultsSummary.m_uRSD  = m_kedResults->m_uRSD;
-    m_resultsSummary.m_npRSD = m_kedResults->m_npRSD;
-    m_resultsSummary.m_puRSD = m_kedResults->m_puRSD;
-    m_resultsSummary.m_amRSD = m_kedResults->m_amRSD;
-    m_resultsSummary.m_cmRSD = m_kedResults->m_cmRSD;
+    m_resultsSummary.m_uRSD  = m_KEDResults->m_uRSD;
+    m_resultsSummary.m_npRSD = m_KEDResults->m_npRSD;
+    m_resultsSummary.m_puRSD = m_KEDResults->m_puRSD;
+    m_resultsSummary.m_amRSD = m_KEDResults->m_amRSD;
+    m_resultsSummary.m_cmRSD = m_KEDResults->m_cmRSD;
 
     //Send KED results to the Results Manager
     connect(this, &KAnalysisWorker::send_KED_results, 
             &KResultsManager::getInstance(), &KResultsManager::receive_KED_results);
-    emit send_KED_results(m_kedResults.value());
+    emit send_KED_results(m_KEDResults.value());
   }
 
-  if (m_xrfResults) 
+  if (m_XRFResults) 
   {
     //calculate the residuals and add to XRF results
     std::vector<double> residualX;
-    std::vector<double> residualY = KMath::calculate_normalized_residuals<KXRFResults>(m_xrfResults.value(),
+    std::vector<double> residualY = KMath::calculate_normalized_residuals<KXRFResults>(m_XRFResults.value(),
                                                                                 residualX);
-    m_xrfResults->m_residualsX = residualX;
-    m_xrfResults->m_residualsY = residualY;
+    m_XRFResults->m_residualsX = residualX;
+    m_XRFResults->m_residualsY = residualY;
 
     //Send XRF results to the Results Manager
     connect(this, &KAnalysisWorker::send_XRF_results, 
             &KResultsManager::getInstance(), &KResultsManager::receive_XRF_results);
-    emit send_XRF_results(m_xrfResults.value());
+    emit send_XRF_results(m_XRFResults.value());
   }
 
   //Send final results to the Results Manager
@@ -242,10 +242,10 @@ void KAnalysisWorker::process_results()
 
 void KAnalysisWorker::receive_KED_results(const KKEDResults& a_kedResults) 
 {
-  m_kedResults = a_kedResults;
+  m_KEDResults = a_kedResults;
 }
 
 void KAnalysisWorker::receive_XRF_results(const KXRFResults& a_xrfResults) 
 {
-  m_xrfResults = a_xrfResults;
+  m_XRFResults = a_xrfResults;
 }

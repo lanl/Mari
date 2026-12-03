@@ -68,12 +68,12 @@ void KKEDDefaultPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Sample only state-------------------------------------------------//
 KKEDSampPlotState::KKEDSampPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_kedSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_kedSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_kedSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_KEDSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_KEDSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_KEDSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDSampPlotState object constructed");
 }
@@ -93,8 +93,8 @@ void KKEDSampPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -168,12 +168,12 @@ void KKEDSampPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Background only state---------------------------------------------//
 KKEDBkgdPlotState::KKEDBkgdPlotState()
-: m_qBkgdCounts(KFileManager::getInstance().m_kedBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_kedBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_kedBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_energies.end())
+: m_qBkgdCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_KEDBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_KEDBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDBkgdPlotState object constructed");
 }
@@ -193,8 +193,8 @@ void KKEDBkgdPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedBkgdData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedBkgdData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDBkgdData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -267,12 +267,12 @@ void KKEDBkgdPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Reference only state----------------------------------------------//
 KKEDRefPlotState::KKEDRefPlotState()
-: m_qRefCounts(KFileManager::getInstance().m_kedRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_kedRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_kedRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_energies.end())
+: m_qRefCounts(KFileManager::getInstance().m_KEDRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_KEDRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_KEDRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKERefPlotState object constructed");
 }
@@ -292,8 +292,8 @@ void KKEDRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDRefData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -366,18 +366,18 @@ void KKEDRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Sample & background state-----------------------------------------//
 KKEDSampBkgdPlotState::KKEDSampBkgdPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_kedSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_kedSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_kedSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_energies.end()),
-  m_qBkgdCounts(KFileManager::getInstance().m_kedBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_kedBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_kedBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_KEDSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_KEDSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_KEDSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_energies.end()),
+  m_qBkgdCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_KEDBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_KEDBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDSampBkgdPlotState object constructed");
 }
@@ -396,10 +396,10 @@ void KKEDSampBkgdPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
                                                         bool a_isFitted)
 { 
   //Need max counts and energy to set plot scale.
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts,
-                               KFileManager::getInstance().m_kedBkgdData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_energies,
-                               KFileManager::getInstance().m_kedBkgdData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts,
+                               KFileManager::getInstance().m_KEDBkgdData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_energies,
+                               KFileManager::getInstance().m_KEDBkgdData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -477,18 +477,18 @@ void KKEDSampBkgdPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Sample & reference state------------------------------------------//
 KKEDSampRefPlotState::KKEDSampRefPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_kedSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_kedSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_kedSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_kedRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_kedRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_kedRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_KEDSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_KEDSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_KEDSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_KEDRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_KEDRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_KEDRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDSampRefPlotState object constructed");
 }
@@ -508,10 +508,10 @@ void KKEDSampRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts,
-                               KFileManager::getInstance().m_kedRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_energies,
-                               KFileManager::getInstance().m_kedRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts,
+                               KFileManager::getInstance().m_KEDRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_energies,
+                               KFileManager::getInstance().m_KEDRefData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -589,18 +589,18 @@ void KKEDSampRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------Background & reference state--------------------------------------//
 KKEDBkgdRefPlotState::KKEDBkgdRefPlotState()
-: m_qBkgdCounts(KFileManager::getInstance().m_kedBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_kedBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_kedBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_kedRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_kedRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_kedRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_energies.end())
+: m_qBkgdCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_KEDBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_KEDBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_KEDRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_KEDRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_KEDRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDBkgdRefPlotState object constructed");
 }
@@ -620,10 +620,10 @@ void KKEDBkgdRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedBkgdData.m_counts,
-                                      KFileManager::getInstance().m_kedRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedBkgdData.m_energies,
-                                      KFileManager::getInstance().m_kedRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts,
+                                      KFileManager::getInstance().m_KEDRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDBkgdData.m_energies,
+                                      KFileManager::getInstance().m_KEDRefData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done
@@ -701,24 +701,24 @@ void KKEDBkgdRefPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 
 //----------All three state---------------------------------------------------//
 KKEDAllPlotState::KKEDAllPlotState()
-: m_qSampCounts(KFileManager::getInstance().m_kedSampData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedSampData.m_counts.end()),
-  m_qSampChannels(KFileManager::getInstance().m_kedSampData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_channels.end()),
-  m_qSampEnergies(KFileManager::getInstance().m_kedSampData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedSampData.m_energies.end()),
-  m_qBkgdCounts(KFileManager::getInstance().m_kedBkgdData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedBkgdData.m_counts.end()),
-  m_qBkgdChannels(KFileManager::getInstance().m_kedBkgdData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_channels.end()),
-  m_qBkgdEnergies(KFileManager::getInstance().m_kedBkgdData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedBkgdData.m_energies.end()),
-  m_qRefCounts(KFileManager::getInstance().m_kedRefData.m_counts.begin(), 
-                KFileManager::getInstance().m_kedRefData.m_counts.end()),
-  m_qRefChannels(KFileManager::getInstance().m_kedRefData.m_channels.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_channels.end()),
-  m_qRefEnergies(KFileManager::getInstance().m_kedRefData.m_energies.begin(), 
-                  KFileManager::getInstance().m_kedRefData.m_energies.end())
+: m_qSampCounts(KFileManager::getInstance().m_KEDSampData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDSampData.m_counts.end()),
+  m_qSampChannels(KFileManager::getInstance().m_KEDSampData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_channels.end()),
+  m_qSampEnergies(KFileManager::getInstance().m_KEDSampData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDSampData.m_energies.end()),
+  m_qBkgdCounts(KFileManager::getInstance().m_KEDBkgdData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDBkgdData.m_counts.end()),
+  m_qBkgdChannels(KFileManager::getInstance().m_KEDBkgdData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_channels.end()),
+  m_qBkgdEnergies(KFileManager::getInstance().m_KEDBkgdData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDBkgdData.m_energies.end()),
+  m_qRefCounts(KFileManager::getInstance().m_KEDRefData.m_counts.begin(), 
+                KFileManager::getInstance().m_KEDRefData.m_counts.end()),
+  m_qRefChannels(KFileManager::getInstance().m_KEDRefData.m_channels.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_channels.end()),
+  m_qRefEnergies(KFileManager::getInstance().m_KEDRefData.m_energies.begin(), 
+                  KFileManager::getInstance().m_KEDRefData.m_energies.end())
 {
   KDevLogger::getInstance().logEvent("KKEDAllPlotState object constructed");
 }
@@ -738,12 +738,12 @@ void KKEDAllPlotState::apply(QCustomPlot* kedPlot, int  a_sampColor,
 { 
   //Need max counts and energy to set plot scale.
   //KMath kmath;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts,
-                                      KFileManager::getInstance().m_kedBkgdData.m_counts,
-                                      KFileManager::getInstance().m_kedRefData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_energies,
-                                      KFileManager::getInstance().m_kedBkgdData.m_energies,
-                                      KFileManager::getInstance().m_kedRefData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts,
+                                      KFileManager::getInstance().m_KEDBkgdData.m_counts,
+                                      KFileManager::getInstance().m_KEDRefData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_energies,
+                                      KFileManager::getInstance().m_KEDBkgdData.m_energies,
+                                      KFileManager::getInstance().m_KEDRefData.m_energies);
   if (kedPlot) 
   {
     //not checking to make sure there is data since this already done

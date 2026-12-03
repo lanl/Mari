@@ -20,16 +20,16 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
 
   //Horizontal layout for KED/XRF check boxes
   QHBoxLayout* kedXRFCheckBoxHLayout = new QHBoxLayout();
-  m_kedCheckBox = new QCheckBox();
-  m_kedCheckBox->setObjectName("kedCheckBox");
-  m_kedCheckBox->setChecked(true);
+  m_KEDCheckBox = new QCheckBox();
+  m_KEDCheckBox->setObjectName("kedCheckBox");
+  m_KEDCheckBox->setChecked(true);
 
   QLabel* kedCheckLabel = new QLabel();
   kedCheckLabel->setText("K-Edge (KED)");
 
-  m_xrfCheckBox =  new QCheckBox();
-  m_xrfCheckBox->setObjectName("xrfCheckBox");
-  m_xrfCheckBox->setChecked(true);
+  m_XRFCheckBox =  new QCheckBox();
+  m_XRFCheckBox->setObjectName("xrfCheckBox");
+  m_XRFCheckBox->setChecked(true);
 
   QLabel* xrfCheckLabel = new QLabel();
   xrfCheckLabel->setText("X-Ray Fluorescence (XRF)");
@@ -42,10 +42,10 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   lowCXrfCheckLabel->setText("Low Concentration XRF");
 
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  kedXRFCheckBoxHLayout->addWidget(m_kedCheckBox);
+  kedXRFCheckBoxHLayout->addWidget(m_KEDCheckBox);
   kedXRFCheckBoxHLayout->addWidget(kedCheckLabel);
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedXRFCheckBoxHLayout->addWidget(m_xrfCheckBox);
+  kedXRFCheckBoxHLayout->addWidget(m_XRFCheckBox);
   kedXRFCheckBoxHLayout->addWidget(xrfCheckLabel);
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedXRFCheckBoxHLayout->addWidget(m_lowCXrfCheckBox);
@@ -55,15 +55,15 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   //Horizontal layout for std/advanced check boxes
   QHBoxLayout* fittingROICheckBoxHLayout = new QHBoxLayout();
   QButtonGroup* kedModeGroup = new QButtonGroup(this);
-  m_kedFittingModeButton = new QRadioButton("Spectral Fitting Method");
-  m_kedROIModeButton = new QRadioButton("Two ROI Method");
-  kedModeGroup->addButton(m_kedFittingModeButton);
-  kedModeGroup->addButton(m_kedROIModeButton);
-  m_kedFittingModeButton->setChecked(true);
+  m_KEDFittingModeButton = new QRadioButton("Spectral Fitting Method");
+  m_KEDROIModeButton = new QRadioButton("Two ROI Method");
+  kedModeGroup->addButton(m_KEDFittingModeButton);
+  kedModeGroup->addButton(m_KEDROIModeButton);
+  m_KEDFittingModeButton->setChecked(true);
   fittingROICheckBoxHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  fittingROICheckBoxHLayout->addWidget(m_kedFittingModeButton);
+  fittingROICheckBoxHLayout->addWidget(m_KEDFittingModeButton);
   fittingROICheckBoxHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fittingROICheckBoxHLayout->addWidget(m_kedROIModeButton);
+  fittingROICheckBoxHLayout->addWidget(m_KEDROIModeButton);
   fittingROICheckBoxHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
   //Horizontal layout for parameter set combo box
@@ -145,7 +145,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadKedSampLabel->setText("Sample:");
   m_loadKEDSampField = new NonUpdatableLabel;
   m_loadKEDSampField->setObjectName("loadKedSampField");
-  m_loadKEDSampField->setText(QString::fromStdString(KFileManager::getInstance().m_kedSampData.m_filename));
+  m_loadKEDSampField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDSampData.m_filename));
   DeleteButton* kedSampDelete = new DeleteButton();
   kedSampDelete->setObjectName("kedSampDelete");
 
@@ -153,7 +153,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadXrfSampLabel->setText("Sample:");
   m_loadXRFSampField = new NonUpdatableLabel;
   m_loadXRFSampField->setObjectName("loadXrfSampField");
-  m_loadXRFSampField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfSampData.m_filename));
+  m_loadXRFSampField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFSampData.m_filename));
   DeleteButton* xrfSampDelete = new DeleteButton();
   xrfSampDelete->setObjectName("xrfSampDelete");
 
@@ -173,7 +173,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadKedBkgdLabel->setText("Background:");
   m_loadKEDBkgdField = new NonUpdatableLabel;
   m_loadKEDBkgdField->setObjectName("loadKedBkgdField");
-  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_kedBkgdData.m_filename));
+  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDBkgdData.m_filename));
   DeleteButton* kedBkgdDelete = new DeleteButton();
   kedBkgdDelete->setObjectName("kedBkgdDelete");
 
@@ -181,7 +181,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadXrfBkgdLabel->setText("Background:");
   m_loadXRFBkgdField = new NonUpdatableLabel;
   m_loadXRFBkgdField->setObjectName("loadXrfBkgdField");
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
   DeleteButton* xrfBkgdDelete = new DeleteButton();
   xrfBkgdDelete->setObjectName("xrfBkgdDelete");
 
@@ -199,7 +199,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadKedRefLabel->setText("Reference:");
   m_loadKEDRefField = new NonUpdatableLabel;
   m_loadKEDRefField->setObjectName("loadKedRefField");
-  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_kedRefData.m_filename));
+  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDRefData.m_filename));
   DeleteButton* kedRefDelete = new DeleteButton();
   kedRefDelete->setObjectName("kedRefDelete");
 
@@ -207,7 +207,7 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   loadXrfRefLabel->setText("Reference:");
   m_loadXRFRefField = new NonUpdatableLabel;
   m_loadXRFRefField->setObjectName("loadXrfRefField");
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
   DeleteButton* xrfRefDelete = new DeleteButton();
   xrfRefDelete->setObjectName("xrfRefDelete");
 
@@ -330,8 +330,8 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   //connect ok button to internal slot
   connect(m_analyzeButton, &QPushButton::clicked, this, &AnalyzeDialog::on_analyze_button_clicked);
 
-  connect(m_kedCheckBox, &QCheckBox::toggled,    this, &AnalyzeDialog::on_kedCheckBox_clicked);
-  connect(m_xrfCheckBox, &QCheckBox::toggled,    this, &AnalyzeDialog::on_xrfCheckBox_clicked);
+  connect(m_KEDCheckBox, &QCheckBox::toggled,    this, &AnalyzeDialog::on_kedCheckBox_clicked);
+  connect(m_XRFCheckBox, &QCheckBox::toggled,    this, &AnalyzeDialog::on_xrfCheckBox_clicked);
   connect(kedSampDelete, &DeleteButton::clicked, this, &AnalyzeDialog::on_KED_samp_delete_button_clicked);
   connect(kedBkgdDelete, &DeleteButton::clicked, this, &AnalyzeDialog::on_KED_bkgd_delete_button_clicked);
   connect(kedRefDelete,  &DeleteButton::clicked, this, &AnalyzeDialog::on_KED_ref_delete_button_clicked);
@@ -360,18 +360,18 @@ bool AnalyzeDialog::check_if_data_loaded()
   bool kedPass = false;
   bool xrfPass = false;
 
-  if (m_kedCheckBox->isChecked())
+  if (m_KEDCheckBox->isChecked())
   {
-    kedPass = KFileManager::getInstance().m_kedSampData.m_isLoaded;
+    kedPass = KFileManager::getInstance().m_KEDSampData.m_isLoaded;
   }
   else
   {
     kedPass = true;
   }
 
-  if (m_xrfCheckBox->isChecked())
+  if (m_XRFCheckBox->isChecked())
   {
-    xrfPass = KFileManager::getInstance().m_xrfSampData.m_isLoaded;
+    xrfPass = KFileManager::getInstance().m_XRFSampData.m_isLoaded;
   }
   else
   {
@@ -385,11 +385,11 @@ bool AnalyzeDialog::can_analyze() const
 {
   bool validTemp = m_tempField->text() != "";
 
-  bool kedPass = !m_kedCheckBox->isChecked() ||
-                 KFileManager::getInstance().m_kedSampData.m_isLoaded;
+  bool kedPass = !m_KEDCheckBox->isChecked() ||
+                 KFileManager::getInstance().m_KEDSampData.m_isLoaded;
 
-  bool xrfPass = !m_xrfCheckBox->isChecked() ||
-                 KFileManager::getInstance().m_xrfSampData.m_isLoaded;
+  bool xrfPass = !m_XRFCheckBox->isChecked() ||
+                 KFileManager::getInstance().m_XRFSampData.m_isLoaded;
 
   return validTemp && kedPass && xrfPass;
 }
@@ -417,15 +417,15 @@ void AnalyzeDialog::on_kedCheckBox_clicked()
 {
   //if not doing KED analysis then 'Fitting and 2-ROI' options
   //need to be disabled
-  if (m_kedCheckBox->isChecked())
+  if (m_KEDCheckBox->isChecked())
   {
-    m_kedFittingModeButton->setVisible(true);
-    m_kedROIModeButton->setVisible(true);
+    m_KEDFittingModeButton->setVisible(true);
+    m_KEDROIModeButton->setVisible(true);
   }
   else
   {
-    m_kedFittingModeButton->setVisible(false);
-    m_kedROIModeButton->setVisible(false);
+    m_KEDFittingModeButton->setVisible(false);
+    m_KEDROIModeButton->setVisible(false);
   }
 
   update_analyze_button_state();
@@ -447,67 +447,67 @@ void AnalyzeDialog::on_load_spec_button_clicked()
 
 void AnalyzeDialog::handle_field_update()
 {
-  m_loadKEDSampField->setText(QString::fromStdString(KFileManager::getInstance().m_kedSampData.m_filename));
-  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_kedBkgdData.m_filename));
-  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_kedRefData.m_filename));
-  m_loadXRFSampField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfSampData.m_filename));
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadKEDSampField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDSampData.m_filename));
+  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDBkgdData.m_filename));
+  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDRefData.m_filename));
+  m_loadXRFSampField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFSampData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
 
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_KED_samp_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedSampData.clear_data();
+  KFileManager::getInstance().m_KEDSampData.clear_data();
   m_loadKEDSampField->setText("");
-  KFileManager::getInstance().m_kedSampData.m_loadMe = false;
-  KFileManager::getInstance().m_kedSampData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDSampData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDSampData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_KED_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedBkgdData.clear_data();
+  KFileManager::getInstance().m_KEDBkgdData.clear_data();
   m_loadKEDBkgdField->setText("");
-  KFileManager::getInstance().m_kedBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_kedBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_KED_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedRefData.clear_data();
+  KFileManager::getInstance().m_KEDRefData.clear_data();
   m_loadKEDRefField->setText("");
-  KFileManager::getInstance().m_kedRefData.m_loadMe = false;
-  KFileManager::getInstance().m_kedRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDRefData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDRefData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_XRF_samp_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfSampData.clear_data();
+  KFileManager::getInstance().m_XRFSampData.clear_data();
   m_loadXRFSampField->setText("");
-  KFileManager::getInstance().m_xrfSampData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfSampData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFSampData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFSampData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_XRF_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfBkgdData.clear_data();
+  KFileManager::getInstance().m_XRFBkgdData.clear_data();
   m_loadXRFBkgdField->setText("");
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void AnalyzeDialog::on_XRF_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfRefData.clear_data();
+  KFileManager::getInstance().m_XRFRefData.clear_data();
   m_loadXRFRefField->setText("");
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFRefData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
@@ -612,17 +612,17 @@ void AnalyzeDialog::on_thread_finished()
 
 void AnalyzeDialog::set_analysis_options(KAnalysisWorker* a_worker)
 {
-  a_worker->set_doKED(m_kedCheckBox->isChecked());
-  a_worker->set_doXRF(m_xrfCheckBox->isChecked());
+  a_worker->set_doKED(m_KEDCheckBox->isChecked());
+  a_worker->set_doXRF(m_XRFCheckBox->isChecked());
   a_worker->set_doLowCXRF(m_lowCXrfCheckBox->isChecked());
   QString sampTempStr = m_tempField->text();
   bool ok = false;
   a_worker->set_samp_temp(sampTempStr.toDouble(&ok)); //No check if !ok since QDoubleValidator does this already
 
-  if (m_kedFittingModeButton->isChecked() != m_kedROIModeButton->isChecked())
+  if (m_KEDFittingModeButton->isChecked() != m_KEDROIModeButton->isChecked())
   {
-    a_worker->set_doFittingAna(m_kedFittingModeButton->isChecked());
-    a_worker->set_doROIAna(m_kedROIModeButton->isChecked());
+    a_worker->set_doFittingAna(m_KEDFittingModeButton->isChecked());
+    a_worker->set_doROIAna(m_KEDROIModeButton->isChecked());
   }
 }
 
@@ -642,17 +642,17 @@ void AnalyzeDialog::save_analysis_header_info(KAnalysisWorker* a_worker)
   a_worker->set_param_set(m_paramComboBox->currentText());
 
   int anaMode = 3;
-  if(m_kedCheckBox->isChecked() && m_xrfCheckBox->isChecked()) anaMode = 0;
-  else if(m_kedCheckBox->isChecked() && !m_xrfCheckBox->isChecked()) anaMode = 1;
-  else if(!m_kedCheckBox->isChecked() && m_xrfCheckBox->isChecked()) anaMode = 2;
+  if(m_KEDCheckBox->isChecked() && m_XRFCheckBox->isChecked()) anaMode = 0;
+  else if(m_KEDCheckBox->isChecked() && !m_XRFCheckBox->isChecked()) anaMode = 1;
+  else if(!m_KEDCheckBox->isChecked() && m_XRFCheckBox->isChecked()) anaMode = 2;
   else anaMode = 3;
   a_worker->set_ana_mode(anaMode);
 
   int kedMode = 2;
-  if(m_kedFittingModeButton->isChecked() != m_kedROIModeButton->isChecked())
+  if(m_KEDFittingModeButton->isChecked() != m_KEDROIModeButton->isChecked())
   {
-    if(m_kedCheckBox->isChecked() && m_kedFittingModeButton->isChecked()) kedMode = 0;
-    else if(m_kedCheckBox->isChecked() && m_kedROIModeButton->isChecked()) kedMode = 1;
+    if(m_KEDCheckBox->isChecked() && m_KEDFittingModeButton->isChecked()) kedMode = 0;
+    else if(m_KEDCheckBox->isChecked() && m_KEDROIModeButton->isChecked()) kedMode = 1;
     else kedMode = 2;
   }
   a_worker->set_KED_mode(kedMode);

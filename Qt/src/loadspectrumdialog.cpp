@@ -29,7 +29,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadKedSampDelete->setObjectName("loadKedSampDelete");
   m_loadKedSampField = new NonUpdatableLabel;
   m_loadKedSampField->setObjectName("loadKedSampField");
-  m_loadKedSampField->setText(QString::fromStdString(KFileManager::getInstance().m_kedSampData.m_filename));
+  m_loadKedSampField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDSampData.m_filename));
   loadKedSampHLayout->addWidget(loadKedSampLabel);
   loadKedSampHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   loadKedSampHLayout->addWidget(m_loadKedSampField);
@@ -47,7 +47,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadKedBkgdDelete->setObjectName("loadKedBkgdDelete");
   m_loadKedBkgdField = new NonUpdatableLabel;
   m_loadKedBkgdField->setObjectName("loadKedBkgdField");
-  m_loadKedBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_kedBkgdData.m_filename));
+  m_loadKedBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDBkgdData.m_filename));
   loadKedBkgdHLayout->addWidget(loadKedBkgdLabel);
   loadKedBkgdHLayout->addWidget(m_loadKedBkgdField);
   loadKedBkgdHLayout->addWidget(loadKedBkgdDelete);
@@ -64,7 +64,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadKedRefDelete->setObjectName("loadKedRefDelete");
   m_loadKedRefField = new NonUpdatableLabel;
   m_loadKedRefField->setObjectName("loadKedRefField");
-  m_loadKedRefField->setText(QString::fromStdString(KFileManager::getInstance().m_kedRefData.m_filename));
+  m_loadKedRefField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDRefData.m_filename));
   loadKedRefHLayout->addWidget(loadKedRefLabel);
   loadKedRefHLayout->addItem(new QSpacerItem(12, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   loadKedRefHLayout->addWidget(m_loadKedRefField);
@@ -87,7 +87,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadXrfSampDelete->setObjectName("loadXrfSampDelete");
   m_loadXrfSampField = new NonUpdatableLabel;
   m_loadXrfSampField->setObjectName("loadXrfSampField");
-  m_loadXrfSampField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfSampData.m_filename));
+  m_loadXrfSampField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFSampData.m_filename));
   loadXrfSampHLayout->addWidget(loadXrfSampLabel);
   loadXrfSampHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   loadXrfSampHLayout->addWidget(m_loadXrfSampField);
@@ -105,7 +105,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadXrfBkgdDelete->setObjectName("loadXrfBkgdDelete");
   m_loadXrfBkgdField = new NonUpdatableLabel;
   m_loadXrfBkgdField->setObjectName("loadXrfBkgdField");
-  m_loadXrfBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
+  m_loadXrfBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
   loadXrfBkgdHLayout->addWidget(loadXrfBkgdLabel);
   loadXrfBkgdHLayout->addItem(new QSpacerItem(1, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   loadXrfBkgdHLayout->addWidget(m_loadXrfBkgdField);
@@ -123,7 +123,7 @@ LoadSpectrumDialog::LoadSpectrumDialog(QWidget *parent)
   loadXrfRefDelete->setObjectName("loadXrfRefDelete");
   m_loadXrfRefField = new NonUpdatableLabel;
   m_loadXrfRefField->setObjectName("loadXrfRefField");
-  m_loadXrfRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadXrfRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
   loadXrfRefHLayout->addWidget(loadXrfRefLabel);
   loadXrfRefHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   loadXrfRefHLayout->addWidget(m_loadXrfRefField);
@@ -195,162 +195,162 @@ std::string LoadSpectrumDialog::strip_path(std::string a_filenameAndPath)
 
 void LoadSpectrumDialog::on_KED_samp_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_kedSampData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_KEDSampData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_kedSampData.m_filename = filename;
+  KFileManager::getInstance().m_KEDSampData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as KED Sample");
   if (m_loadKedSampField) 
   {
     m_loadKedSampField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_kedSampData.m_loadMe = true;
+  KFileManager::getInstance().m_KEDSampData.m_loadMe = true;
 }
 
 void LoadSpectrumDialog::on_KED_bkgd_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_kedBkgdData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_KEDBkgdData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_kedBkgdData.m_filename = filename;
+  KFileManager::getInstance().m_KEDBkgdData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as KED Background");
   if (m_loadKedBkgdField) 
   {
     m_loadKedBkgdField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_kedBkgdData.m_loadMe = true;
+  KFileManager::getInstance().m_KEDBkgdData.m_loadMe = true;
 }
 
 void LoadSpectrumDialog::on_KED_ref_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_kedRefData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_KEDRefData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_kedRefData.m_filename = filename;
+  KFileManager::getInstance().m_KEDRefData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as KED Reference");
   if (m_loadKedRefField) 
   {
     m_loadKedRefField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_kedRefData.m_loadMe = true;
+  KFileManager::getInstance().m_KEDRefData.m_loadMe = true;
 }
 
 void LoadSpectrumDialog::on_XRF_samp_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_xrfSampData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_XRFSampData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_xrfSampData.m_filename = filename;
+  KFileManager::getInstance().m_XRFSampData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as XRF Sample");
   if (m_loadXrfSampField) 
   {
     m_loadXrfSampField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_xrfSampData.m_loadMe = true;
+  KFileManager::getInstance().m_XRFSampData.m_loadMe = true;
 }
 
 void LoadSpectrumDialog::on_XRF_bkgd_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_xrfBkgdData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_XRFBkgdData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_xrfBkgdData.m_filename = filename;
+  KFileManager::getInstance().m_XRFBkgdData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as XRF Background");
   if (m_loadXrfBkgdField) 
   {
     m_loadXrfBkgdField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = true;
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = true;
 }
 
 void LoadSpectrumDialog::on_XRF_ref_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_xrfRefData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_XRFRefData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_xrfRefData.m_filename = filename;
+  KFileManager::getInstance().m_XRFRefData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as XRf Reference");
   if (m_loadXrfRefField) 
   {
     m_loadXrfRefField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = true;
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = true;
 }
 
 
 void LoadSpectrumDialog::on_KED_samp_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedSampData.clear_data();
+  KFileManager::getInstance().m_KEDSampData.clear_data();
   m_loadKedSampField->setText("");
-  KFileManager::getInstance().m_kedSampData.m_loadMe = false;
-  KFileManager::getInstance().m_kedSampData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDSampData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDSampData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_KED_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedBkgdData.clear_data();
+  KFileManager::getInstance().m_KEDBkgdData.clear_data();
   m_loadKedBkgdField->setText("");
-  KFileManager::getInstance().m_kedBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_kedBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_KED_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedRefData.clear_data();
+  KFileManager::getInstance().m_KEDRefData.clear_data();
   m_loadKedRefField->setText("");
-  KFileManager::getInstance().m_kedRefData.m_loadMe = false;
-  KFileManager::getInstance().m_kedRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDRefData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDRefData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_XRF_samp_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfSampData.clear_data();
+  KFileManager::getInstance().m_XRFSampData.clear_data();
   m_loadXrfSampField->setText("");
-  KFileManager::getInstance().m_xrfSampData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfSampData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFSampData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFSampData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_XRF_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfBkgdData.clear_data();
+  KFileManager::getInstance().m_XRFBkgdData.clear_data();
   m_loadXrfBkgdField->setText("");
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_XRF_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfRefData.clear_data();
+  KFileManager::getInstance().m_XRFRefData.clear_data();
   m_loadXrfRefField->setText("");
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFRefData.m_isLoaded = false;
 }
 
 void LoadSpectrumDialog::on_ok_button_clicked()
 {
   //load selected files into memory
-  if(KFileManager::getInstance().m_kedSampData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_KEDSampData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_kedSampData);
+    emit load_spectrum(KFileManager::getInstance().m_KEDSampData);
   }
 
-  if(KFileManager::getInstance().m_kedBkgdData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_KEDBkgdData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_kedBkgdData);
+    emit load_spectrum(KFileManager::getInstance().m_KEDBkgdData);
   }
 
-  if(KFileManager::getInstance().m_kedRefData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_KEDRefData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_kedRefData);
+    emit load_spectrum(KFileManager::getInstance().m_KEDRefData);
   }
 
-  if(KFileManager::getInstance().m_xrfSampData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_XRFSampData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_xrfSampData);
+    emit load_spectrum(KFileManager::getInstance().m_XRFSampData);
   }
 
-  if(KFileManager::getInstance().m_xrfBkgdData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_XRFBkgdData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_xrfBkgdData);
+    emit load_spectrum(KFileManager::getInstance().m_XRFBkgdData);
   }
 
-  if(KFileManager::getInstance().m_xrfRefData.m_loadMe == true) 
+  if(KFileManager::getInstance().m_XRFRefData.m_loadMe == true) 
   {
-    emit load_spectrum(KFileManager::getInstance().m_xrfRefData);
+    emit load_spectrum(KFileManager::getInstance().m_XRFRefData);
   }
 
   //Now that all the data is loaded into memory, instruct the MainWindow to 

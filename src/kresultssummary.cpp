@@ -16,12 +16,12 @@ void KResultsSummary::clear_data()
   m_facility.clear();
   m_comment.clear();
 
-  m_kedSampleFile.clear();
-  m_kedBkgdFile.clear();
-  m_kedRefFile.clear();
-  m_xrfSampleFile.clear();
-  m_xrfBkgdFile.clear();
-  m_xrfRefFile.clear();
+  m_KEDSampleFile.clear();
+  m_KEDBkgdFile.clear();
+  m_KEDRefFile.clear();
+  m_XRFSampleFile.clear();
+  m_XRFBkgdFile.clear();
+  m_XRFRefFile.clear();
 
   m_paramSet.clear();
   m_sampTemp = 25.;

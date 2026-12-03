@@ -88,35 +88,35 @@ const int KFileManager::boolsToInt(const bool a_bool1, const bool a_bool2, const
 
 const int KFileManager::calc_KED_state_number()
 {
-  const int state = boolsToInt(m_kedSampData.m_isLoaded,
-                               m_kedBkgdData.m_isLoaded,
-                               m_kedRefData.m_isLoaded);
+  const int state = boolsToInt(m_KEDSampData.m_isLoaded,
+                               m_KEDBkgdData.m_isLoaded,
+                               m_KEDRefData.m_isLoaded);
   return state;
 }
 
 const int KFileManager::calc_XRF_state_number()
 {
-  const int state = boolsToInt(m_xrfSampData.m_isLoaded,
-                               m_xrfBkgdData.m_isLoaded,
-                               m_xrfRefData.m_isLoaded);
+  const int state = boolsToInt(m_XRFSampData.m_isLoaded,
+                               m_XRFBkgdData.m_isLoaded,
+                               m_XRFRefData.m_isLoaded);
   return state;
 }
 
 int KFileManager::calc_KED_plot_number()
 {
   int numKEDPlots = 0;
-  if(m_kedSampData.m_isLoaded == true) numKEDPlots+=1;
-  if(m_kedBkgdData.m_isLoaded == true) numKEDPlots+=1;
-  if(m_kedRefData.m_isLoaded == true) numKEDPlots+=1;
+  if(m_KEDSampData.m_isLoaded == true) numKEDPlots+=1;
+  if(m_KEDBkgdData.m_isLoaded == true) numKEDPlots+=1;
+  if(m_KEDRefData.m_isLoaded == true) numKEDPlots+=1;
   return numKEDPlots;
 }
 
 int KFileManager::calc_XRF_plot_number()
 {
   int numXRFPlots = 0;
-  if(m_xrfSampData.m_isLoaded == true) numXRFPlots+=1;
-  if(m_xrfBkgdData.m_isLoaded == true) numXRFPlots+=1;
-  if(m_xrfRefData.m_isLoaded  == true) numXRFPlots+=1;
+  if(m_XRFSampData.m_isLoaded == true) numXRFPlots+=1;
+  if(m_XRFBkgdData.m_isLoaded == true) numXRFPlots+=1;
+  if(m_XRFRefData.m_isLoaded  == true) numXRFPlots+=1;
   return numXRFPlots;
 }
 
@@ -199,19 +199,19 @@ KSpectralData& KFileManager::get_KED_spec_data_from_checkedID(const int a_checke
   {
     case 0:
     {
-      return m_kedSampData;
+      return m_KEDSampData;
     }
     case 1:
     {
-      return m_kedBkgdData;
+      return m_KEDBkgdData;
     }
     case 2:
     {
-      return m_kedRefData;
+      return m_KEDRefData;
     }
     default: 
     {
-      return m_kedSampData;
+      return m_KEDSampData;
     }
   }
 }
@@ -222,19 +222,19 @@ KSpectralData& KFileManager::get_XRF_spec_data_from_checkedID(const int a_checke
   {
     case 0:
     {
-      return m_xrfSampData;
+      return m_XRFSampData;
     }
     case 1:
     {
-      return m_xrfBkgdData;
+      return m_XRFBkgdData;
     }
     case 2:
     {
-      return m_xrfRefData;
+      return m_XRFRefData;
     }
     default: 
     {
-      return m_xrfSampData;
+      return m_XRFSampData;
     }
   }
 }

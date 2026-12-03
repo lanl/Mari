@@ -95,12 +95,12 @@ private:
   UpdatableLabel* m_facilityField;
   UpdatableLabel* m_commentField;
 
-  QCheckBox* m_kedCheckBox;
-  QCheckBox* m_xrfCheckBox;
+  QCheckBox* m_KEDCheckBox;
+  QCheckBox* m_XRFCheckBox;
   QCheckBox* m_lowCXrfCheckBox;
   QLabel*    m_fittingCheckLabel;
-  QRadioButton* m_kedFittingModeButton;
-  QRadioButton* m_kedROIModeButton;
+  QRadioButton* m_KEDFittingModeButton;
+  QRadioButton* m_KEDROIModeButton;
   QLabel*    m_roiCheckLabel;
 
   QComboBox* m_paramComboBox;

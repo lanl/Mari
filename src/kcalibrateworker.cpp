@@ -42,32 +42,32 @@ void KCalibrateWorker::set_comment(const QString& a_comment)
 
 void KCalibrateWorker::set_KED_sample_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedSampleFile = a_file;
+  m_resultsSummary.m_KEDSampleFile = a_file;
 }
 
 void KCalibrateWorker::set_KED_bkgd_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedBkgdFile = a_file;
+  m_resultsSummary.m_KEDBkgdFile = a_file;
 }
 
 void KCalibrateWorker::set_KED_ref_file(const QString& a_file)
 {
-  m_resultsSummary.m_kedRefFile = a_file;
+  m_resultsSummary.m_KEDRefFile = a_file;
 }
 
 void KCalibrateWorker::set_XRF_sample_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfSampleFile = a_file;
+  m_resultsSummary.m_XRFSampleFile = a_file;
 }
 
 void KCalibrateWorker::set_XRF_bkgd_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfBkgdFile = a_file;
+  m_resultsSummary.m_XRFBkgdFile = a_file;
 }
 
 void KCalibrateWorker::set_XRF_ref_file(const QString& a_file)
 {
-  m_resultsSummary.m_xrfRefFile = a_file;
+  m_resultsSummary.m_XRFRefFile = a_file;
 }
 
 void KCalibrateWorker::set_param_set(const QString& a_paramSet)

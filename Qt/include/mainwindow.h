@@ -635,93 +635,93 @@ private:
 
   //Various widgets. 
   //These are only the ones that need to be accessed at some point after creation.
-  QCustomPlot* m_kedPlot;
-  QCustomPlot* m_xrfPlot;
+  QCustomPlot* m_KEDPlot;
+  QCustomPlot* m_XRFPlot;
 
-  NonUpdatableLabel* m_kedSampFilenameField;
-  NonUpdatableLabel* m_kedSampChannelField;
-  NonUpdatableLabel* m_kedSampDateField;
-  NonUpdatableLabel* m_kedSampLTField;
-  NonUpdatableLabel* m_kedSampRTField;
-  NonUpdatableLabel* m_kedBkgdFilenameField;
-  NonUpdatableLabel* m_kedBkgdChannelField;
-  NonUpdatableLabel* m_kedBkgdDateField;
-  NonUpdatableLabel* m_kedBkgdLTField;
-  NonUpdatableLabel* m_kedBkgdRTField;
-  NonUpdatableLabel* m_kedRefFilenameField;
-  NonUpdatableLabel* m_kedRefChannelField;
-  NonUpdatableLabel* m_kedRefDateField;
-  NonUpdatableLabel* m_kedRefLTField;
-  NonUpdatableLabel* m_kedRefRTField;
-  UpdatableLabel* m_kedOffsetField;
-  UpdatableLabel* m_kedLinearField;
-  UpdatableLabel* m_kedQuadraticField;
+  NonUpdatableLabel* m_KEDSampFilenameField;
+  NonUpdatableLabel* m_KEDSampChannelField;
+  NonUpdatableLabel* m_KEDSampDateField;
+  NonUpdatableLabel* m_KEDSampLTField;
+  NonUpdatableLabel* m_KEDSampRTField;
+  NonUpdatableLabel* m_KEDBkgdFilenameField;
+  NonUpdatableLabel* m_KEDBkgdChannelField;
+  NonUpdatableLabel* m_KEDBkgdDateField;
+  NonUpdatableLabel* m_KEDBkgdLTField;
+  NonUpdatableLabel* m_KEDBkgdRTField;
+  NonUpdatableLabel* m_KEDRefFilenameField;
+  NonUpdatableLabel* m_KEDRefChannelField;
+  NonUpdatableLabel* m_KEDRefDateField;
+  NonUpdatableLabel* m_KEDRefLTField;
+  NonUpdatableLabel* m_KEDRefRTField;
+  UpdatableLabel* m_KEDOffsetField;
+  UpdatableLabel* m_KEDLinearField;
+  UpdatableLabel* m_KEDQuadraticField;
 
-  NonUpdatableLabel* m_xrfSampFilenameField;
-  NonUpdatableLabel* m_xrfSampChannelField;
-  NonUpdatableLabel* m_xrfSampDateField;
-  NonUpdatableLabel* m_xrfSampLTField;
-  NonUpdatableLabel* m_xrfSampRTField;
-  NonUpdatableLabel* m_xrfBkgdFilenameField;
-  NonUpdatableLabel* m_xrfBkgdChannelField;
-  NonUpdatableLabel* m_xrfBkgdDateField;
-  NonUpdatableLabel* m_xrfBkgdLTField;
-  NonUpdatableLabel* m_xrfBkgdRTField;
-  NonUpdatableLabel* m_xrfRefFilenameField;
-  NonUpdatableLabel* m_xrfRefChannelField;
-  NonUpdatableLabel* m_xrfRefDateField;
-  NonUpdatableLabel* m_xrfRefLTField;
-  NonUpdatableLabel* m_xrfRefRTField;
-  UpdatableLabel* m_xrfOffsetField;
-  UpdatableLabel* m_xrfLinearField;
-  UpdatableLabel* m_xrfQuadraticField;
+  NonUpdatableLabel* m_XRFSampFilenameField;
+  NonUpdatableLabel* m_XRFSampChannelField;
+  NonUpdatableLabel* m_XRFSampDateField;
+  NonUpdatableLabel* m_XRFSampLTField;
+  NonUpdatableLabel* m_XRFSampRTField;
+  NonUpdatableLabel* m_XRFBkgdFilenameField;
+  NonUpdatableLabel* m_XRFBkgdChannelField;
+  NonUpdatableLabel* m_XRFBkgdDateField;
+  NonUpdatableLabel* m_XRFBkgdLTField;
+  NonUpdatableLabel* m_XRFBkgdRTField;
+  NonUpdatableLabel* m_XRFRefFilenameField;
+  NonUpdatableLabel* m_XRFRefChannelField;
+  NonUpdatableLabel* m_XRFRefDateField;
+  NonUpdatableLabel* m_XRFRefLTField;
+  NonUpdatableLabel* m_XRFRefRTField;
+  UpdatableLabel* m_XRFOffsetField;
+  UpdatableLabel* m_XRFLinearField;
+  UpdatableLabel* m_XRFQuadraticField;
 
-  QRadioButton* m_kedLinButton;
-  QRadioButton* m_kedLogButton;
-  QRadioButton* m_xrfLinButton;
-  QRadioButton* m_xrfLogButton;
+  QRadioButton* m_KEDLinButton;
+  QRadioButton* m_KEDLogButton;
+  QRadioButton* m_XRFLinButton;
+  QRadioButton* m_XRFLogButton;
   
-  QCheckBox* m_kedSampCheckBox;
-  QComboBox* m_kedSampComboBox;
-  QCheckBox* m_kedBkgdCheckBox;
-  QComboBox* m_kedBkgdComboBox;
-  QCheckBox* m_kedRefCheckBox;
-  QComboBox* m_kedRefComboBox;
+  QCheckBox* m_KEDSampCheckBox;
+  QComboBox* m_KEDSampComboBox;
+  QCheckBox* m_KEDBkgdCheckBox;
+  QComboBox* m_KEDBkgdComboBox;
+  QCheckBox* m_KEDRefCheckBox;
+  QComboBox* m_KEDRefComboBox;
 
-  QCheckBox* m_xrfSampCheckBox;
-  QComboBox* m_xrfSampComboBox;
-  QCheckBox* m_xrfBkgdCheckBox;
-  QComboBox* m_xrfBkgdComboBox;
-  QCheckBox* m_xrfRefCheckBox;
-  QComboBox* m_xrfRefComboBox;
+  QCheckBox* m_XRFSampCheckBox;
+  QComboBox* m_XRFSampComboBox;
+  QCheckBox* m_XRFBkgdCheckBox;
+  QComboBox* m_XRFBkgdComboBox;
+  QCheckBox* m_XRFRefCheckBox;
+  QComboBox* m_XRFRefComboBox;
 
-  QCheckBox* m_kedXGridCheckBox;
-  QCheckBox* m_kedYGridCheckBox;
-  QCheckBox* m_xrfXGridCheckBox;
-  QCheckBox* m_xrfYGridCheckBox;
+  QCheckBox* m_KEDXGridCheckBox;
+  QCheckBox* m_KEDYGridCheckBox;
+  QCheckBox* m_XRFXGridCheckBox;
+  QCheckBox* m_XRFYGridCheckBox;
 
-  QCheckBox* m_kedCd109CheckBox;
-  QCheckBox* m_kedPuKEdgeCheckBox;
-  QCheckBox* m_kedUKEdgeCheckBox;
+  QCheckBox* m_KEDCd109CheckBox;
+  QCheckBox* m_KEDPuKEdgeCheckBox;
+  QCheckBox* m_KEDUKEdgeCheckBox;
 
-  QCheckBox* m_xrfPuXrayCheckBox;
-  QCheckBox* m_xrfUXrayCheckBox;
-  QCheckBox* m_xrfFissionCheckBox;
+  QCheckBox* m_XRFPuXrayCheckBox;
+  QCheckBox* m_XRFUXrayCheckBox;
+  QCheckBox* m_XRFFissionCheckBox;
 
-  QCheckBox* m_kedFitCheckBox;
-  QSlider*   m_kedSlider;
-  QSlider*   m_xrfSlider;
-  UpdatableLabel* m_kedScaleField;
-  UpdatableLabel* m_xrfScaleField;
+  QCheckBox* m_KEDFitCheckBox;
+  QSlider*   m_KEDSlider;
+  QSlider*   m_XRFSlider;
+  UpdatableLabel* m_KEDScaleField;
+  UpdatableLabel* m_XRFScaleField;
 
-  QButtonGroup* m_kedEnergyCalGroup;
-  QRadioButton* m_kedSampEcalButton;
-  QRadioButton* m_kedBkgdEcalButton;
-  QRadioButton* m_kedRefEcalButton;
-  QButtonGroup* m_xrfEnergyCalGroup;
-  QRadioButton* m_xrfSampEcalButton;
-  QRadioButton* m_xrfBkgdEcalButton;
-  QRadioButton* m_xrfRefEcalButton;
+  QButtonGroup* m_KEDEnergyCalGroup;
+  QRadioButton* m_KEDSampEcalButton;
+  QRadioButton* m_KEDBkgdEcalButton;
+  QRadioButton* m_KEDRefEcalButton;
+  QButtonGroup* m_XRFEnergyCalGroup;
+  QRadioButton* m_XRFSampEcalButton;
+  QRadioButton* m_XRFBkgdEcalButton;
+  QRadioButton* m_XRFRefEcalButton;
 
   QCPItemStraightLine* m_cd109Line;
   QCPItemStraightLine* m_puKEdgeLine;
@@ -779,31 +779,31 @@ private:
   NonUpdatableLabel* m_resultsSummaryCmRSDField;
 
   //KED Results Plot Page
-  QCustomPlot* m_kedResultsPlot;
-  QCustomPlot* m_kedResidualsPlot;
-  QRadioButton* m_kedResultsLinButton;
-  QRadioButton* m_kedResultsLogButton;
-  QCheckBox* m_kedResultsFitCheckBox;
-  QCheckBox* m_kedResultsContCheckBox;
-  QCheckBox* m_kedResultsLASCheckBox;
-  QCheckBox* m_kedResultsBSCheckBox;
-  QCheckBox* m_kedResultsTailCheckBox;
-  QCheckBox* m_kedResultsCoincCheckBox;
+  QCustomPlot* m_KEDResultsPlot;
+  QCustomPlot* m_KEDResidualsPlot;
+  QRadioButton* m_KEDResultsLinButton;
+  QRadioButton* m_KEDResultsLogButton;
+  QCheckBox* m_KEDResultsFitCheckBox;
+  QCheckBox* m_KEDResultsContCheckBox;
+  QCheckBox* m_KEDResultsLASCheckBox;
+  QCheckBox* m_KEDResultsBSCheckBox;
+  QCheckBox* m_KEDResultsTailCheckBox;
+  QCheckBox* m_KEDResultsCoincCheckBox;
   
   //KED Results Ceres page
   CeresDiagnosticsWidget* m_ceresKEDDiagnostics;
 
   //XRF Results Plot Page
-  QCustomPlot* m_xrfResultsPlot;
-  QCustomPlot* m_xrfResidualsPlot;
-  QRadioButton* m_xrfResultsLinButton;
-  QRadioButton* m_xrfResultsLogButton;
-  QCheckBox* m_xrfResultsFitCheckBox;
-  QCheckBox* m_xrfResultsContCheckBox;
-  QCheckBox* m_xrfResultsLASCheckBox;
-  QCheckBox* m_xrfResultsBSCheckBox;
-  QCheckBox* m_xrfResultsTailCheckBox;
-  QCheckBox* m_xrfResultsCoincCheckBox;
+  QCustomPlot* m_XRFResultsPlot;
+  QCustomPlot* m_XRFResidualsPlot;
+  QRadioButton* m_XRFResultsLinButton;
+  QRadioButton* m_XRFResultsLogButton;
+  QCheckBox* m_XRFResultsFitCheckBox;
+  QCheckBox* m_XRFResultsContCheckBox;
+  QCheckBox* m_XRFResultsLASCheckBox;
+  QCheckBox* m_XRFResultsBSCheckBox;
+  QCheckBox* m_XRFResultsTailCheckBox;
+  QCheckBox* m_XRFResultsCoincCheckBox;
   
   //XRF Results Ceres page
   CeresDiagnosticsWidget* m_ceresXRFDiagnostics;
@@ -819,32 +819,32 @@ private:
   float m_peakLocDesired = 0.;
 
   //Store the KED curve fit data
-  KKEDResults m_kedResults;
+  KKEDResults m_KEDResults;
   int m_numKEDPlots;
 
   //Store the XRF curve fit data
-  KXRFResults m_xrfResults;
+  KXRFResults m_XRFResults;
   int m_numXRFPlots;
 
   //store which radio button is checked
-  int m_kedEnergyCalGroupPrevID = -1;
-  int m_xrfEnergyCalGroupPrevID = -1;
-  int m_kedEnergyCalGroupCurrentID = -1;
-  int m_xrfEnergyCalGroupCurrentID = -1;
+  int m_KEDEnergyCalGroupPrevID = -1;
+  int m_XRFEnergyCalGroupPrevID = -1;
+  int m_KEDEnergyCalGroupCurrentID = -1;
+  int m_XRFEnergyCalGroupCurrentID = -1;
 
   //store the slider positon for each plot
-  int m_kedSampSliderPosition = 500;
-  int m_kedBkgdSliderPosition = 500;
-  int m_kedRefSliderPosition  = 500;
-  int m_xrfSampSliderPosition = 500;
-  int m_xrfBkgdSliderPosition = 500;
-  int m_xrfRefSliderPosition  = 500;
+  int m_KEDSampSliderPosition = 500;
+  int m_KEDBkgdSliderPosition = 500;
+  int m_KEDRefSliderPosition  = 500;
+  int m_XRFSampSliderPosition = 500;
+  int m_XRFBkgdSliderPosition = 500;
+  int m_XRFRefSliderPosition  = 500;
 
   //flag to store slider scaling singal source
   //true = slider
   //false = QLineEdit box
-  bool m_kedScaleSignalSource = true;
-  bool m_xrfScaleSignalSource = true;
+  bool m_KEDScaleSignalSource = true;
+  bool m_XRFScaleSignalSource = true;
 };
 
 #endif // MAINWINDOW_H

@@ -558,10 +558,10 @@ void CalibrateXRFResultsDialog::plot_fit()
   QVector<double> residualsY(KResultsManager::getInstance().m_XRFCalResults.m_residualsY.begin(), KResultsManager::getInstance().m_XRFCalResults.m_residualsY.end());
   
   //QVector<double> continuumCounts(KResultsManager::getInstance().m_XRFCalResults.m_continuumCounts.begin(), KResultsManager::getInstance().m_XRFCalResults.m_continuumCounts.end());
-  //QVector<double> coincCounts(m_xrfCalResults.m_coincCounts.begin(), m_xrfResults.m_coincCounts.end());
+  //QVector<double> coincCounts(m_XRFCalResults.m_coincCounts.begin(), m_XRFResults.m_coincCounts.end());
   
-  //double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfRefData.m_counts);
-  //double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfRefData.m_energies);
+  //double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFRefData.m_counts);
+  //double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFRefData.m_energies);
 
   if (m_XRFPlot) 
   {

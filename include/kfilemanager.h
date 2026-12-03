@@ -195,12 +195,12 @@ public:
   void load_parameter_set(const std::string &a_paramSet);
 
   //Uploaded spectrum data in use
-  KSpectralData m_kedSampData;
-  KSpectralData m_kedBkgdData;
-  KSpectralData m_kedRefData;
-  KSpectralData m_xrfSampData;
-  KSpectralData m_xrfBkgdData;
-  KSpectralData m_xrfRefData;
+  KSpectralData m_KEDSampData;
+  KSpectralData m_KEDBkgdData;
+  KSpectralData m_KEDRefData;
+  KSpectralData m_XRFSampData;
+  KSpectralData m_XRFBkgdData;
+  KSpectralData m_XRFRefData;
 
   //parameter set in use
   parameter_data::KParameterData m_workingParameterSet;

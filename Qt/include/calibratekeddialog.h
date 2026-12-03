@@ -90,8 +90,8 @@ private:
   UpdatableLabel* m_facilityField;
   UpdatableLabel* m_commentField;
 
-  QCheckBox* m_kedCheckBox;
-  QCheckBox* m_xrfCheckBox;
+  QCheckBox* m_KEDCheckBox;
+  QCheckBox* m_XRFCheckBox;
   QLabel*    m_fittingCheckLabel;
   QLabel*    m_roiCheckLabel;
 

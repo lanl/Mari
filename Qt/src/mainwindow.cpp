@@ -79,18 +79,18 @@ MainWindow::MainWindow(QWidget *parent)
   create_actions(); // Create actions for menus
   create_menus(); // Create the menu bar and menus
 
-  connect(m_kedPlot, SIGNAL(mouseMove(QMouseEvent*)), this, SLOT(on_KED_mouse_move(QMouseEvent*)));
-  connect(m_xrfPlot, SIGNAL(mouseMove(QMouseEvent*)), this, SLOT(on_XRF_mouse_move(QMouseEvent*)));
+  connect(m_KEDPlot, SIGNAL(mouseMove(QMouseEvent*)), this, SLOT(on_KED_mouse_move(QMouseEvent*)));
+  connect(m_XRFPlot, SIGNAL(mouseMove(QMouseEvent*)), this, SLOT(on_XRF_mouse_move(QMouseEvent*)));
   connect(&KFileManager::getInstance(), &KFileManager::errorMessage, this, &MainWindow::print_error_message);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_results, this, &MainWindow::print_KED_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_results, this, &MainWindow::print_XRF_results);
   //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
   //connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_calibration_results, this, &MainWindow::display_XRF_cal_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_results_summary, this, &MainWindow::print_results_summary);
-  connect(m_kedPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(on_ked_mouse_pressed(QMouseEvent*)));
-  connect(m_kedPlot, SIGNAL(mouseRelease(QMouseEvent*)), this, SLOT(on_ked_mouse_released(QMouseEvent*)));
-  connect(m_xrfPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(on_xrf_mouse_pressed(QMouseEvent*)));
-  connect(m_xrfPlot, SIGNAL(mouseRelease(QMouseEvent*)), this, SLOT(on_xrf_mouse_released(QMouseEvent*)));
+  connect(m_KEDPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(on_ked_mouse_pressed(QMouseEvent*)));
+  connect(m_KEDPlot, SIGNAL(mouseRelease(QMouseEvent*)), this, SLOT(on_ked_mouse_released(QMouseEvent*)));
+  connect(m_XRFPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(on_xrf_mouse_pressed(QMouseEvent*)));
+  connect(m_XRFPlot, SIGNAL(mouseRelease(QMouseEvent*)), this, SLOT(on_xrf_mouse_released(QMouseEvent*)));
   connect(this, &MainWindow::KED_widget_status, &KKEDPlotManager::getInstance(), &KKEDPlotManager::set_widget_status);
   connect(this, &MainWindow::XRF_widget_status, &KXRFPlotManager::getInstance(), &KXRFPlotManager::set_widget_status);
   connect(&KKEDPlotManager::getInstance(), &KKEDPlotManager::plot_fit_too_signal, this, &MainWindow::plot_KED_fit_curve);
@@ -214,40 +214,40 @@ QWidget* MainWindow::layout_KED_specInfo_tab()
   QHBoxLayout* kedSampFileHLayout = new QHBoxLayout();
   QLabel* kedSampFilenameLabel = new QLabel;
   kedSampFilenameLabel->setText("File Name:");
-  m_kedSampFilenameField = new NonUpdatableLabel;
+  m_KEDSampFilenameField = new NonUpdatableLabel;
   kedSampFileHLayout->addWidget(kedSampFilenameLabel);
   kedSampFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedSampFileHLayout->addWidget(m_kedSampFilenameField);
+  kedSampFileHLayout->addWidget(m_KEDSampFilenameField);
   
   //Horizontal layout for ked sample date and channels.
   QHBoxLayout* kedSampDateHLayout = new QHBoxLayout();
   QLabel* kedSampDateLabel = new QLabel;
   kedSampDateLabel->setText("Acq. Date:");
-  m_kedSampDateField = new NonUpdatableLabel;
+  m_KEDSampDateField = new NonUpdatableLabel;
   QLabel* kedSampChannelLabel = new QLabel;
   kedSampChannelLabel->setText("Channels:");
-  m_kedSampChannelField = new NonUpdatableLabel;
+  m_KEDSampChannelField = new NonUpdatableLabel;
   kedSampDateHLayout->addWidget(kedSampDateLabel);
   kedSampDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedSampDateHLayout->addWidget(m_kedSampDateField);
+  kedSampDateHLayout->addWidget(m_KEDSampDateField);
   kedSampDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedSampDateHLayout->addWidget(kedSampChannelLabel);
   kedSampDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedSampDateHLayout->addWidget(m_kedSampChannelField);
+  kedSampDateHLayout->addWidget(m_KEDSampChannelField);
   
   //Horizontal layout for ked sample RT and LT.
   QHBoxLayout* kedSampLTHLayout = new QHBoxLayout();
   QLabel* kedSampLTLabel = new QLabel;
   kedSampLTLabel->setText("Live Time (s):");
-  m_kedSampLTField = new NonUpdatableLabel;
+  m_KEDSampLTField = new NonUpdatableLabel;
   QLabel* kedSampRTLabel = new QLabel;
   kedSampRTLabel->setText("Real Time (s):");
-  m_kedSampRTField = new NonUpdatableLabel;
+  m_KEDSampRTField = new NonUpdatableLabel;
   kedSampLTHLayout->addWidget(kedSampLTLabel);
-  kedSampLTHLayout->addWidget(m_kedSampLTField);
+  kedSampLTHLayout->addWidget(m_KEDSampLTField);
   kedSampLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedSampLTHLayout->addWidget(kedSampRTLabel);
-  kedSampLTHLayout->addWidget(m_kedSampRTField);
+  kedSampLTHLayout->addWidget(m_KEDSampRTField);
 
   //Horizontal layout for ked bkgd title.
   QHBoxLayout* kedBkgdTitleHLayout = new QHBoxLayout();
@@ -261,40 +261,40 @@ QWidget* MainWindow::layout_KED_specInfo_tab()
   QHBoxLayout* kedBkgdFileHLayout = new QHBoxLayout();
   QLabel* kedBkgdFilenameLabel = new QLabel;
   kedBkgdFilenameLabel->setText("File Name:");
-  m_kedBkgdFilenameField = new NonUpdatableLabel;
+  m_KEDBkgdFilenameField = new NonUpdatableLabel;
   kedBkgdFileHLayout->addWidget(kedBkgdFilenameLabel);
   kedBkgdFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedBkgdFileHLayout->addWidget(m_kedBkgdFilenameField);
+  kedBkgdFileHLayout->addWidget(m_KEDBkgdFilenameField);
   
   //Horizontal layout for ked Bkgd date and channels.
   QHBoxLayout* kedBkgdDateHLayout = new QHBoxLayout();
   QLabel* kedBkgdDateLabel = new QLabel;
   kedBkgdDateLabel->setText("Acq. Date:");
-  m_kedBkgdDateField = new NonUpdatableLabel;
+  m_KEDBkgdDateField = new NonUpdatableLabel;
   QLabel* kedBkgdChannelLabel = new QLabel;
   kedBkgdChannelLabel->setText("Channels:");
-  m_kedBkgdChannelField = new NonUpdatableLabel;
+  m_KEDBkgdChannelField = new NonUpdatableLabel;
   kedBkgdDateHLayout->addWidget(kedBkgdDateLabel);
   kedBkgdDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedBkgdDateHLayout->addWidget(m_kedBkgdDateField);
+  kedBkgdDateHLayout->addWidget(m_KEDBkgdDateField);
   kedBkgdDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedBkgdDateHLayout->addWidget(kedBkgdChannelLabel);
   kedBkgdDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedBkgdDateHLayout->addWidget(m_kedBkgdChannelField);
+  kedBkgdDateHLayout->addWidget(m_KEDBkgdChannelField);
   
   //Horizontal layout for ked Bkgd RT and LT.
   QHBoxLayout* kedBkgdLTHLayout = new QHBoxLayout();
   QLabel* kedBkgdLTLabel = new QLabel;
   kedBkgdLTLabel->setText("Live Time (s):");
-  m_kedBkgdLTField = new NonUpdatableLabel;
+  m_KEDBkgdLTField = new NonUpdatableLabel;
   QLabel* kedBkgdRTLabel = new QLabel;
   kedBkgdRTLabel->setText("Real Time (s):");
-  m_kedBkgdRTField = new NonUpdatableLabel;
+  m_KEDBkgdRTField = new NonUpdatableLabel;
   kedBkgdLTHLayout->addWidget(kedBkgdLTLabel);
-  kedBkgdLTHLayout->addWidget(m_kedBkgdLTField);
+  kedBkgdLTHLayout->addWidget(m_KEDBkgdLTField);
   kedBkgdLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedBkgdLTHLayout->addWidget(kedBkgdRTLabel);
-  kedBkgdLTHLayout->addWidget(m_kedBkgdRTField);
+  kedBkgdLTHLayout->addWidget(m_KEDBkgdRTField);
 
   //Horizontal layout for ked Ref title.
   QHBoxLayout* kedRefTitleHLayout = new QHBoxLayout();
@@ -308,40 +308,40 @@ QWidget* MainWindow::layout_KED_specInfo_tab()
   QHBoxLayout* kedRefFileHLayout = new QHBoxLayout();
   QLabel* kedRefFilenameLabel = new QLabel;
   kedRefFilenameLabel->setText("File Name:");
-  m_kedRefFilenameField = new NonUpdatableLabel;
+  m_KEDRefFilenameField = new NonUpdatableLabel;
   kedRefFileHLayout->addWidget(kedRefFilenameLabel);
   kedRefFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedRefFileHLayout->addWidget(m_kedRefFilenameField);
+  kedRefFileHLayout->addWidget(m_KEDRefFilenameField);
   
   //Horizontal layout for ked Ref date and channels.
   QHBoxLayout* kedRefDateHLayout = new QHBoxLayout();
   QLabel* kedRefDateLabel = new QLabel;
   kedRefDateLabel->setText("Acq. Date:");
-  m_kedRefDateField = new NonUpdatableLabel;
+  m_KEDRefDateField = new NonUpdatableLabel;
   QLabel* kedRefChannelLabel = new QLabel;
   kedRefChannelLabel->setText("Channels:");
-  m_kedRefChannelField = new NonUpdatableLabel;
+  m_KEDRefChannelField = new NonUpdatableLabel;
   kedRefDateHLayout->addWidget(kedRefDateLabel);
   kedRefDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedRefDateHLayout->addWidget(m_kedRefDateField);
+  kedRefDateHLayout->addWidget(m_KEDRefDateField);
   kedRefDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedRefDateHLayout->addWidget(kedRefChannelLabel);
   kedRefDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedRefDateHLayout->addWidget(m_kedRefChannelField);
+  kedRefDateHLayout->addWidget(m_KEDRefChannelField);
   
   //Horizontal layout for ked Ref RT and LT.
   QHBoxLayout* kedRefLTHLayout = new QHBoxLayout();
   QLabel* kedRefLTLabel = new QLabel;
   kedRefLTLabel->setText("Live Time (s):");
-  m_kedRefLTField = new NonUpdatableLabel;
+  m_KEDRefLTField = new NonUpdatableLabel;
   QLabel* kedRefRTLabel = new QLabel;
   kedRefRTLabel->setText("Real Time (s):");
-  m_kedRefRTField = new NonUpdatableLabel;
+  m_KEDRefRTField = new NonUpdatableLabel;
   kedRefLTHLayout->addWidget(kedRefLTLabel);
-  kedRefLTHLayout->addWidget(m_kedRefLTField);
+  kedRefLTHLayout->addWidget(m_KEDRefLTField);
   kedRefLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   kedRefLTHLayout->addWidget(kedRefRTLabel);
-  kedRefLTHLayout->addWidget(m_kedRefRTField);
+  kedRefLTHLayout->addWidget(m_KEDRefRTField);
 
   //Add the ked spec info H layouts to the V layout
   kedSpecInfoPgVLayout->addLayout(kedSampTitleHLayout);
@@ -379,40 +379,40 @@ QWidget* MainWindow::layout_XRF_specInfo_tab()
   QHBoxLayout* xrfSampFileHLayout = new QHBoxLayout();
   QLabel* xrfSampFilenameLabel = new QLabel;
   xrfSampFilenameLabel->setText("File Name:");
-  m_xrfSampFilenameField = new NonUpdatableLabel;
+  m_XRFSampFilenameField = new NonUpdatableLabel;
   xrfSampFileHLayout->addWidget(xrfSampFilenameLabel);
   xrfSampFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfSampFileHLayout->addWidget(m_xrfSampFilenameField);
+  xrfSampFileHLayout->addWidget(m_XRFSampFilenameField);
   
   //Horizontal layout for xrf sample date and channels.
   QHBoxLayout* xrfSampDateHLayout = new QHBoxLayout();
   QLabel* xrfSampDateLabel = new QLabel;
   xrfSampDateLabel->setText("Acq. Date:");
-  m_xrfSampDateField = new NonUpdatableLabel;
+  m_XRFSampDateField = new NonUpdatableLabel;
   QLabel* xrfSampChannelLabel = new QLabel;
   xrfSampChannelLabel->setText("Channels:");
-  m_xrfSampChannelField = new NonUpdatableLabel;
+  m_XRFSampChannelField = new NonUpdatableLabel;
   xrfSampDateHLayout->addWidget(xrfSampDateLabel);
   xrfSampDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfSampDateHLayout->addWidget(m_xrfSampDateField);
+  xrfSampDateHLayout->addWidget(m_XRFSampDateField);
   xrfSampDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfSampDateHLayout->addWidget(xrfSampChannelLabel);
   xrfSampDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfSampDateHLayout->addWidget(m_xrfSampChannelField);
+  xrfSampDateHLayout->addWidget(m_XRFSampChannelField);
   
   //Horizontal layout for xrf sample RT and LT.
   QHBoxLayout* xrfSampLTHLayout = new QHBoxLayout();
   QLabel* xrfSampLTLabel = new QLabel;
   xrfSampLTLabel->setText("Live Time (s):");
-  m_xrfSampLTField = new NonUpdatableLabel;
+  m_XRFSampLTField = new NonUpdatableLabel;
   QLabel* xrfSampRTLabel = new QLabel;
   xrfSampRTLabel->setText("Real Time (s):");
-  m_xrfSampRTField = new NonUpdatableLabel;
+  m_XRFSampRTField = new NonUpdatableLabel;
   xrfSampLTHLayout->addWidget(xrfSampLTLabel);
-  xrfSampLTHLayout->addWidget(m_xrfSampLTField);
+  xrfSampLTHLayout->addWidget(m_XRFSampLTField);
   xrfSampLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfSampLTHLayout->addWidget(xrfSampRTLabel);
-  xrfSampLTHLayout->addWidget(m_xrfSampRTField);
+  xrfSampLTHLayout->addWidget(m_XRFSampRTField);
 
   //Horizontal layout for xrf bkgd title.
   QHBoxLayout* xrfBkgdTitleHLayout = new QHBoxLayout();
@@ -426,40 +426,40 @@ QWidget* MainWindow::layout_XRF_specInfo_tab()
   QHBoxLayout* xrfBkgdFileHLayout = new QHBoxLayout();
   QLabel* xrfBkgdFilenameLabel = new QLabel;
   xrfBkgdFilenameLabel->setText("File Name:");
-  m_xrfBkgdFilenameField = new NonUpdatableLabel;
+  m_XRFBkgdFilenameField = new NonUpdatableLabel;
   xrfBkgdFileHLayout->addWidget(xrfBkgdFilenameLabel);
   xrfBkgdFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfBkgdFileHLayout->addWidget(m_xrfBkgdFilenameField);
+  xrfBkgdFileHLayout->addWidget(m_XRFBkgdFilenameField);
   
   //Horizontal layout for xrf Bkgd date and channels.
   QHBoxLayout* xrfBkgdDateHLayout = new QHBoxLayout();
   QLabel* xrfBkgdDateLabel = new QLabel;
   xrfBkgdDateLabel->setText("Acq. Date:");
-  m_xrfBkgdDateField = new NonUpdatableLabel;
+  m_XRFBkgdDateField = new NonUpdatableLabel;
   QLabel* xrfBkgdChannelLabel = new QLabel;
   xrfBkgdChannelLabel->setText("Channels:");
-  m_xrfBkgdChannelField = new NonUpdatableLabel;
+  m_XRFBkgdChannelField = new NonUpdatableLabel;
   xrfBkgdDateHLayout->addWidget(xrfBkgdDateLabel);
   xrfBkgdDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfBkgdDateHLayout->addWidget(m_xrfBkgdDateField);
+  xrfBkgdDateHLayout->addWidget(m_XRFBkgdDateField);
   xrfBkgdDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfBkgdDateHLayout->addWidget(xrfBkgdChannelLabel);
   xrfBkgdDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfBkgdDateHLayout->addWidget(m_xrfBkgdChannelField);
+  xrfBkgdDateHLayout->addWidget(m_XRFBkgdChannelField);
   
   //Horizontal layout for xrf Bkgd RT and LT.
   QHBoxLayout* xrfBkgdLTHLayout = new QHBoxLayout();
   QLabel* xrfBkgdLTLabel = new QLabel;
   xrfBkgdLTLabel->setText("Live Time (s):");
-  m_xrfBkgdLTField = new NonUpdatableLabel;
+  m_XRFBkgdLTField = new NonUpdatableLabel;
   QLabel* xrfBkgdRTLabel = new QLabel;
   xrfBkgdRTLabel->setText("Real Time (s):");
-  m_xrfBkgdRTField = new NonUpdatableLabel;
+  m_XRFBkgdRTField = new NonUpdatableLabel;
   xrfBkgdLTHLayout->addWidget(xrfBkgdLTLabel);
-  xrfBkgdLTHLayout->addWidget(m_xrfBkgdLTField);
+  xrfBkgdLTHLayout->addWidget(m_XRFBkgdLTField);
   xrfBkgdLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfBkgdLTHLayout->addWidget(xrfBkgdRTLabel);
-  xrfBkgdLTHLayout->addWidget(m_xrfBkgdRTField);
+  xrfBkgdLTHLayout->addWidget(m_XRFBkgdRTField);
 
   //Horizontal layout for xrf Ref title.
   QHBoxLayout* xrfRefTitleHLayout = new QHBoxLayout();
@@ -473,40 +473,40 @@ QWidget* MainWindow::layout_XRF_specInfo_tab()
   QHBoxLayout* xrfRefFileHLayout = new QHBoxLayout();
   QLabel* xrfRefFilenameLabel = new QLabel;
   xrfRefFilenameLabel->setText("File Name:");
-  m_xrfRefFilenameField = new NonUpdatableLabel;
+  m_XRFRefFilenameField = new NonUpdatableLabel;
   xrfRefFileHLayout->addWidget(xrfRefFilenameLabel);
   xrfRefFileHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfRefFileHLayout->addWidget(m_xrfRefFilenameField);
+  xrfRefFileHLayout->addWidget(m_XRFRefFilenameField);
   
   //Horizontal layout for xrf Ref date and channels.
   QHBoxLayout* xrfRefDateHLayout = new QHBoxLayout();
   QLabel* xrfRefDateLabel = new QLabel;
   xrfRefDateLabel->setText("Acq. Date:");
-  m_xrfRefDateField = new NonUpdatableLabel;
+  m_XRFRefDateField = new NonUpdatableLabel;
   QLabel* xrfRefChannelLabel = new QLabel;
   xrfRefChannelLabel->setText("Channels:");
-  m_xrfRefChannelField = new NonUpdatableLabel;
+  m_XRFRefChannelField = new NonUpdatableLabel;
   xrfRefDateHLayout->addWidget(xrfRefDateLabel);
   xrfRefDateHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfRefDateHLayout->addWidget(m_xrfRefDateField);
+  xrfRefDateHLayout->addWidget(m_XRFRefDateField);
   xrfRefDateHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfRefDateHLayout->addWidget(xrfRefChannelLabel);
   xrfRefDateHLayout->addItem(new QSpacerItem(17, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfRefDateHLayout->addWidget(m_xrfRefChannelField);
+  xrfRefDateHLayout->addWidget(m_XRFRefChannelField);
   
   //Horizontal layout for xrf Ref RT and LT.
   QHBoxLayout* xrfRefLTHLayout = new QHBoxLayout();
   QLabel* xrfRefLTLabel = new QLabel;
   xrfRefLTLabel->setText("Live Time (s):");
-  m_xrfRefLTField = new NonUpdatableLabel;
+  m_XRFRefLTField = new NonUpdatableLabel;
   QLabel* xrfRefRTLabel = new QLabel;
   xrfRefRTLabel->setText("Real Time (s):");
-  m_xrfRefRTField = new NonUpdatableLabel;
+  m_XRFRefRTField = new NonUpdatableLabel;
   xrfRefLTHLayout->addWidget(xrfRefLTLabel);
-  xrfRefLTHLayout->addWidget(m_xrfRefLTField);
+  xrfRefLTHLayout->addWidget(m_XRFRefLTField);
   xrfRefLTHLayout->addItem(new QSpacerItem(18, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   xrfRefLTHLayout->addWidget(xrfRefRTLabel);
-  xrfRefLTHLayout->addWidget(m_xrfRefRTField);
+  xrfRefLTHLayout->addWidget(m_XRFRefRTField);
 
   //Add the xrf spec info H layouts to the V layout
   xrfSpecInfoPgVLayout->addLayout(xrfSampTitleHLayout);
@@ -530,7 +530,7 @@ QWidget* MainWindow::layout_KED_plotTools_tab()
   //Plot tools page object
   QWidget* kedPlotToolsPage = new QWidget();
   //Vertical layout will hold all the plot tools horizontal layouts
-  QVBoxLayout* m_kedPlotToolsPgVLayout = new QVBoxLayout(kedPlotToolsPage);
+  QVBoxLayout* m_KEDPlotToolsPgVLayout = new QVBoxLayout(kedPlotToolsPage);
 
   //Horizontal layout for Graphics header.
   QHBoxLayout* kedGraphicsHeaderHLayout = new QHBoxLayout();
@@ -549,122 +549,122 @@ QWidget* MainWindow::layout_KED_plotTools_tab()
   QHBoxLayout* kedLogLinHLayout = new QHBoxLayout();
   //lin/log widgets
   QButtonGroup* kedLinLogGroup = new QButtonGroup(this);
-  m_kedLogButton = new QRadioButton("Log");
-  m_kedLinButton = new QRadioButton("Lin");
-  kedLinLogGroup->addButton(m_kedLogButton);
-  kedLinLogGroup->addButton(m_kedLinButton);
+  m_KEDLogButton = new QRadioButton("Log");
+  m_KEDLinButton = new QRadioButton("Lin");
+  kedLinLogGroup->addButton(m_KEDLogButton);
+  kedLinLogGroup->addButton(m_KEDLinButton);
   CancelButton* kedRescaleButton = new CancelButton();//using cancel button color scheme
   kedRescaleButton->setText("Reset Plot");
   kedRescaleButton->setFixedWidth(100);
   //add buttons to their H layout
-  kedLogLinHLayout->addWidget(m_kedLogButton);
-  kedLogLinHLayout->addWidget(m_kedLinButton);
+  kedLogLinHLayout->addWidget(m_KEDLogButton);
+  kedLogLinHLayout->addWidget(m_KEDLinButton);
   kedLogLinHLayout->addWidget(kedRescaleButton);
   //set radio button default states
-  m_kedLogButton->setChecked(false);
-  m_kedLinButton->setChecked(true);
+  m_KEDLogButton->setChecked(false);
+  m_KEDLinButton->setChecked(true);
   //Connect ked log/lin buttons to slots
-  connect(m_kedLogButton, &QRadioButton::toggled, this, &MainWindow::on_KED_log_button_toggled);
-  connect(m_kedLinButton, &QRadioButton::toggled, this, &MainWindow::on_KED_lin_button_toggled);
+  connect(m_KEDLogButton, &QRadioButton::toggled, this, &MainWindow::on_KED_log_button_toggled);
+  connect(m_KEDLinButton, &QRadioButton::toggled, this, &MainWindow::on_KED_lin_button_toggled);
   connect(kedRescaleButton, &QPushButton::clicked, this, &MainWindow::on_KED_reset_button_clicked);
 
   //Horizontal layout for sample/bkgd/ref check boxes.
   QHBoxLayout* kedFileBoxHLayout = new QHBoxLayout();
   //sample/bkgd/ref check boxes.
-  m_kedSampCheckBox = new QCheckBox("Sample");
-  m_kedSampCheckBox->setChecked(true);
-  m_kedSampCheckBox->setDisabled(true);
-  m_kedBkgdCheckBox = new QCheckBox("Background");
-  m_kedBkgdCheckBox->setChecked(true);
-  m_kedBkgdCheckBox->setDisabled(true);
-  m_kedRefCheckBox = new QCheckBox("Reference");
-  m_kedRefCheckBox->setChecked(true);
-  m_kedRefCheckBox->setDisabled(true);
+  m_KEDSampCheckBox = new QCheckBox("Sample");
+  m_KEDSampCheckBox->setChecked(true);
+  m_KEDSampCheckBox->setDisabled(true);
+  m_KEDBkgdCheckBox = new QCheckBox("Background");
+  m_KEDBkgdCheckBox->setChecked(true);
+  m_KEDBkgdCheckBox->setDisabled(true);
+  m_KEDRefCheckBox = new QCheckBox("Reference");
+  m_KEDRefCheckBox->setChecked(true);
+  m_KEDRefCheckBox->setDisabled(true);
   //add check boxes to their H layout
-  kedFileBoxHLayout->addWidget(m_kedSampCheckBox);
-  kedFileBoxHLayout->addWidget(m_kedBkgdCheckBox);
-  kedFileBoxHLayout->addWidget(m_kedRefCheckBox);
+  kedFileBoxHLayout->addWidget(m_KEDSampCheckBox);
+  kedFileBoxHLayout->addWidget(m_KEDBkgdCheckBox);
+  kedFileBoxHLayout->addWidget(m_KEDRefCheckBox);
   //Connect ked samp check box to slot
-  connect(m_kedSampCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_samp_checkBox_toggled);
-  connect(m_kedBkgdCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_bkgd_checkBox_toggled);
-  connect(m_kedRefCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_ref_checkBox_toggled);
+  connect(m_KEDSampCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_samp_checkBox_toggled);
+  connect(m_KEDBkgdCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_bkgd_checkBox_toggled);
+  connect(m_KEDRefCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_ref_checkBox_toggled);
 
   //Horizontal layout for sample/bkgd/ref color drop downs.
   QHBoxLayout* kedFileColorHLayout = new QHBoxLayout();
   //sample/bkgd/ref color drop downs
-  m_kedSampComboBox = new QComboBox();
-  m_kedSampComboBox->addItem("Blue");
-  m_kedSampComboBox->addItem("Black");
-  m_kedSampComboBox->addItem("Red");
-  m_kedSampComboBox->addItem("Green");
-  m_kedSampComboBox->addItem("Cyan");
-  m_kedSampComboBox->setCurrentIndex(0);
-  m_kedSampComboBox->setDisabled(true);
-  m_kedBkgdComboBox = new QComboBox();
-  m_kedBkgdComboBox->addItem("Blue");
-  m_kedBkgdComboBox->addItem("Black");
-  m_kedBkgdComboBox->addItem("Red");
-  m_kedBkgdComboBox->addItem("Green");
-  m_kedBkgdComboBox->addItem("Cyan");
-  m_kedBkgdComboBox->setCurrentIndex(1);
-  m_kedBkgdComboBox->setDisabled(true);
-  m_kedRefComboBox = new QComboBox();
-  m_kedRefComboBox->addItem("Blue");
-  m_kedRefComboBox->addItem("Black");
-  m_kedRefComboBox->addItem("Red");
-  m_kedRefComboBox->addItem("Green");
-  m_kedRefComboBox->addItem("Cyan");
-  m_kedRefComboBox->setCurrentIndex(2);
-  m_kedRefComboBox->setDisabled(true);
+  m_KEDSampComboBox = new QComboBox();
+  m_KEDSampComboBox->addItem("Blue");
+  m_KEDSampComboBox->addItem("Black");
+  m_KEDSampComboBox->addItem("Red");
+  m_KEDSampComboBox->addItem("Green");
+  m_KEDSampComboBox->addItem("Cyan");
+  m_KEDSampComboBox->setCurrentIndex(0);
+  m_KEDSampComboBox->setDisabled(true);
+  m_KEDBkgdComboBox = new QComboBox();
+  m_KEDBkgdComboBox->addItem("Blue");
+  m_KEDBkgdComboBox->addItem("Black");
+  m_KEDBkgdComboBox->addItem("Red");
+  m_KEDBkgdComboBox->addItem("Green");
+  m_KEDBkgdComboBox->addItem("Cyan");
+  m_KEDBkgdComboBox->setCurrentIndex(1);
+  m_KEDBkgdComboBox->setDisabled(true);
+  m_KEDRefComboBox = new QComboBox();
+  m_KEDRefComboBox->addItem("Blue");
+  m_KEDRefComboBox->addItem("Black");
+  m_KEDRefComboBox->addItem("Red");
+  m_KEDRefComboBox->addItem("Green");
+  m_KEDRefComboBox->addItem("Cyan");
+  m_KEDRefComboBox->setCurrentIndex(2);
+  m_KEDRefComboBox->setDisabled(true);
   //Add combo boxes to their H layout
-  kedFileColorHLayout->addWidget(m_kedSampComboBox);
-  kedFileColorHLayout->addWidget(m_kedBkgdComboBox);
-  kedFileColorHLayout->addWidget(m_kedRefComboBox);
-  connect(m_kedSampComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_samp_comboBox_toggled);
-  connect(m_kedBkgdComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_bkgd_comboBox_toggled);
-  connect(m_kedRefComboBox,  QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_ref_comboBox_toggled);
+  kedFileColorHLayout->addWidget(m_KEDSampComboBox);
+  kedFileColorHLayout->addWidget(m_KEDBkgdComboBox);
+  kedFileColorHLayout->addWidget(m_KEDRefComboBox);
+  connect(m_KEDSampComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_samp_comboBox_toggled);
+  connect(m_KEDBkgdComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_bkgd_comboBox_toggled);
+  connect(m_KEDRefComboBox,  QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_KED_ref_comboBox_toggled);
 
   //Horizontal layout for gridlines check boxes.
   QHBoxLayout* kedGridlinesHLayout = new QHBoxLayout();
   //x&y gridlines check boxes.
-  m_kedXGridCheckBox = new QCheckBox("X-axis Gridlines");
-  m_kedYGridCheckBox = new QCheckBox("Y-axis Gridlines");
+  m_KEDXGridCheckBox = new QCheckBox("X-axis Gridlines");
+  m_KEDYGridCheckBox = new QCheckBox("Y-axis Gridlines");
   //add check boxes to their H layout
-  kedGridlinesHLayout->addWidget(m_kedXGridCheckBox);
-  kedGridlinesHLayout->addWidget(m_kedYGridCheckBox);
+  kedGridlinesHLayout->addWidget(m_KEDXGridCheckBox);
+  kedGridlinesHLayout->addWidget(m_KEDYGridCheckBox);
   //set check box default states
-  m_kedXGridCheckBox->setChecked(true);
-  m_kedYGridCheckBox->setChecked(true);
+  m_KEDXGridCheckBox->setChecked(true);
+  m_KEDYGridCheckBox->setChecked(true);
   //Connect ked log/lin buttons to slots
-  connect(m_kedXGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_x_grid_checkBox_toggled);
-  connect(m_kedYGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_y_grid_checkBox_toggled);
+  connect(m_KEDXGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_x_grid_checkBox_toggled);
+  connect(m_KEDYGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_y_grid_checkBox_toggled);
 
   //Horizontal layout for k-edge check boxes.
   QHBoxLayout* kedKEdgeLinesHLayout = new QHBoxLayout();
   //U&Pu K-Edge lines check boxes.
-  m_kedCd109CheckBox = new QCheckBox("Cd-109");
-  m_kedPuKEdgeCheckBox = new QCheckBox("Pu K-Edge");
-  m_kedUKEdgeCheckBox = new QCheckBox("U K-Edge");
+  m_KEDCd109CheckBox = new QCheckBox("Cd-109");
+  m_KEDPuKEdgeCheckBox = new QCheckBox("Pu K-Edge");
+  m_KEDUKEdgeCheckBox = new QCheckBox("U K-Edge");
   //add check boxes to their H layout
-  kedKEdgeLinesHLayout->addWidget(m_kedCd109CheckBox);
-  kedKEdgeLinesHLayout->addWidget(m_kedPuKEdgeCheckBox);
-  kedKEdgeLinesHLayout->addWidget(m_kedUKEdgeCheckBox);
+  kedKEdgeLinesHLayout->addWidget(m_KEDCd109CheckBox);
+  kedKEdgeLinesHLayout->addWidget(m_KEDPuKEdgeCheckBox);
+  kedKEdgeLinesHLayout->addWidget(m_KEDUKEdgeCheckBox);
   //set check box default states
-  m_kedCd109CheckBox->setChecked(false);
-  m_kedPuKEdgeCheckBox->setChecked(false);
-  m_kedUKEdgeCheckBox->setChecked(false);
-  connect(m_kedCd109CheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_cd109_checkBox_toggled);
-  connect(m_kedPuKEdgeCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_Pu_KEdge_checkBox_toggled);
-  connect(m_kedUKEdgeCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_U_KEdge_checkBox_toggled);
+  m_KEDCd109CheckBox->setChecked(false);
+  m_KEDPuKEdgeCheckBox->setChecked(false);
+  m_KEDUKEdgeCheckBox->setChecked(false);
+  connect(m_KEDCd109CheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_cd109_checkBox_toggled);
+  connect(m_KEDPuKEdgeCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_Pu_KEdge_checkBox_toggled);
+  connect(m_KEDUKEdgeCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_U_KEdge_checkBox_toggled);
 
   //Horizontal layout for hidden fit curve check box
   QHBoxLayout* kedFitCheckBoxHLayout = new QHBoxLayout();
-  m_kedFitCheckBox = new QCheckBox("Fitted Curve");
-  m_kedFitCheckBox->setChecked(false);
-  m_kedFitCheckBox->setVisible(false);
+  m_KEDFitCheckBox = new QCheckBox("Fitted Curve");
+  m_KEDFitCheckBox->setChecked(false);
+  m_KEDFitCheckBox->setVisible(false);
   //add buttons to layout
-  kedFitCheckBoxHLayout->addWidget(m_kedFitCheckBox);
-  connect(m_kedFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_fit_curve_button_toggled);
+  kedFitCheckBoxHLayout->addWidget(m_KEDFitCheckBox);
+  connect(m_KEDFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_fit_curve_button_toggled);
 
   //Horizontal layout for Energy Cal header.
   QHBoxLayout* kedEnergyCalHeaderHLayout = new QHBoxLayout();
@@ -676,24 +676,24 @@ QWidget* MainWindow::layout_KED_plotTools_tab()
 
   //horizontal layout for E cal radio buttons
   QHBoxLayout* kedEnergyCalButtonsHLayout = new QHBoxLayout();
-  m_kedEnergyCalGroup = new QButtonGroup(this);
-  m_kedSampEcalButton = new QRadioButton("Sample");
-  m_kedSampEcalButton->setDisabled(true);
-  m_kedBkgdEcalButton = new QRadioButton("Background");
-  m_kedBkgdEcalButton->setDisabled(true);
-  m_kedRefEcalButton = new QRadioButton("Reference");
-  m_kedRefEcalButton->setDisabled(true);
-  m_kedEnergyCalGroup->addButton(m_kedSampEcalButton,0);
-  m_kedEnergyCalGroup->addButton(m_kedBkgdEcalButton,1);
-  m_kedEnergyCalGroup->addButton(m_kedRefEcalButton,2);
+  m_KEDEnergyCalGroup = new QButtonGroup(this);
+  m_KEDSampEcalButton = new QRadioButton("Sample");
+  m_KEDSampEcalButton->setDisabled(true);
+  m_KEDBkgdEcalButton = new QRadioButton("Background");
+  m_KEDBkgdEcalButton->setDisabled(true);
+  m_KEDRefEcalButton = new QRadioButton("Reference");
+  m_KEDRefEcalButton->setDisabled(true);
+  m_KEDEnergyCalGroup->addButton(m_KEDSampEcalButton,0);
+  m_KEDEnergyCalGroup->addButton(m_KEDBkgdEcalButton,1);
+  m_KEDEnergyCalGroup->addButton(m_KEDRefEcalButton,2);
   //add buttons to layout
-  kedEnergyCalButtonsHLayout->addWidget(m_kedSampEcalButton);
-  kedEnergyCalButtonsHLayout->addWidget(m_kedBkgdEcalButton);
-  kedEnergyCalButtonsHLayout->addWidget(m_kedRefEcalButton);
-  //connect(m_kedSampEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_samp_Ecal_button_toggled);
-  //connect(m_kedBkgdEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_bkgd_Ecal_button_toggled);
-  //connect(m_kedRefEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_ref_Ecal_button_toggled);
-  connect(m_kedEnergyCalGroup, &QButtonGroup::idToggled,
+  kedEnergyCalButtonsHLayout->addWidget(m_KEDSampEcalButton);
+  kedEnergyCalButtonsHLayout->addWidget(m_KEDBkgdEcalButton);
+  kedEnergyCalButtonsHLayout->addWidget(m_KEDRefEcalButton);
+  //connect(m_KEDSampEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_samp_Ecal_button_toggled);
+  //connect(m_KEDBkgdEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_bkgd_Ecal_button_toggled);
+  //connect(m_KEDRefEcalButton, &QRadioButton::toggled, this, &MainWindow::on_KED_ref_Ecal_button_toggled);
+  connect(m_KEDEnergyCalGroup, &QButtonGroup::idToggled,
           this, &MainWindow::on_KED_Ecal_group_toggled);
 
   //Create a horizontal line to separate header from widgets
@@ -704,42 +704,42 @@ QWidget* MainWindow::layout_KED_plotTools_tab()
   QHBoxLayout* kedECalHLayout = new QHBoxLayout();
   QLabel* kedOffsetLabel = new QLabel;
   kedOffsetLabel->setText("E (keV) = ");
-  m_kedOffsetField = new UpdatableLabel;
+  m_KEDOffsetField = new UpdatableLabel;
   QLabel* kedLinearLabel = new QLabel;
   kedLinearLabel->setText(" + ");
-  m_kedLinearField = new UpdatableLabel;
+  m_KEDLinearField = new UpdatableLabel;
   QLabel* kedQuadraticLabel = new QLabel;
   kedQuadraticLabel->setText("*ch  + ");
-  m_kedQuadraticField = new UpdatableLabel;
+  m_KEDQuadraticField = new UpdatableLabel;
   QLabel* kedLastLabel = new QLabel;
   kedLastLabel->setText("*ch<sup>2</sup>");
   kedECalHLayout->addWidget(kedOffsetLabel);
-  kedECalHLayout->addWidget(m_kedOffsetField);
+  kedECalHLayout->addWidget(m_KEDOffsetField);
   kedECalHLayout->addWidget(kedLinearLabel);
-  kedECalHLayout->addWidget(m_kedLinearField);
+  kedECalHLayout->addWidget(m_KEDLinearField);
   kedECalHLayout->addWidget(kedQuadraticLabel);
-  kedECalHLayout->addWidget(m_kedQuadraticField);
+  kedECalHLayout->addWidget(m_KEDQuadraticField);
   kedECalHLayout->addWidget(kedLastLabel);
-  connect(m_kedOffsetField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_offsetField_return);
-  connect(m_kedLinearField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_linearField_return);
-  connect(m_kedQuadraticField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_quadraticField_return);
+  connect(m_KEDOffsetField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_offsetField_return);
+  connect(m_KEDLinearField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_linearField_return);
+  connect(m_KEDQuadraticField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_quadraticField_return);
 
   //Add the plot tools H layouts to the V layout
-  m_kedPlotToolsPgVLayout->addLayout(kedGraphicsHeaderHLayout);
-  m_kedPlotToolsPgVLayout->addWidget(kedGraphicsLine);
-  m_kedPlotToolsPgVLayout->addItem(new QSpacerItem(1, 13, QSizePolicy::Minimum, QSizePolicy::Fixed));
-  m_kedPlotToolsPgVLayout->addLayout(kedLogLinHLayout);
-  m_kedPlotToolsPgVLayout->addLayout(kedFileBoxHLayout);
-  m_kedPlotToolsPgVLayout->addLayout(kedFileColorHLayout);
-  m_kedPlotToolsPgVLayout->addLayout(kedGridlinesHLayout);
-  m_kedPlotToolsPgVLayout->addLayout(kedKEdgeLinesHLayout);
-  m_kedPlotToolsPgVLayout->addLayout(kedFitCheckBoxHLayout);
-  m_kedPlotToolsPgVLayout->addItem(new QSpacerItem(1, 18, QSizePolicy::Minimum, QSizePolicy::Fixed));
-  m_kedPlotToolsPgVLayout->addLayout(kedEnergyCalHeaderHLayout);
-  m_kedPlotToolsPgVLayout->addWidget(kedECalLine);
-  m_kedPlotToolsPgVLayout->addLayout(kedEnergyCalButtonsHLayout);
-  m_kedPlotToolsPgVLayout->addItem(new QSpacerItem(1, 13, QSizePolicy::Minimum, QSizePolicy::Fixed));
-  m_kedPlotToolsPgVLayout->addLayout(kedECalHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedGraphicsHeaderHLayout);
+  m_KEDPlotToolsPgVLayout->addWidget(kedGraphicsLine);
+  m_KEDPlotToolsPgVLayout->addItem(new QSpacerItem(1, 13, QSizePolicy::Minimum, QSizePolicy::Fixed));
+  m_KEDPlotToolsPgVLayout->addLayout(kedLogLinHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedFileBoxHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedFileColorHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedGridlinesHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedKEdgeLinesHLayout);
+  m_KEDPlotToolsPgVLayout->addLayout(kedFitCheckBoxHLayout);
+  m_KEDPlotToolsPgVLayout->addItem(new QSpacerItem(1, 18, QSizePolicy::Minimum, QSizePolicy::Fixed));
+  m_KEDPlotToolsPgVLayout->addLayout(kedEnergyCalHeaderHLayout);
+  m_KEDPlotToolsPgVLayout->addWidget(kedECalLine);
+  m_KEDPlotToolsPgVLayout->addLayout(kedEnergyCalButtonsHLayout);
+  m_KEDPlotToolsPgVLayout->addItem(new QSpacerItem(1, 13, QSizePolicy::Minimum, QSizePolicy::Fixed));
+  m_KEDPlotToolsPgVLayout->addLayout(kedECalHLayout);
   return kedPlotToolsPage;
 }
 
@@ -767,112 +767,112 @@ QWidget* MainWindow::layout_XRF_plotTools_tab()
   QHBoxLayout* xrfLogLinHLayout = new QHBoxLayout();
   //lin/log widgets
   QButtonGroup* xrfLinLogGroup = new QButtonGroup(this);
-  m_xrfLogButton = new QRadioButton("Log");
-  m_xrfLinButton = new QRadioButton("Lin");
-  xrfLinLogGroup->addButton(m_xrfLogButton);
-  xrfLinLogGroup->addButton(m_xrfLinButton);
+  m_XRFLogButton = new QRadioButton("Log");
+  m_XRFLinButton = new QRadioButton("Lin");
+  xrfLinLogGroup->addButton(m_XRFLogButton);
+  xrfLinLogGroup->addButton(m_XRFLinButton);
   CancelButton* xrfRescaleButton = new CancelButton();//using cancel button color scheme
   xrfRescaleButton->setText("Reset Plot");
   xrfRescaleButton->setFixedWidth(100);
   //add radio buttons to their H layout
-  xrfLogLinHLayout->addWidget(m_xrfLogButton);
-  xrfLogLinHLayout->addWidget(m_xrfLinButton);
+  xrfLogLinHLayout->addWidget(m_XRFLogButton);
+  xrfLogLinHLayout->addWidget(m_XRFLinButton);
   xrfLogLinHLayout->addWidget(xrfRescaleButton);
   //set radio button default states
-  m_xrfLogButton->setChecked(false);
-  m_xrfLinButton->setChecked(true);
+  m_XRFLogButton->setChecked(false);
+  m_XRFLinButton->setChecked(true);
   //Connect xrf log/lin buttons to slots
-  connect(m_xrfLogButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_log_button_toggled);
-  connect(m_xrfLinButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_lin_button_toggled);
+  connect(m_XRFLogButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_log_button_toggled);
+  connect(m_XRFLinButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_lin_button_toggled);
   connect(xrfRescaleButton, &QPushButton::clicked, this, &MainWindow::on_XRF_reset_button_clicked);
 
   //Horizontal layout for sample/bkgd/ref check boxes.
   QHBoxLayout* xrfFileBoxHLayout = new QHBoxLayout();
   //sample/bkgd/ref check boxes.
-  m_xrfSampCheckBox = new QCheckBox("Sample");
-  m_xrfSampCheckBox->setChecked(true);
-  m_xrfSampCheckBox->setDisabled(true);
-  m_xrfBkgdCheckBox = new QCheckBox("Background");
-  m_xrfBkgdCheckBox->setChecked(true);
-  m_xrfBkgdCheckBox->setDisabled(true);
-  m_xrfRefCheckBox = new QCheckBox("Reference");
-  m_xrfRefCheckBox->setChecked(true);
-  m_xrfRefCheckBox->setDisabled(true);
+  m_XRFSampCheckBox = new QCheckBox("Sample");
+  m_XRFSampCheckBox->setChecked(true);
+  m_XRFSampCheckBox->setDisabled(true);
+  m_XRFBkgdCheckBox = new QCheckBox("Background");
+  m_XRFBkgdCheckBox->setChecked(true);
+  m_XRFBkgdCheckBox->setDisabled(true);
+  m_XRFRefCheckBox = new QCheckBox("Reference");
+  m_XRFRefCheckBox->setChecked(true);
+  m_XRFRefCheckBox->setDisabled(true);
   //add check boxes to their H layout
-  xrfFileBoxHLayout->addWidget(m_xrfSampCheckBox);
-  xrfFileBoxHLayout->addWidget(m_xrfBkgdCheckBox);
-  xrfFileBoxHLayout->addWidget(m_xrfRefCheckBox);
+  xrfFileBoxHLayout->addWidget(m_XRFSampCheckBox);
+  xrfFileBoxHLayout->addWidget(m_XRFBkgdCheckBox);
+  xrfFileBoxHLayout->addWidget(m_XRFRefCheckBox);
   //Connect ked samp check box to slot
-  connect(m_xrfSampCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_samp_checkBox_toggled);
-  connect(m_xrfBkgdCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_bkgd_checkBox_toggled);
-  connect(m_xrfRefCheckBox,  &QCheckBox::toggled, this, &MainWindow::on_XRF_ref_checkBox_toggled);
+  connect(m_XRFSampCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_samp_checkBox_toggled);
+  connect(m_XRFBkgdCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_bkgd_checkBox_toggled);
+  connect(m_XRFRefCheckBox,  &QCheckBox::toggled, this, &MainWindow::on_XRF_ref_checkBox_toggled);
 
   //Horizontal layout for sample/bkgd/ref color drop downs.
   QHBoxLayout* xrfFileColorHLayout = new QHBoxLayout();
   //sample/bkgd/ref color drop downs
-  m_xrfSampComboBox = new QComboBox();
-  m_xrfSampComboBox->addItem("Blue");
-  m_xrfSampComboBox->addItem("Black");
-  m_xrfSampComboBox->addItem("Red");
-  m_xrfSampComboBox->addItem("Green");
-  m_xrfSampComboBox->addItem("Cyan");
-  m_xrfSampComboBox->setCurrentIndex(0);
-  m_xrfSampComboBox->setDisabled(true);
-  m_xrfBkgdComboBox = new QComboBox();
-  m_xrfBkgdComboBox->addItem("Blue");
-  m_xrfBkgdComboBox->addItem("Black");
-  m_xrfBkgdComboBox->addItem("Red");
-  m_xrfBkgdComboBox->addItem("Green");
-  m_xrfBkgdComboBox->addItem("Cyan");
-  m_xrfBkgdComboBox->setCurrentIndex(1);
-  m_xrfBkgdComboBox->setDisabled(true);
-  m_xrfRefComboBox = new QComboBox();
-  m_xrfRefComboBox->addItem("Blue");
-  m_xrfRefComboBox->addItem("Black");
-  m_xrfRefComboBox->addItem("Red");
-  m_xrfRefComboBox->addItem("Green");
-  m_xrfRefComboBox->addItem("Cyan");
-  m_xrfRefComboBox->setCurrentIndex(2);
-  m_xrfRefComboBox->setDisabled(true);
+  m_XRFSampComboBox = new QComboBox();
+  m_XRFSampComboBox->addItem("Blue");
+  m_XRFSampComboBox->addItem("Black");
+  m_XRFSampComboBox->addItem("Red");
+  m_XRFSampComboBox->addItem("Green");
+  m_XRFSampComboBox->addItem("Cyan");
+  m_XRFSampComboBox->setCurrentIndex(0);
+  m_XRFSampComboBox->setDisabled(true);
+  m_XRFBkgdComboBox = new QComboBox();
+  m_XRFBkgdComboBox->addItem("Blue");
+  m_XRFBkgdComboBox->addItem("Black");
+  m_XRFBkgdComboBox->addItem("Red");
+  m_XRFBkgdComboBox->addItem("Green");
+  m_XRFBkgdComboBox->addItem("Cyan");
+  m_XRFBkgdComboBox->setCurrentIndex(1);
+  m_XRFBkgdComboBox->setDisabled(true);
+  m_XRFRefComboBox = new QComboBox();
+  m_XRFRefComboBox->addItem("Blue");
+  m_XRFRefComboBox->addItem("Black");
+  m_XRFRefComboBox->addItem("Red");
+  m_XRFRefComboBox->addItem("Green");
+  m_XRFRefComboBox->addItem("Cyan");
+  m_XRFRefComboBox->setCurrentIndex(2);
+  m_XRFRefComboBox->setDisabled(true);
   //add combo boxes to their H layout
-  xrfFileColorHLayout->addWidget(m_xrfSampComboBox);
-  xrfFileColorHLayout->addWidget(m_xrfBkgdComboBox);
-  xrfFileColorHLayout->addWidget(m_xrfRefComboBox);
-  connect(m_xrfSampComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_samp_comboBox_toggled);
-  connect(m_xrfBkgdComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_bkgd_comboBox_toggled);
-  connect(m_xrfRefComboBox,  QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_ref_comboBox_toggled);
+  xrfFileColorHLayout->addWidget(m_XRFSampComboBox);
+  xrfFileColorHLayout->addWidget(m_XRFBkgdComboBox);
+  xrfFileColorHLayout->addWidget(m_XRFRefComboBox);
+  connect(m_XRFSampComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_samp_comboBox_toggled);
+  connect(m_XRFBkgdComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_bkgd_comboBox_toggled);
+  connect(m_XRFRefComboBox,  QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::on_XRF_ref_comboBox_toggled);
 
   //Horizontal layout for gridlines check boxes.
   QHBoxLayout* xrfGridlinesHLayout = new QHBoxLayout();
   //x&y gridlines check boxes.
-  m_xrfXGridCheckBox = new QCheckBox("X-axis Gridlines");
-  m_xrfYGridCheckBox = new QCheckBox("Y-axis Gridlines");
+  m_XRFXGridCheckBox = new QCheckBox("X-axis Gridlines");
+  m_XRFYGridCheckBox = new QCheckBox("Y-axis Gridlines");
   //add check boxes to their H layout
-  xrfGridlinesHLayout->addWidget(m_xrfXGridCheckBox);
-  xrfGridlinesHLayout->addWidget(m_xrfYGridCheckBox);
+  xrfGridlinesHLayout->addWidget(m_XRFXGridCheckBox);
+  xrfGridlinesHLayout->addWidget(m_XRFYGridCheckBox);
   //set check box default states
-  m_xrfXGridCheckBox->setChecked(true);
-  m_xrfYGridCheckBox->setChecked(true);
+  m_XRFXGridCheckBox->setChecked(true);
+  m_XRFYGridCheckBox->setChecked(true);
   //Connect ked log/lin buttons to slots
-  connect(m_xrfXGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_x_grid_checkBox_toggled);
-  connect(m_xrfYGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_y_grid_checkBox_toggled);
+  connect(m_XRFXGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_x_grid_checkBox_toggled);
+  connect(m_XRFYGridCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_y_grid_checkBox_toggled);
 
   //Horizontal layout for x-ray reference lines check boxes.
   QHBoxLayout* xrfCalLinesHLayout = new QHBoxLayout();
   //U&Pu x-ray lines check boxes.
-  m_xrfPuXrayCheckBox = new QCheckBox("Pu x-rays");
-  m_xrfUXrayCheckBox = new QCheckBox("U x-rays");
-  m_xrfFissionCheckBox = new QCheckBox("Fission Products");
+  m_XRFPuXrayCheckBox = new QCheckBox("Pu x-rays");
+  m_XRFUXrayCheckBox = new QCheckBox("U x-rays");
+  m_XRFFissionCheckBox = new QCheckBox("Fission Products");
   //add check boxes to their H layout
-  xrfCalLinesHLayout->addWidget(m_xrfPuXrayCheckBox);
-  xrfCalLinesHLayout->addWidget(m_xrfUXrayCheckBox);
-  xrfCalLinesHLayout->addWidget(m_xrfFissionCheckBox);
+  xrfCalLinesHLayout->addWidget(m_XRFPuXrayCheckBox);
+  xrfCalLinesHLayout->addWidget(m_XRFUXrayCheckBox);
+  xrfCalLinesHLayout->addWidget(m_XRFFissionCheckBox);
   //set check box default states
-  m_xrfPuXrayCheckBox->setChecked(false);
-  m_xrfUXrayCheckBox->setChecked(false);
-  connect(m_xrfPuXrayCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
-  connect(m_xrfUXrayCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
-  connect(m_xrfFissionCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_fission_checkBox_toggled);
+  m_XRFPuXrayCheckBox->setChecked(false);
+  m_XRFUXrayCheckBox->setChecked(false);
+  connect(m_XRFPuXrayCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
+  connect(m_XRFUXrayCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
+  connect(m_XRFFissionCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_fission_checkBox_toggled);
 
   //Horizontal layout for Energy Cal header.
   QHBoxLayout* xrfEnergyCalHeaderHLayout = new QHBoxLayout();
@@ -883,24 +883,24 @@ QWidget* MainWindow::layout_XRF_plotTools_tab()
   xrfEnergyCalHeaderHLayout->addWidget(xrfEnergyCalLabel);
 
   QHBoxLayout* xrfEnergyCalButtonsHLayout = new QHBoxLayout();
-  m_xrfEnergyCalGroup = new QButtonGroup(this);
-  m_xrfSampEcalButton = new QRadioButton("Sample");
-  m_xrfSampEcalButton->setDisabled(true);
-  m_xrfBkgdEcalButton = new QRadioButton("Background");
-  m_xrfBkgdEcalButton->setDisabled(true);
-  m_xrfRefEcalButton = new QRadioButton("Reference");
-  m_xrfRefEcalButton->setDisabled(true);
-  m_xrfEnergyCalGroup->addButton(m_xrfSampEcalButton,0);
-  m_xrfEnergyCalGroup->addButton(m_xrfBkgdEcalButton,1);
-  m_xrfEnergyCalGroup->addButton(m_xrfRefEcalButton,2);
+  m_XRFEnergyCalGroup = new QButtonGroup(this);
+  m_XRFSampEcalButton = new QRadioButton("Sample");
+  m_XRFSampEcalButton->setDisabled(true);
+  m_XRFBkgdEcalButton = new QRadioButton("Background");
+  m_XRFBkgdEcalButton->setDisabled(true);
+  m_XRFRefEcalButton = new QRadioButton("Reference");
+  m_XRFRefEcalButton->setDisabled(true);
+  m_XRFEnergyCalGroup->addButton(m_XRFSampEcalButton,0);
+  m_XRFEnergyCalGroup->addButton(m_XRFBkgdEcalButton,1);
+  m_XRFEnergyCalGroup->addButton(m_XRFRefEcalButton,2);
   //add buttons to layout
-  xrfEnergyCalButtonsHLayout->addWidget(m_xrfSampEcalButton);
-  xrfEnergyCalButtonsHLayout->addWidget(m_xrfBkgdEcalButton);
-  xrfEnergyCalButtonsHLayout->addWidget(m_xrfRefEcalButton);
-  //connect(m_xrfSampEcalButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_samp_Ecal_button_toggled);
-  //connect(m_xrfBkgdEcalButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_bkgd_Ecal_button_toggled);
-  //connect(m_xrfRefEcalButton, &QRadioButton::toggled, this,  &MainWindow::on_XRF_ref_Ecal_button_toggled);
-  connect(m_xrfEnergyCalGroup, &QButtonGroup::idToggled,
+  xrfEnergyCalButtonsHLayout->addWidget(m_XRFSampEcalButton);
+  xrfEnergyCalButtonsHLayout->addWidget(m_XRFBkgdEcalButton);
+  xrfEnergyCalButtonsHLayout->addWidget(m_XRFRefEcalButton);
+  //connect(m_XRFSampEcalButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_samp_Ecal_button_toggled);
+  //connect(m_XRFBkgdEcalButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_bkgd_Ecal_button_toggled);
+  //connect(m_XRFRefEcalButton, &QRadioButton::toggled, this,  &MainWindow::on_XRF_ref_Ecal_button_toggled);
+  connect(m_XRFEnergyCalGroup, &QButtonGroup::idToggled,
           this, &MainWindow::on_XRF_Ecal_group_toggled);
   //Create a horizontal line to separate header from widgets
   QFrame* xrfECalLine = new QFrame();
@@ -910,25 +910,25 @@ QWidget* MainWindow::layout_XRF_plotTools_tab()
   QHBoxLayout* xrfECalHLayout = new QHBoxLayout();
   QLabel* xrfOffsetLabel = new QLabel;
   xrfOffsetLabel->setText("E (keV): ");
-  m_xrfOffsetField = new UpdatableLabel;
+  m_XRFOffsetField = new UpdatableLabel;
   QLabel* xrfLinearLabel = new QLabel;
   xrfLinearLabel->setText(" + ");
-  m_xrfLinearField = new UpdatableLabel;
+  m_XRFLinearField = new UpdatableLabel;
   QLabel* xrfQuadraticLabel = new QLabel;
   xrfQuadraticLabel->setText("*ch + ");
-  m_xrfQuadraticField = new UpdatableLabel;
+  m_XRFQuadraticField = new UpdatableLabel;
   QLabel* xrfLastLabel = new QLabel;
   xrfLastLabel->setText("*ch<sup>2</sup>");
   xrfECalHLayout->addWidget(xrfOffsetLabel);
-  xrfECalHLayout->addWidget(m_xrfOffsetField);
+  xrfECalHLayout->addWidget(m_XRFOffsetField);
   xrfECalHLayout->addWidget(xrfLinearLabel);
-  xrfECalHLayout->addWidget(m_xrfLinearField);
+  xrfECalHLayout->addWidget(m_XRFLinearField);
   xrfECalHLayout->addWidget(xrfQuadraticLabel);
-  xrfECalHLayout->addWidget(m_xrfQuadraticField);
+  xrfECalHLayout->addWidget(m_XRFQuadraticField);
   xrfECalHLayout->addWidget(xrfLastLabel);
-  connect(m_xrfOffsetField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_offsetField_return);
-  connect(m_xrfLinearField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_linearField_return);
-  connect(m_xrfQuadraticField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_quadraticField_return);
+  connect(m_XRFOffsetField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_offsetField_return);
+  connect(m_XRFLinearField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_linearField_return);
+  connect(m_XRFQuadraticField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_quadraticField_return);
 
   //Add the plot tools H layouts to the V layout
   xrfPlotToolsPgVLayout->addLayout(xrfGraphicsHeaderHLayout);
@@ -961,27 +961,27 @@ QWidget* MainWindow::layout_KED_plotting_area()
   QHBoxLayout* kedPlottingAreaHLayout = new QHBoxLayout();
   QVBoxLayout* kedPlotVLayout = new QVBoxLayout(); //for plot itself
   QVBoxLayout* kedSliderVLayout = new QVBoxLayout();//for slider and scale box
-  m_kedPlot = new QCustomPlot(this);
-  QFont labelFontX = m_kedPlot->xAxis->labelFont();
+  m_KEDPlot = new QCustomPlot(this);
+  QFont labelFontX = m_KEDPlot->xAxis->labelFont();
   labelFontX.setPointSize(11);
-  QFont labelFontY = m_kedPlot->yAxis->labelFont();
+  QFont labelFontY = m_KEDPlot->yAxis->labelFont();
   labelFontY.setPointSize(11);
-  m_kedPlot->xAxis->setLabelFont(labelFontX);
-  m_kedPlot->yAxis->setLabelFont(labelFontY);
-  m_kedPlot->xAxis->setLabel("Energy (keV)");
-  m_kedPlot->yAxis->setLabel("Counts");
-  m_kedPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  connect(m_kedPlot->xAxis, SIGNAL(rangeChanged(QCPRange)), m_kedPlot->xAxis2, SLOT(setRange(QCPRange)));
-  connect(m_kedPlot->yAxis, SIGNAL(rangeChanged(QCPRange)), m_kedPlot->yAxis2, SLOT(setRange(QCPRange)));
-  connect(m_kedPlot, SIGNAL(itemClick(QCPAbstractItem*, QMouseEvent*)),
+  m_KEDPlot->xAxis->setLabelFont(labelFontX);
+  m_KEDPlot->yAxis->setLabelFont(labelFontY);
+  m_KEDPlot->xAxis->setLabel("Energy (keV)");
+  m_KEDPlot->yAxis->setLabel("Counts");
+  m_KEDPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  connect(m_KEDPlot->xAxis, SIGNAL(rangeChanged(QCPRange)), m_KEDPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_KEDPlot->yAxis, SIGNAL(rangeChanged(QCPRange)), m_KEDPlot->yAxis2, SLOT(setRange(QCPRange)));
+  connect(m_KEDPlot, SIGNAL(itemClick(QCPAbstractItem*, QMouseEvent*)),
              this, SLOT(on_KED_item_clicked(QCPAbstractItem*, QMouseEvent*)));
   // Create a vertical slider
-  m_kedSlider = new QSlider(Qt::Vertical, this);
-  m_kedSlider->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
-  m_kedSlider->setDisabled(true);
-  m_kedSlider->setRange(0, 1000);
-  m_kedSlider->setValue(500);
-  m_kedSlider->setStyleSheet(
+  m_KEDSlider = new QSlider(Qt::Vertical, this);
+  m_KEDSlider->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+  m_KEDSlider->setDisabled(true);
+  m_KEDSlider->setRange(0, 1000);
+  m_KEDSlider->setValue(500);
+  m_KEDSlider->setStyleSheet(
   "QSlider:vertical \
   {\
     border: none;\
@@ -995,18 +995,18 @@ QWidget* MainWindow::layout_KED_plotting_area()
     margin: -5px 0;\
     border-radius: 9px;\
   }");
-  connect(m_kedSlider, &QSlider::valueChanged, this, &MainWindow::on_KED_slider_changed);
+  connect(m_KEDSlider, &QSlider::valueChanged, this, &MainWindow::on_KED_slider_changed);
   //create box to hold scale value
-  m_kedScaleField = new UpdatableLabel;
-  m_kedScaleField->setText("1.0");
-  m_kedScaleField->setFixedWidth(35);
-  m_kedScaleField->setFixedHeight(20);
-  connect(m_kedScaleField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_scaler_return);
+  m_KEDScaleField = new UpdatableLabel;
+  m_KEDScaleField->setText("1.0");
+  m_KEDScaleField->setFixedWidth(35);
+  m_KEDScaleField->setFixedHeight(20);
+  connect(m_KEDScaleField, &QLineEdit::returnPressed, this, &MainWindow::on_KED_scaler_return);
 
   //add widgets to V layouts
-  kedPlotVLayout->addWidget(m_kedPlot);
-  kedSliderVLayout->addWidget(m_kedSlider, 0, Qt::AlignHCenter);
-  kedSliderVLayout->addWidget(m_kedScaleField, 0, Qt::AlignHCenter);
+  kedPlotVLayout->addWidget(m_KEDPlot);
+  kedSliderVLayout->addWidget(m_KEDSlider, 0, Qt::AlignHCenter);
+  kedSliderVLayout->addWidget(m_KEDScaleField, 0, Qt::AlignHCenter);
 
   //add V layouts to H layout
   kedPlottingAreaHLayout->addLayout(kedPlotVLayout,1);
@@ -1031,27 +1031,27 @@ QWidget* MainWindow::layout_XRF_plotting_area()
   QHBoxLayout* xrfPlottingAreaHLayout = new QHBoxLayout();
   QVBoxLayout* xrfPlotVLayout = new QVBoxLayout(); //for plot itself
   QVBoxLayout* xrfSliderVLayout = new QVBoxLayout();//for slider and scale box
-  m_xrfPlot = new QCustomPlot(this);
-  QFont labelFontX = m_xrfPlot->xAxis->labelFont();
+  m_XRFPlot = new QCustomPlot(this);
+  QFont labelFontX = m_XRFPlot->xAxis->labelFont();
   labelFontX.setPointSize(11);
-  QFont labelFontY = m_xrfPlot->yAxis->labelFont();
+  QFont labelFontY = m_XRFPlot->yAxis->labelFont();
   labelFontY.setPointSize(11);
-  m_xrfPlot->xAxis->setLabelFont(labelFontX);
-  m_xrfPlot->yAxis->setLabelFont(labelFontY);
-  m_xrfPlot->xAxis->setLabel("Energy (keV)");
-  m_xrfPlot->yAxis->setLabel("Counts");
-  m_xrfPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  connect(m_xrfPlot->xAxis, SIGNAL(rangeChanged(QCPRange)), m_xrfPlot->xAxis2, SLOT(setRange(QCPRange)));
-  connect(m_xrfPlot->yAxis, SIGNAL(rangeChanged(QCPRange)), m_xrfPlot->yAxis2, SLOT(setRange(QCPRange)));
-  connect(m_xrfPlot, SIGNAL(itemClick(QCPAbstractItem*, QMouseEvent*)),
+  m_XRFPlot->xAxis->setLabelFont(labelFontX);
+  m_XRFPlot->yAxis->setLabelFont(labelFontY);
+  m_XRFPlot->xAxis->setLabel("Energy (keV)");
+  m_XRFPlot->yAxis->setLabel("Counts");
+  m_XRFPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  connect(m_XRFPlot->xAxis, SIGNAL(rangeChanged(QCPRange)), m_XRFPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_XRFPlot->yAxis, SIGNAL(rangeChanged(QCPRange)), m_XRFPlot->yAxis2, SLOT(setRange(QCPRange)));
+  connect(m_XRFPlot, SIGNAL(itemClick(QCPAbstractItem*, QMouseEvent*)),
              this, SLOT(on_XRF_item_clicked(QCPAbstractItem*, QMouseEvent*)));
   // Create a vertical slider
-  m_xrfSlider = new QSlider(Qt::Vertical, this);
-  m_xrfSlider->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
-  m_xrfSlider->setDisabled(true);
-  m_xrfSlider->setRange(0, 1000);
-  m_xrfSlider->setValue(500);
-  m_xrfSlider->setStyleSheet(
+  m_XRFSlider = new QSlider(Qt::Vertical, this);
+  m_XRFSlider->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+  m_XRFSlider->setDisabled(true);
+  m_XRFSlider->setRange(0, 1000);
+  m_XRFSlider->setValue(500);
+  m_XRFSlider->setStyleSheet(
   "QSlider:vertical \
   {\
     border: none;\
@@ -1065,18 +1065,18 @@ QWidget* MainWindow::layout_XRF_plotting_area()
     margin: -5px 0;\
     border-radius: 9px;\
   }");
-  connect(m_xrfSlider, &QSlider::valueChanged, this, &MainWindow::on_XRF_slider_changed);
+  connect(m_XRFSlider, &QSlider::valueChanged, this, &MainWindow::on_XRF_slider_changed);
   //create box to hold scale value
-  m_xrfScaleField = new UpdatableLabel;
-  m_xrfScaleField->setText("1.0");
-  m_xrfScaleField->setFixedWidth(35);
-  m_xrfScaleField->setFixedHeight(20);
-  connect(m_xrfScaleField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_scaler_return);
+  m_XRFScaleField = new UpdatableLabel;
+  m_XRFScaleField->setText("1.0");
+  m_XRFScaleField->setFixedWidth(35);
+  m_XRFScaleField->setFixedHeight(20);
+  connect(m_XRFScaleField, &QLineEdit::returnPressed, this, &MainWindow::on_XRF_scaler_return);
 
   //add widgets to V layouts
-  xrfPlotVLayout->addWidget(m_xrfPlot);
-  xrfSliderVLayout->addWidget(m_xrfSlider, 0, Qt::AlignHCenter);
-  xrfSliderVLayout->addWidget(m_xrfScaleField, 0, Qt::AlignHCenter);
+  xrfPlotVLayout->addWidget(m_XRFPlot);
+  xrfSliderVLayout->addWidget(m_XRFSlider, 0, Qt::AlignHCenter);
+  xrfSliderVLayout->addWidget(m_XRFScaleField, 0, Qt::AlignHCenter);
 
   //add V layouts to H layout
   xrfPlottingAreaHLayout->addLayout(xrfPlotVLayout,1);
@@ -1445,9 +1445,9 @@ QWidget* MainWindow::layout_KED_results_plot_tab()
            |--kedResultsPlotArea
            |   |--KEDResultsPlotsVLayout
            |       |--KEDResultsPlotHLayout
-           |       |   |--m_kedResultsPlot
+           |       |   |--m_KEDResultsPlot
            |       |--KEDResidualsPlotHLayout
-           |           |--m_kedResidualsPlot
+           |           |--m_KEDResidualsPlot
            |--kedResultsWidgetArea
               |--KEDResultsButtonsVLayout
   */
@@ -1502,27 +1502,27 @@ QWidget* MainWindow::layout_KED_results_plot_tab()
 
   //Horizontal layout for results plot.
   QHBoxLayout* KEDResultsPlotHLayout = new QHBoxLayout();
-  m_kedResultsPlot = new QCustomPlot(this);
-  QFont labelFontX = m_kedResultsPlot->xAxis->labelFont();
+  m_KEDResultsPlot = new QCustomPlot(this);
+  QFont labelFontX = m_KEDResultsPlot->xAxis->labelFont();
   labelFontX.setPointSize(11);
-  QFont labelFontY = m_kedResultsPlot->yAxis->labelFont();
+  QFont labelFontY = m_KEDResultsPlot->yAxis->labelFont();
   labelFontY.setPointSize(11);
-  m_kedResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_kedResultsPlot->xAxis->setTickLabels(false);
-  m_kedResultsPlot->xAxis->setLabel("");
-  m_kedResultsPlot->yAxis->setLabel("Counts");
-  m_kedResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  KEDResultsPlotHLayout->addWidget(m_kedResultsPlot);
+  m_KEDResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_KEDResultsPlot->xAxis->setTickLabels(false);
+  m_KEDResultsPlot->xAxis->setLabel("");
+  m_KEDResultsPlot->yAxis->setLabel("Counts");
+  m_KEDResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  KEDResultsPlotHLayout->addWidget(m_KEDResultsPlot);
 
   //Horizontal layout for residuals plot.
   QHBoxLayout* KEDResidualsPlotHLayout = new QHBoxLayout();
-  m_kedResidualsPlot = new QCustomPlot(this);
-  m_kedResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_kedResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_kedResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_kedResidualsPlot->yAxis->setLabel("Residual");
-  m_kedResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  KEDResidualsPlotHLayout->addWidget(m_kedResidualsPlot);
+  m_KEDResidualsPlot = new QCustomPlot(this);
+  m_KEDResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_KEDResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_KEDResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_KEDResidualsPlot->yAxis->setLabel("Residual");
+  m_KEDResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  KEDResidualsPlotHLayout->addWidget(m_KEDResidualsPlot);
 
   //Horizontal layout for Reset/lin/log plot button
   QHBoxLayout* kedResultsRescaleHLayout = new QHBoxLayout();
@@ -1530,86 +1530,86 @@ QWidget* MainWindow::layout_KED_results_plot_tab()
   kedResultsRescaleButton->setText("Reset Plot");
   kedResultsRescaleButton->setFixedWidth(100);
   QButtonGroup* kedResultsLinLogGroup = new QButtonGroup(this);
-  m_kedResultsLogButton = new QRadioButton("Log");
-  m_kedResultsLinButton = new QRadioButton("Lin");
-  kedResultsLinLogGroup->addButton(m_kedResultsLogButton);
-  kedResultsLinLogGroup->addButton(m_kedResultsLinButton);
+  m_KEDResultsLogButton = new QRadioButton("Log");
+  m_KEDResultsLinButton = new QRadioButton("Lin");
+  kedResultsLinLogGroup->addButton(m_KEDResultsLogButton);
+  kedResultsLinLogGroup->addButton(m_KEDResultsLinButton);
   //add buttons to their H layout
   kedResultsRescaleHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
   kedResultsRescaleHLayout->addWidget(kedResultsRescaleButton);
   kedResultsRescaleHLayout->addItem(new QSpacerItem(150, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsRescaleHLayout->addWidget(m_kedResultsLogButton);
+  kedResultsRescaleHLayout->addWidget(m_KEDResultsLogButton);
   kedResultsRescaleHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsRescaleHLayout->addWidget(m_kedResultsLinButton);
+  kedResultsRescaleHLayout->addWidget(m_KEDResultsLinButton);
   kedResultsRescaleHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  m_kedResultsLogButton->setChecked(false);
-  m_kedResultsLinButton->setChecked(true);
+  m_KEDResultsLogButton->setChecked(false);
+  m_KEDResultsLinButton->setChecked(true);
   //Connect ked log/lin buttons to slots
   connect(kedResultsRescaleButton, &QPushButton::clicked, this, &MainWindow::on_KED_results_reset_button_clicked);
-  connect(m_kedResultsLogButton, &QRadioButton::toggled, this, &MainWindow::on_KED_results_log_button_toggled);
-  connect(m_kedResultsLinButton, &QRadioButton::toggled, this, &MainWindow::on_KED_results_lin_button_toggled);
+  connect(m_KEDResultsLogButton, &QRadioButton::toggled, this, &MainWindow::on_KED_results_log_button_toggled);
+  connect(m_KEDResultsLinButton, &QRadioButton::toggled, this, &MainWindow::on_KED_results_lin_button_toggled);
 
   //Horizontal layout for check boxes.
   QHBoxLayout* kedResultsFitHLayout = new QHBoxLayout();
-  m_kedResultsFitCheckBox = new QCheckBox("Total Fit");
-  m_kedResultsContCheckBox = new QCheckBox("Step Continuum");
-  m_kedResultsFitCheckBox->setChecked(true);
-  m_kedResultsContCheckBox->setChecked(true);
-  connect(m_kedResultsFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_results_fit_checkBox_toggled);
-  connect(m_kedResultsContCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_results_continuum_checkBox_toggled);
-  m_kedResultsLASCheckBox = new QCheckBox("Low Angle Scattering");
-  m_kedResultsBSCheckBox = new QCheckBox("Backscattering");
-  m_kedResultsLASCheckBox->setChecked(true);
-  m_kedResultsBSCheckBox->setChecked(true);
-  //connect(m_kedResultsLASCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
-  //connect(m_kedResultsBSCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
-  m_kedResultsTailCheckBox = new QCheckBox("Tailing");
-  m_kedResultsCoincCheckBox = new QCheckBox("Coincidence Summing");
-  m_kedResultsTailCheckBox->setChecked(true);
-  m_kedResultsCoincCheckBox->setChecked(true);
-  //connect(m_kedResultsTailCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
-  //connect(m_kedResultsCoincCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
+  m_KEDResultsFitCheckBox = new QCheckBox("Total Fit");
+  m_KEDResultsContCheckBox = new QCheckBox("Step Continuum");
+  m_KEDResultsFitCheckBox->setChecked(true);
+  m_KEDResultsContCheckBox->setChecked(true);
+  connect(m_KEDResultsFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_results_fit_checkBox_toggled);
+  connect(m_KEDResultsContCheckBox, &QCheckBox::toggled, this, &MainWindow::on_KED_results_continuum_checkBox_toggled);
+  m_KEDResultsLASCheckBox = new QCheckBox("Low Angle Scattering");
+  m_KEDResultsBSCheckBox = new QCheckBox("Backscattering");
+  m_KEDResultsLASCheckBox->setChecked(true);
+  m_KEDResultsBSCheckBox->setChecked(true);
+  //connect(m_KEDResultsLASCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
+  //connect(m_KEDResultsBSCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
+  m_KEDResultsTailCheckBox = new QCheckBox("Tailing");
+  m_KEDResultsCoincCheckBox = new QCheckBox("Coincidence Summing");
+  m_KEDResultsTailCheckBox->setChecked(true);
+  m_KEDResultsCoincCheckBox->setChecked(true);
+  //connect(m_KEDResultsTailCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
+  //connect(m_KEDResultsCoincCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
   //add check boxes to their H layout
   kedResultsFitHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsFitCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsFitCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsContCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsContCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsLASCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsLASCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsBSCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsBSCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsTailCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsTailCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedResultsFitHLayout->addWidget(m_kedResultsCoincCheckBox);
+  kedResultsFitHLayout->addWidget(m_KEDResultsCoincCheckBox);
   kedResultsFitHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
   // Make plot areas align
-  auto* marginGroup = new QCPMarginGroup(m_kedResultsPlot);
-  m_kedResultsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
-  m_kedResidualsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+  auto* marginGroup = new QCPMarginGroup(m_KEDResultsPlot);
+  m_KEDResultsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+  m_KEDResidualsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
 
   // Sync top/bottom secondary axes too
-  connect(m_kedResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResultsPlot->xAxis2, SLOT(setRange(QCPRange)));
-  connect(m_kedResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResidualsPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_KEDResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResultsPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_KEDResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResidualsPlot->xAxis2, SLOT(setRange(QCPRange)));
 
   // Sync main and residual x ranges
-  connect(m_kedResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResidualsPlot->xAxis, SLOT(setRange(QCPRange)));
-  connect(m_kedResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResultsPlot->xAxis, SLOT(setRange(QCPRange)));
+  connect(m_KEDResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResidualsPlot->xAxis, SLOT(setRange(QCPRange)));
+  connect(m_KEDResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResultsPlot->xAxis, SLOT(setRange(QCPRange)));
 
   // Replot the other widget when one range changes
-  connect(m_kedResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResidualsPlot, SLOT(replot()));
+  connect(m_KEDResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResidualsPlot, SLOT(replot()));
 
-  connect(m_kedResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_kedResultsPlot, SLOT(replot()));
+  connect(m_KEDResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_KEDResultsPlot, SLOT(replot()));
 
-  m_kedResultsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-  m_kedResidualsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  m_KEDResultsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  m_KEDResidualsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
   //Add the plot layouts inside the bordered plot-area widget
   KEDResultsPlotsVLayout->addLayout(KEDResultsPlotHLayout, 3);
@@ -1701,9 +1701,9 @@ QWidget* MainWindow::layout_XRF_results_plot_tab()
            |--xrfResultsPlotArea
            |   |--XRFResultsPlotsVLayout
            |       |--XRFResultsPlotHLayout
-           |       |   |--m_xrfResultsPlot
+           |       |   |--m_XRFResultsPlot
            |       |--XRFResidualsPlotHLayout
-           |           |--m_xrfResidualsPlot
+           |           |--m_XRFResidualsPlot
            |--xrfResultsWidgetArea
               |--XRFResultsButtonsVLayout
   */
@@ -1758,27 +1758,27 @@ QWidget* MainWindow::layout_XRF_results_plot_tab()
 
   //Horizontal layout for results plot.
   QHBoxLayout* XRFResultsPlotHLayout = new QHBoxLayout();
-  m_xrfResultsPlot = new QCustomPlot(this);
-  QFont labelFontX = m_xrfResultsPlot->xAxis->labelFont();
+  m_XRFResultsPlot = new QCustomPlot(this);
+  QFont labelFontX = m_XRFResultsPlot->xAxis->labelFont();
   labelFontX.setPointSize(11);
-  QFont labelFontY = m_xrfResultsPlot->yAxis->labelFont();
+  QFont labelFontY = m_XRFResultsPlot->yAxis->labelFont();
   labelFontY.setPointSize(11);
-  m_xrfResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_xrfResultsPlot->xAxis->setTickLabels(false);
-  m_xrfResultsPlot->xAxis->setLabel("");
-  m_xrfResultsPlot->yAxis->setLabel("Counts");
-  m_xrfResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  XRFResultsPlotHLayout->addWidget(m_xrfResultsPlot);
+  m_XRFResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_XRFResultsPlot->xAxis->setTickLabels(false);
+  m_XRFResultsPlot->xAxis->setLabel("");
+  m_XRFResultsPlot->yAxis->setLabel("Counts");
+  m_XRFResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  XRFResultsPlotHLayout->addWidget(m_XRFResultsPlot);
 
   //Horizontal layout for residuals plot.
   QHBoxLayout* XRFResidualsPlotHLayout = new QHBoxLayout();
-  m_xrfResidualsPlot = new QCustomPlot(this);
-  m_xrfResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_xrfResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_xrfResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_xrfResidualsPlot->yAxis->setLabel("Residual");
-  m_xrfResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  XRFResidualsPlotHLayout->addWidget(m_xrfResidualsPlot);
+  m_XRFResidualsPlot = new QCustomPlot(this);
+  m_XRFResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_XRFResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_XRFResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_XRFResidualsPlot->yAxis->setLabel("Residual");
+  m_XRFResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  XRFResidualsPlotHLayout->addWidget(m_XRFResidualsPlot);
 
   //Horizontal layout for Reset/lin/log plot button
   QHBoxLayout* xrfResultsRescaleHLayout = new QHBoxLayout();
@@ -1786,86 +1786,86 @@ QWidget* MainWindow::layout_XRF_results_plot_tab()
   xrfResultsRescaleButton->setText("Reset Plot");
   xrfResultsRescaleButton->setFixedWidth(100);
   QButtonGroup* xrfResultsLinLogGroup = new QButtonGroup(this);
-  m_xrfResultsLogButton = new QRadioButton("Log");
-  m_xrfResultsLinButton = new QRadioButton("Lin");
-  xrfResultsLinLogGroup->addButton(m_xrfResultsLogButton);
-  xrfResultsLinLogGroup->addButton(m_xrfResultsLinButton);
+  m_XRFResultsLogButton = new QRadioButton("Log");
+  m_XRFResultsLinButton = new QRadioButton("Lin");
+  xrfResultsLinLogGroup->addButton(m_XRFResultsLogButton);
+  xrfResultsLinLogGroup->addButton(m_XRFResultsLinButton);
   //add buttons to their H layout
   xrfResultsRescaleHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
   xrfResultsRescaleHLayout->addWidget(xrfResultsRescaleButton);
   xrfResultsRescaleHLayout->addItem(new QSpacerItem(150, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsRescaleHLayout->addWidget(m_xrfResultsLogButton);
+  xrfResultsRescaleHLayout->addWidget(m_XRFResultsLogButton);
   xrfResultsRescaleHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsRescaleHLayout->addWidget(m_xrfResultsLinButton);
+  xrfResultsRescaleHLayout->addWidget(m_XRFResultsLinButton);
   xrfResultsRescaleHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  m_xrfResultsLogButton->setChecked(false);
-  m_xrfResultsLinButton->setChecked(true);
+  m_XRFResultsLogButton->setChecked(false);
+  m_XRFResultsLinButton->setChecked(true);
   //Connect xrf log/lin buttons to slots
   connect(xrfResultsRescaleButton, &QPushButton::clicked, this, &MainWindow::on_XRF_results_reset_button_clicked);
-  connect(m_xrfResultsLogButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_results_log_button_toggled);
-  connect(m_xrfResultsLinButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_results_lin_button_toggled);
+  connect(m_XRFResultsLogButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_results_log_button_toggled);
+  connect(m_XRFResultsLinButton, &QRadioButton::toggled, this, &MainWindow::on_XRF_results_lin_button_toggled);
 
   //Horizontal layout for check boxes.
   QHBoxLayout* xrfResultsFitHLayout = new QHBoxLayout();
-  m_xrfResultsFitCheckBox = new QCheckBox("Total Fit");
-  m_xrfResultsContCheckBox = new QCheckBox("Step Continuum");
-  m_xrfResultsFitCheckBox->setChecked(true);
-  m_xrfResultsContCheckBox->setChecked(true);
-  connect(m_xrfResultsFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_results_fit_checkBox_toggled);
-  connect(m_xrfResultsContCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_results_continuum_checkBox_toggled);
-  m_xrfResultsLASCheckBox = new QCheckBox("Low Angle Scattering");
-  m_xrfResultsBSCheckBox = new QCheckBox("Backscattering");
-  m_xrfResultsLASCheckBox->setChecked(true);
-  m_xrfResultsBSCheckBox->setChecked(true);
-  //connect(m_xrfResultsLASCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
-  //connect(m_xrfResultsBSCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
-  m_xrfResultsTailCheckBox = new QCheckBox("Tailing");
-  m_xrfResultsCoincCheckBox = new QCheckBox("Coincidence Summing");
-  m_xrfResultsTailCheckBox->setChecked(true);
-  m_xrfResultsCoincCheckBox->setChecked(true);
-  //connect(m_xrfResultsTailCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
-  //connect(m_xrfResultsCoincCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
+  m_XRFResultsFitCheckBox = new QCheckBox("Total Fit");
+  m_XRFResultsContCheckBox = new QCheckBox("Step Continuum");
+  m_XRFResultsFitCheckBox->setChecked(true);
+  m_XRFResultsContCheckBox->setChecked(true);
+  connect(m_XRFResultsFitCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_results_fit_checkBox_toggled);
+  connect(m_XRFResultsContCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_results_continuum_checkBox_toggled);
+  m_XRFResultsLASCheckBox = new QCheckBox("Low Angle Scattering");
+  m_XRFResultsBSCheckBox = new QCheckBox("Backscattering");
+  m_XRFResultsLASCheckBox->setChecked(true);
+  m_XRFResultsBSCheckBox->setChecked(true);
+  //connect(m_XRFResultsLASCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
+  //connect(m_XRFResultsBSCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
+  m_XRFResultsTailCheckBox = new QCheckBox("Tailing");
+  m_XRFResultsCoincCheckBox = new QCheckBox("Coincidence Summing");
+  m_XRFResultsTailCheckBox->setChecked(true);
+  m_XRFResultsCoincCheckBox->setChecked(true);
+  //connect(m_XRFResultsTailCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_Pu_xray_checkBox_toggled);
+  //connect(m_XRFResultsCoincCheckBox, &QCheckBox::toggled, this, &MainWindow::on_XRF_U_xray_checkBox_toggled);
   //add check boxes to their H layout
   xrfResultsFitHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsFitCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsFitCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsContCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsContCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsLASCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsLASCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsBSCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsBSCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsTailCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsTailCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(30, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  xrfResultsFitHLayout->addWidget(m_xrfResultsCoincCheckBox);
+  xrfResultsFitHLayout->addWidget(m_XRFResultsCoincCheckBox);
   xrfResultsFitHLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
   // Make plot areas align
-  auto* marginGroup = new QCPMarginGroup(m_xrfResultsPlot);
-  m_xrfResultsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
-  m_xrfResidualsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+  auto* marginGroup = new QCPMarginGroup(m_XRFResultsPlot);
+  m_XRFResultsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+  m_XRFResidualsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
 
   // Sync top/bottom secondary axes too
-  connect(m_xrfResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResultsPlot->xAxis2, SLOT(setRange(QCPRange)));
-  connect(m_xrfResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResidualsPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_XRFResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResultsPlot->xAxis2, SLOT(setRange(QCPRange)));
+  connect(m_XRFResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResidualsPlot->xAxis2, SLOT(setRange(QCPRange)));
 
   // Sync main and residual x ranges
-  connect(m_xrfResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResidualsPlot->xAxis, SLOT(setRange(QCPRange)));
-  connect(m_xrfResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResultsPlot->xAxis, SLOT(setRange(QCPRange)));
+  connect(m_XRFResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResidualsPlot->xAxis, SLOT(setRange(QCPRange)));
+  connect(m_XRFResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResultsPlot->xAxis, SLOT(setRange(QCPRange)));
 
   // Replot the other widget when one range changes
-  connect(m_xrfResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResidualsPlot, SLOT(replot()));
+  connect(m_XRFResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResidualsPlot, SLOT(replot()));
 
-  connect(m_xrfResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
-          m_xrfResultsPlot, SLOT(replot()));
+  connect(m_XRFResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+          m_XRFResultsPlot, SLOT(replot()));
 
-  m_xrfResultsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-  m_xrfResidualsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  m_XRFResultsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  m_XRFResidualsPlot->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
   //Add the plot layouts inside the bordered plot-area widget
   XRFResultsPlotsVLayout->addLayout(XRFResultsPlotHLayout, 3);
@@ -2074,32 +2074,32 @@ void MainWindow::clear_session()
   KDevLogger::getInstance().logEvent("User selected File | Clear Session");
   
   //clear spectra from memory
-  KFileManager::getInstance().m_kedSampData.clear_data();
-  KFileManager::getInstance().m_kedBkgdData.clear_data();
-  KFileManager::getInstance().m_kedRefData.clear_data();
-  KFileManager::getInstance().m_xrfSampData.clear_data();
-  KFileManager::getInstance().m_xrfBkgdData.clear_data();
-  KFileManager::getInstance().m_xrfRefData.clear_data();
+  KFileManager::getInstance().m_KEDSampData.clear_data();
+  KFileManager::getInstance().m_KEDBkgdData.clear_data();
+  KFileManager::getInstance().m_KEDRefData.clear_data();
+  KFileManager::getInstance().m_XRFSampData.clear_data();
+  KFileManager::getInstance().m_XRFBkgdData.clear_data();
+  KFileManager::getInstance().m_XRFRefData.clear_data();
   
   //reset main plots
-  m_kedPlot->clearGraphs();
-  m_kedPlot->xAxis->setRange(0.0, 5.0);
-  m_kedPlot->yAxis->setRange(0.0, 5.0);
-  m_kedPlot->replot();
-  m_xrfPlot->clearGraphs();
-  m_xrfPlot->xAxis->setRange(0.0, 5.0);
-  m_xrfPlot->yAxis->setRange(0.0, 5.0);
-  m_xrfPlot->replot();
+  m_KEDPlot->clearGraphs();
+  m_KEDPlot->xAxis->setRange(0.0, 5.0);
+  m_KEDPlot->yAxis->setRange(0.0, 5.0);
+  m_KEDPlot->replot();
+  m_XRFPlot->clearGraphs();
+  m_XRFPlot->xAxis->setRange(0.0, 5.0);
+  m_XRFPlot->yAxis->setRange(0.0, 5.0);
+  m_XRFPlot->replot();
   m_numKEDPlots = 0.;
   m_numXRFPlots = 0.;
 
   //reset the sliders
-  m_kedSampSliderPosition = 500;
-  m_kedBkgdSliderPosition = 500;
-  m_kedRefSliderPosition  = 500;
-  m_xrfSampSliderPosition = 500;
-  m_xrfBkgdSliderPosition = 500;
-  m_xrfRefSliderPosition  = 500;
+  m_KEDSampSliderPosition = 500;
+  m_KEDBkgdSliderPosition = 500;
+  m_KEDRefSliderPosition  = 500;
+  m_XRFSampSliderPosition = 500;
+  m_XRFBkgdSliderPosition = 500;
+  m_XRFRefSliderPosition  = 500;
 
   //reset the spectrum info fields
   handle_state_fields_update();
@@ -2109,26 +2109,26 @@ void MainWindow::clear_session()
   bool xrfIsVisible = true;
 
   //clear the results data
-  m_kedResults.clear_data();
-  m_xrfResults.clear_data();
+  m_KEDResults.clear_data();
+  m_XRFResults.clear_data();
 
   //reset the results plots
-  m_kedResultsPlot->clearGraphs();
-  m_kedResultsPlot->xAxis->setRange(0.0, 5.0);
-  m_kedResultsPlot->yAxis->setRange(0.0, 5.0);
-  m_kedResultsPlot->replot();
-  m_kedResidualsPlot->clearGraphs();
-  m_kedResidualsPlot->xAxis->setRange(0.0, 5.0);
-  m_kedResidualsPlot->yAxis->setRange(0.0, 5.0);
-  m_kedResidualsPlot->replot();
-  m_xrfResultsPlot->clearGraphs();
-  m_xrfResultsPlot->xAxis->setRange(0.0, 5.0);
-  m_xrfResultsPlot->yAxis->setRange(0.0, 5.0);
-  m_xrfResultsPlot->replot();
-  m_xrfResidualsPlot->clearGraphs();
-  m_xrfResidualsPlot->xAxis->setRange(0.0, 5.0);
-  m_xrfResidualsPlot->yAxis->setRange(0.0, 5.0);
-  m_xrfResidualsPlot->replot();
+  m_KEDResultsPlot->clearGraphs();
+  m_KEDResultsPlot->xAxis->setRange(0.0, 5.0);
+  m_KEDResultsPlot->yAxis->setRange(0.0, 5.0);
+  m_KEDResultsPlot->replot();
+  m_KEDResidualsPlot->clearGraphs();
+  m_KEDResidualsPlot->xAxis->setRange(0.0, 5.0);
+  m_KEDResidualsPlot->yAxis->setRange(0.0, 5.0);
+  m_KEDResidualsPlot->replot();
+  m_XRFResultsPlot->clearGraphs();
+  m_XRFResultsPlot->xAxis->setRange(0.0, 5.0);
+  m_XRFResultsPlot->yAxis->setRange(0.0, 5.0);
+  m_XRFResultsPlot->replot();
+  m_XRFResidualsPlot->clearGraphs();
+  m_XRFResidualsPlot->xAxis->setRange(0.0, 5.0);
+  m_XRFResidualsPlot->yAxis->setRange(0.0, 5.0);
+  m_XRFResidualsPlot->replot();
 }
 
 void MainWindow::quit_app() 
@@ -2270,74 +2270,74 @@ void MainWindow::topics_help()
 void MainWindow::handle_graphing()
 {
   int kedStateNumber = KFileManager::getInstance().calc_KED_state_number();
-  emit KED_widget_status(m_kedSampComboBox->currentIndex(),
-                         m_kedBkgdComboBox->currentIndex(),
-                         m_kedRefComboBox->currentIndex(),
-                         m_kedSampCheckBox->isChecked(),
-                         m_kedBkgdCheckBox->isChecked(),
-                         m_kedRefCheckBox->isChecked());
+  emit KED_widget_status(m_KEDSampComboBox->currentIndex(),
+                         m_KEDBkgdComboBox->currentIndex(),
+                         m_KEDRefComboBox->currentIndex(),
+                         m_KEDSampCheckBox->isChecked(),
+                         m_KEDBkgdCheckBox->isChecked(),
+                         m_KEDRefCheckBox->isChecked());
   KKEDPlotManager::getInstance().setState(kedStateNumber);
-  KKEDPlotManager::getInstance().applyState(m_kedPlot, 
-                                            m_kedFitCheckBox->isChecked());
+  KKEDPlotManager::getInstance().applyState(m_KEDPlot, 
+                                            m_KEDFitCheckBox->isChecked());
 
   int xrfStateNumber = KFileManager::getInstance().calc_XRF_state_number();
-  emit XRF_widget_status(m_xrfSampComboBox->currentIndex(),
-                         m_xrfBkgdComboBox->currentIndex(),
-                         m_xrfRefComboBox->currentIndex(),
-                         m_xrfSampCheckBox->isChecked(),
-                         m_xrfBkgdCheckBox->isChecked(),
-                         m_xrfRefCheckBox->isChecked());
+  emit XRF_widget_status(m_XRFSampComboBox->currentIndex(),
+                         m_XRFBkgdComboBox->currentIndex(),
+                         m_XRFRefComboBox->currentIndex(),
+                         m_XRFSampCheckBox->isChecked(),
+                         m_XRFBkgdCheckBox->isChecked(),
+                         m_XRFRefCheckBox->isChecked());
   KXRFPlotManager::getInstance().setState(xrfStateNumber);
-  KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+  KXRFPlotManager::getInstance().applyState(m_XRFPlot);
 }
 
 void MainWindow::handle_KED_graphing()
 {
   int kedStateNumber = KFileManager::getInstance().calc_KED_state_number();
-  emit KED_widget_status(m_kedSampComboBox->currentIndex(),
-                         m_kedBkgdComboBox->currentIndex(),
-                         m_kedRefComboBox->currentIndex(),
-                         m_kedSampCheckBox->isChecked(),
-                         m_kedBkgdCheckBox->isChecked(),
-                         m_kedRefCheckBox->isChecked());
+  emit KED_widget_status(m_KEDSampComboBox->currentIndex(),
+                         m_KEDBkgdComboBox->currentIndex(),
+                         m_KEDRefComboBox->currentIndex(),
+                         m_KEDSampCheckBox->isChecked(),
+                         m_KEDBkgdCheckBox->isChecked(),
+                         m_KEDRefCheckBox->isChecked());
   KKEDPlotManager::getInstance().setState(kedStateNumber);
-  KKEDPlotManager::getInstance().applyState(m_kedPlot, 
-                                            m_kedFitCheckBox->isChecked());
+  KKEDPlotManager::getInstance().applyState(m_KEDPlot, 
+                                            m_KEDFitCheckBox->isChecked());
 }
 
 void MainWindow::handle_XRF_graphing()
 {
   int xrfStateNumber = KFileManager::getInstance().calc_XRF_state_number();
-  emit XRF_widget_status(m_xrfSampComboBox->currentIndex(),
-                         m_xrfBkgdComboBox->currentIndex(),
-                         m_xrfRefComboBox->currentIndex(),
-                         m_xrfSampCheckBox->isChecked(),
-                         m_xrfBkgdCheckBox->isChecked(),
-                         m_xrfRefCheckBox->isChecked());
+  emit XRF_widget_status(m_XRFSampComboBox->currentIndex(),
+                         m_XRFBkgdComboBox->currentIndex(),
+                         m_XRFRefComboBox->currentIndex(),
+                         m_XRFSampCheckBox->isChecked(),
+                         m_XRFBkgdCheckBox->isChecked(),
+                         m_XRFRefCheckBox->isChecked());
   KXRFPlotManager::getInstance().setState(xrfStateNumber);
-  KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+  KXRFPlotManager::getInstance().applyState(m_XRFPlot);
 }
 
 void MainWindow::handle_state_fields_update()
 {
-  update_state_fields(KFileManager::getInstance().m_kedSampData,
-                      m_kedSampFilenameField, m_kedSampChannelField,
-                      m_kedSampDateField, m_kedSampLTField, m_kedSampRTField);
-  update_state_fields(KFileManager::getInstance().m_kedBkgdData,
-                      m_kedBkgdFilenameField, m_kedBkgdChannelField,
-                      m_kedBkgdDateField, m_kedBkgdLTField, m_kedBkgdRTField);
-  update_state_fields(KFileManager::getInstance().m_kedRefData,
-                      m_kedRefFilenameField, m_kedRefChannelField,
-                      m_kedRefDateField, m_kedRefLTField, m_kedRefRTField);
-  update_state_fields(KFileManager::getInstance().m_xrfSampData,
-                      m_xrfSampFilenameField, m_xrfSampChannelField,
-                      m_xrfSampDateField, m_xrfSampLTField, m_xrfSampRTField);
-  update_state_fields(KFileManager::getInstance().m_xrfBkgdData,
-                      m_xrfBkgdFilenameField, m_xrfBkgdChannelField,
-                      m_xrfBkgdDateField, m_xrfBkgdLTField, m_xrfBkgdRTField);
-  update_state_fields(KFileManager::getInstance().m_xrfRefData,
-                      m_xrfRefFilenameField, m_xrfRefChannelField,
-                      m_xrfRefDateField, m_xrfRefLTField, m_xrfRefRTField);
+  update_state_fields(KFileManager::getInstance().m_KEDSampData,
+                      m_KEDSampFilenameField, m_KEDSampChannelField,
+                      m_KEDSampDateField, m_KEDSampLTField, m_KEDSampRTField);
+  update_state_fields(KFileManager::getInstance().m_KEDBkgdData,
+                      m_KEDBkgdFilenameField, m_KEDBkgdChannelField,
+                      m_KEDBkgdDateField, m_KEDBkgdLTField, m_KEDBkgdRTField);
+  update_state_fields(KFileManager::getInstance().m_KEDRefData,
+                      m_KEDRefFilenameField, m_KEDRefChannelField,
+                      m_KEDRefDateField, m_KEDRefLTField, m_KEDRefRTField);
+  update_state_fields(KFileManager::getInstance().m_XRFSampData,
+                      m_XRFSampFilenameField, m_XRFSampChannelField,
+                      m_XRFSampDateField, m_XRFSampLTField, m_XRFSampRTField);
+  update_state_fields(KFileManager::getInstance().m_XRFBkgdData,
+                      m_XRFBkgdFilenameField, m_XRFBkgdChannelField,
+                      m_XRFBkgdDateField, m_XRFBkgdLTField, m_XRFBkgdRTField);
+  update_state_fields(KFileManager::getInstance().m_XRFRefData,
+                      m_XRFRefFilenameField, m_XRFRefChannelField,
+                      m_XRFRefDateField, m_XRFRefLTField, m_XRFRefRTField);
   update_widget_disabling();
 }
 
@@ -2415,42 +2415,42 @@ void MainWindow::update_state_fields(const KSpectralData&     a_dataSet,
 
 void MainWindow::update_widget_disabling()
 {
-  m_kedSampComboBox->setDisabled(!KFileManager::getInstance().m_kedSampData.m_isLoaded);
-  m_kedSampCheckBox->setDisabled(!KFileManager::getInstance().m_kedSampData.m_isLoaded);
-  m_kedSampEcalButton->setDisabled(!KFileManager::getInstance().m_kedSampData.m_isLoaded);
-  m_kedSampEcalButton->setChecked(KFileManager::getInstance().m_kedSampData.m_isLoaded);
+  m_KEDSampComboBox->setDisabled(!KFileManager::getInstance().m_KEDSampData.m_isLoaded);
+  m_KEDSampCheckBox->setDisabled(!KFileManager::getInstance().m_KEDSampData.m_isLoaded);
+  m_KEDSampEcalButton->setDisabled(!KFileManager::getInstance().m_KEDSampData.m_isLoaded);
+  m_KEDSampEcalButton->setChecked(KFileManager::getInstance().m_KEDSampData.m_isLoaded);
 
-  m_kedBkgdComboBox->setDisabled(!KFileManager::getInstance().m_kedBkgdData.m_isLoaded);
-  m_kedBkgdCheckBox->setDisabled(!KFileManager::getInstance().m_kedBkgdData.m_isLoaded);
-  m_kedBkgdEcalButton->setDisabled(!KFileManager::getInstance().m_kedBkgdData.m_isLoaded);
-  m_kedBkgdEcalButton->setChecked(KFileManager::getInstance().m_kedBkgdData.m_isLoaded);
+  m_KEDBkgdComboBox->setDisabled(!KFileManager::getInstance().m_KEDBkgdData.m_isLoaded);
+  m_KEDBkgdCheckBox->setDisabled(!KFileManager::getInstance().m_KEDBkgdData.m_isLoaded);
+  m_KEDBkgdEcalButton->setDisabled(!KFileManager::getInstance().m_KEDBkgdData.m_isLoaded);
+  m_KEDBkgdEcalButton->setChecked(KFileManager::getInstance().m_KEDBkgdData.m_isLoaded);
   
-  m_kedRefComboBox->setDisabled(!KFileManager::getInstance().m_kedRefData.m_isLoaded);
-  m_kedRefCheckBox->setDisabled(!KFileManager::getInstance().m_kedRefData.m_isLoaded);
-  m_kedRefEcalButton->setDisabled(!KFileManager::getInstance().m_kedRefData.m_isLoaded);
-  m_kedRefEcalButton->setChecked(KFileManager::getInstance().m_kedRefData.m_isLoaded);
+  m_KEDRefComboBox->setDisabled(!KFileManager::getInstance().m_KEDRefData.m_isLoaded);
+  m_KEDRefCheckBox->setDisabled(!KFileManager::getInstance().m_KEDRefData.m_isLoaded);
+  m_KEDRefEcalButton->setDisabled(!KFileManager::getInstance().m_KEDRefData.m_isLoaded);
+  m_KEDRefEcalButton->setChecked(KFileManager::getInstance().m_KEDRefData.m_isLoaded);
   
-  m_xrfSampComboBox->setDisabled(!KFileManager::getInstance().m_xrfSampData.m_isLoaded);
-  m_xrfSampCheckBox->setDisabled(!KFileManager::getInstance().m_xrfSampData.m_isLoaded);
-  m_xrfSampEcalButton->setDisabled(!KFileManager::getInstance().m_xrfSampData.m_isLoaded);
-  m_xrfSampEcalButton->setChecked(KFileManager::getInstance().m_xrfSampData.m_isLoaded);
+  m_XRFSampComboBox->setDisabled(!KFileManager::getInstance().m_XRFSampData.m_isLoaded);
+  m_XRFSampCheckBox->setDisabled(!KFileManager::getInstance().m_XRFSampData.m_isLoaded);
+  m_XRFSampEcalButton->setDisabled(!KFileManager::getInstance().m_XRFSampData.m_isLoaded);
+  m_XRFSampEcalButton->setChecked(KFileManager::getInstance().m_XRFSampData.m_isLoaded);
   
-  m_xrfBkgdComboBox->setDisabled(!KFileManager::getInstance().m_xrfBkgdData.m_isLoaded);
-  m_xrfBkgdCheckBox->setDisabled(!KFileManager::getInstance().m_xrfBkgdData.m_isLoaded);
-  m_xrfBkgdEcalButton->setDisabled(!KFileManager::getInstance().m_xrfBkgdData.m_isLoaded);
-  m_xrfBkgdEcalButton->setChecked(KFileManager::getInstance().m_xrfBkgdData.m_isLoaded);
+  m_XRFBkgdComboBox->setDisabled(!KFileManager::getInstance().m_XRFBkgdData.m_isLoaded);
+  m_XRFBkgdCheckBox->setDisabled(!KFileManager::getInstance().m_XRFBkgdData.m_isLoaded);
+  m_XRFBkgdEcalButton->setDisabled(!KFileManager::getInstance().m_XRFBkgdData.m_isLoaded);
+  m_XRFBkgdEcalButton->setChecked(KFileManager::getInstance().m_XRFBkgdData.m_isLoaded);
   
-  m_xrfRefComboBox->setDisabled(!KFileManager::getInstance().m_xrfRefData.m_isLoaded);
-  m_xrfRefCheckBox->setDisabled(!KFileManager::getInstance().m_xrfRefData.m_isLoaded);
-  m_xrfRefEcalButton->setDisabled(!KFileManager::getInstance().m_xrfRefData.m_isLoaded);
-  m_xrfRefEcalButton->setChecked(KFileManager::getInstance().m_xrfRefData.m_isLoaded);
+  m_XRFRefComboBox->setDisabled(!KFileManager::getInstance().m_XRFRefData.m_isLoaded);
+  m_XRFRefCheckBox->setDisabled(!KFileManager::getInstance().m_XRFRefData.m_isLoaded);
+  m_XRFRefEcalButton->setDisabled(!KFileManager::getInstance().m_XRFRefData.m_isLoaded);
+  m_XRFRefEcalButton->setChecked(KFileManager::getInstance().m_XRFRefData.m_isLoaded);
 
-  if(KFileManager::getInstance().m_kedSampData.m_isLoaded || 
-     KFileManager::getInstance().m_kedBkgdData.m_isLoaded || 
-     KFileManager::getInstance().m_kedRefData.m_isLoaded)
+  if(KFileManager::getInstance().m_KEDSampData.m_isLoaded || 
+     KFileManager::getInstance().m_KEDBkgdData.m_isLoaded || 
+     KFileManager::getInstance().m_KEDRefData.m_isLoaded)
   {
-    m_kedSlider->setDisabled(false);
-    m_kedSlider->setStyleSheet(
+    m_KEDSlider->setDisabled(false);
+    m_KEDSlider->setStyleSheet(
                                 "QSlider:vertical \
                                 {\
                                   border: none;\
@@ -2475,28 +2475,28 @@ void MainWindow::update_widget_disabling()
     reset_KED_slider();
   }
 
-  if(!KFileManager::getInstance().m_kedSampData.m_isLoaded)
+  if(!KFileManager::getInstance().m_KEDSampData.m_isLoaded)
   {
-    m_kedSampSliderPosition = 500;
+    m_KEDSampSliderPosition = 500;
   }
 
-  if(!KFileManager::getInstance().m_kedBkgdData.m_isLoaded)
+  if(!KFileManager::getInstance().m_KEDBkgdData.m_isLoaded)
   {
-    m_kedBkgdSliderPosition = 500;
+    m_KEDBkgdSliderPosition = 500;
   }
 
-  if(!KFileManager::getInstance().m_kedRefData.m_isLoaded)
+  if(!KFileManager::getInstance().m_KEDRefData.m_isLoaded)
   {
-    m_kedRefSliderPosition = 500;
+    m_KEDRefSliderPosition = 500;
   }
 
 
-  if(KFileManager::getInstance().m_xrfSampData.m_isLoaded || 
-     KFileManager::getInstance().m_xrfBkgdData.m_isLoaded || 
-     KFileManager::getInstance().m_xrfRefData.m_isLoaded)
+  if(KFileManager::getInstance().m_XRFSampData.m_isLoaded || 
+     KFileManager::getInstance().m_XRFBkgdData.m_isLoaded || 
+     KFileManager::getInstance().m_XRFRefData.m_isLoaded)
   {
-    m_xrfSlider->setDisabled(false);
-    m_xrfSlider->setStyleSheet(
+    m_XRFSlider->setDisabled(false);
+    m_XRFSlider->setStyleSheet(
                                 "QSlider:vertical \
                                 {\
                                   border: none;\
@@ -2521,19 +2521,19 @@ void MainWindow::update_widget_disabling()
     reset_XRF_slider();
   }
 
-  if(!KFileManager::getInstance().m_xrfSampData.m_isLoaded)
+  if(!KFileManager::getInstance().m_XRFSampData.m_isLoaded)
   {
-    m_xrfSampSliderPosition = 500;
+    m_XRFSampSliderPosition = 500;
   }
 
-  if(!KFileManager::getInstance().m_xrfBkgdData.m_isLoaded)
+  if(!KFileManager::getInstance().m_XRFBkgdData.m_isLoaded)
   {
-    m_xrfBkgdSliderPosition = 500;
+    m_XRFBkgdSliderPosition = 500;
   }
 
-  if(!KFileManager::getInstance().m_xrfRefData.m_isLoaded)
+  if(!KFileManager::getInstance().m_XRFRefData.m_isLoaded)
   {
-    m_xrfRefSliderPosition = 500;
+    m_XRFRefSliderPosition = 500;
   }
 }
 
@@ -2545,31 +2545,31 @@ void MainWindow::print_error_message(const QString& a_content)
 
 void MainWindow::print_KED_results(const KKEDResults& a_kedResults)
 {
-  m_kedResults = a_kedResults;
+  m_KEDResults = a_kedResults;
   plot_KED_fit_curve();
-  m_kedFitCheckBox->setVisible(true);
-  m_kedFitCheckBox->setChecked(true);
+  m_KEDFitCheckBox->setVisible(true);
+  m_KEDFitCheckBox->setChecked(true);
   update_KED_results_state_fields();
 }
 
 void MainWindow::update_KED_results_state_fields()
 {
   //print the Ceres results
-  m_ceresKEDDiagnostics->m_algoField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_linearSolverType));
-  m_ceresKEDDiagnostics->m_terminationField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_terminationType));
-  m_ceresKEDDiagnostics->m_msgField->setText(QString::fromStdString(m_kedResults.m_ceresResults.m_message));
-  m_ceresKEDDiagnostics->m_initCostField->setText(QString::number(m_kedResults.m_ceresResults.m_initialCost));
-  m_ceresKEDDiagnostics->m_finalCostField->setText(QString::number(m_kedResults.m_ceresResults.m_finalCost));
-  m_ceresKEDDiagnostics->m_chiSqField->setText(QString::number(m_kedResults.m_ceresResults.m_reducedChiSquared));
-  m_ceresKEDDiagnostics->m_gradMaxField->setText(QString::number(m_kedResults.m_ceresResults.m_gradMaxNorm));
-  m_ceresKEDDiagnostics->m_relDecreaseField->setText(QString::number(m_kedResults.m_ceresResults.m_relDecrease));
-  m_ceresKEDDiagnostics->m_stepSuccessField->setText(QString::number(m_kedResults.m_ceresResults.m_stepSucess));
-  m_ceresKEDDiagnostics->m_stepNormField->setText(QString::number(m_kedResults.m_ceresResults.m_stepNorm));
+  m_ceresKEDDiagnostics->m_algoField->setText(QString::fromStdString(m_KEDResults.m_ceresResults.m_linearSolverType));
+  m_ceresKEDDiagnostics->m_terminationField->setText(QString::fromStdString(m_KEDResults.m_ceresResults.m_terminationType));
+  m_ceresKEDDiagnostics->m_msgField->setText(QString::fromStdString(m_KEDResults.m_ceresResults.m_message));
+  m_ceresKEDDiagnostics->m_initCostField->setText(QString::number(m_KEDResults.m_ceresResults.m_initialCost));
+  m_ceresKEDDiagnostics->m_finalCostField->setText(QString::number(m_KEDResults.m_ceresResults.m_finalCost));
+  m_ceresKEDDiagnostics->m_chiSqField->setText(QString::number(m_KEDResults.m_ceresResults.m_reducedChiSquared));
+  m_ceresKEDDiagnostics->m_gradMaxField->setText(QString::number(m_KEDResults.m_ceresResults.m_gradMaxNorm));
+  m_ceresKEDDiagnostics->m_relDecreaseField->setText(QString::number(m_KEDResults.m_ceresResults.m_relDecrease));
+  m_ceresKEDDiagnostics->m_stepSuccessField->setText(QString::number(m_KEDResults.m_ceresResults.m_stepSucess));
+  m_ceresKEDDiagnostics->m_stepNormField->setText(QString::number(m_KEDResults.m_ceresResults.m_stepNorm));
 }
 
 void MainWindow::print_XRF_results(const KXRFResults& a_xrfResults)
 {
-  m_xrfResults = a_xrfResults;
+  m_XRFResults = a_xrfResults;
   plot_XRF_fit_curve();
   update_XRF_results_state_fields();
 }
@@ -2577,16 +2577,16 @@ void MainWindow::print_XRF_results(const KXRFResults& a_xrfResults)
 void MainWindow::update_XRF_results_state_fields()
 {
   //print the Ceres results
-  m_ceresXRFDiagnostics->m_algoField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_linearSolverType));
-  m_ceresXRFDiagnostics->m_terminationField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_terminationType));
-  m_ceresXRFDiagnostics->m_msgField->setText(QString::fromStdString(m_xrfResults.m_ceresResults.m_message));
-  m_ceresXRFDiagnostics->m_initCostField->setText(QString::number(m_xrfResults.m_ceresResults.m_initialCost));
-  m_ceresXRFDiagnostics->m_finalCostField->setText(QString::number(m_xrfResults.m_ceresResults.m_finalCost));
-  m_ceresXRFDiagnostics->m_chiSqField->setText(QString::number(m_xrfResults.m_ceresResults.m_reducedChiSquared));
-  m_ceresXRFDiagnostics->m_gradMaxField->setText(QString::number(m_xrfResults.m_ceresResults.m_gradMaxNorm));
-  m_ceresXRFDiagnostics->m_relDecreaseField->setText(QString::number(m_xrfResults.m_ceresResults.m_relDecrease));
-  m_ceresXRFDiagnostics->m_stepSuccessField->setText(QString::number(m_xrfResults.m_ceresResults.m_stepSucess));
-  m_ceresXRFDiagnostics->m_stepNormField->setText(QString::number(m_xrfResults.m_ceresResults.m_stepNorm));
+  m_ceresXRFDiagnostics->m_algoField->setText(QString::fromStdString(m_XRFResults.m_ceresResults.m_linearSolverType));
+  m_ceresXRFDiagnostics->m_terminationField->setText(QString::fromStdString(m_XRFResults.m_ceresResults.m_terminationType));
+  m_ceresXRFDiagnostics->m_msgField->setText(QString::fromStdString(m_XRFResults.m_ceresResults.m_message));
+  m_ceresXRFDiagnostics->m_initCostField->setText(QString::number(m_XRFResults.m_ceresResults.m_initialCost));
+  m_ceresXRFDiagnostics->m_finalCostField->setText(QString::number(m_XRFResults.m_ceresResults.m_finalCost));
+  m_ceresXRFDiagnostics->m_chiSqField->setText(QString::number(m_XRFResults.m_ceresResults.m_reducedChiSquared));
+  m_ceresXRFDiagnostics->m_gradMaxField->setText(QString::number(m_XRFResults.m_ceresResults.m_gradMaxNorm));
+  m_ceresXRFDiagnostics->m_relDecreaseField->setText(QString::number(m_XRFResults.m_ceresResults.m_relDecrease));
+  m_ceresXRFDiagnostics->m_stepSuccessField->setText(QString::number(m_XRFResults.m_ceresResults.m_stepSucess));
+  m_ceresXRFDiagnostics->m_stepNormField->setText(QString::number(m_XRFResults.m_ceresResults.m_stepNorm));
 }
 
 void MainWindow::print_results_summary(const KResultsSummary& a_resultsSummary)
@@ -2596,12 +2596,12 @@ void MainWindow::print_results_summary(const KResultsSummary& a_resultsSummary)
   m_resultsSummaryOperatorField->setText(a_resultsSummary.m_operator);
   m_resultsSummaryFacilityField->setText(a_resultsSummary.m_facility);
   m_resultsSummaryCommentField->setText(a_resultsSummary.m_comment);
-  m_resultsSummaryKEDSampleField->setText(a_resultsSummary.m_kedSampleFile);
-  m_resultsSummaryKEDBkgdField->setText(a_resultsSummary.m_kedBkgdFile);
-  m_resultsSummaryKEDRefField->setText(a_resultsSummary.m_kedRefFile);
-  m_resultsSummaryXRFSampleField->setText(a_resultsSummary.m_xrfSampleFile);
-  m_resultsSummaryXRFBkgdField->setText(a_resultsSummary.m_xrfBkgdFile);
-  m_resultsSummaryXRFRefField->setText(a_resultsSummary.m_xrfRefFile);
+  m_resultsSummaryKEDSampleField->setText(a_resultsSummary.m_KEDSampleFile);
+  m_resultsSummaryKEDBkgdField->setText(a_resultsSummary.m_KEDBkgdFile);
+  m_resultsSummaryKEDRefField->setText(a_resultsSummary.m_KEDRefFile);
+  m_resultsSummaryXRFSampleField->setText(a_resultsSummary.m_XRFSampleFile);
+  m_resultsSummaryXRFBkgdField->setText(a_resultsSummary.m_XRFBkgdFile);
+  m_resultsSummaryXRFRefField->setText(a_resultsSummary.m_XRFRefFile);
   m_resultsSummaryParamField->setText(a_resultsSummary.m_paramSet);
   QString anaMode;
   if(a_resultsSummary.m_anaMode == 0) anaMode = "Hybrid K-Edge";
@@ -2641,31 +2641,31 @@ void MainWindow::print_results_summary(const KResultsSummary& a_resultsSummary)
 
 void MainWindow::plot_KED_fit_curve()
 {
-  QVector<double> dataX(m_kedResults.m_fitROIEnergies.begin(),     m_kedResults.m_fitROIEnergies.end());
-  QVector<double> dataY(m_kedResults.m_fitROIDataCounts.begin(),   m_kedResults.m_fitROIDataCounts.end());
-  QVector<double> modelY(m_kedResults.m_fitROIModelCounts.begin(), m_kedResults.m_fitROIModelCounts.end());
+  QVector<double> dataX(m_KEDResults.m_fitROIEnergies.begin(),     m_KEDResults.m_fitROIEnergies.end());
+  QVector<double> dataY(m_KEDResults.m_fitROIDataCounts.begin(),   m_KEDResults.m_fitROIDataCounts.end());
+  QVector<double> modelY(m_KEDResults.m_fitROIModelCounts.begin(), m_KEDResults.m_fitROIModelCounts.end());
 
-  QVector<double> residualsX(m_kedResults.m_residualsX.begin(), m_kedResults.m_residualsX.end());
-  QVector<double> residualsY(m_kedResults.m_residualsY.begin(), m_kedResults.m_residualsY.end());
+  QVector<double> residualsX(m_KEDResults.m_residualsX.begin(), m_KEDResults.m_residualsX.end());
+  QVector<double> residualsY(m_KEDResults.m_residualsY.begin(), m_KEDResults.m_residualsY.end());
 
-  QVector<double> continuumCounts(m_kedResults.m_continuumCounts.begin(), m_kedResults.m_continuumCounts.end());
-  QVector<double> coincCounts(m_kedResults.m_coincCounts.begin(), m_kedResults.m_coincCounts.end());
+  QVector<double> continuumCounts(m_KEDResults.m_continuumCounts.begin(), m_KEDResults.m_continuumCounts.end());
+  QVector<double> coincCounts(m_KEDResults.m_coincCounts.begin(), m_KEDResults.m_coincCounts.end());
 
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_energies);
 
   m_numKEDPlots = KFileManager::getInstance().calc_KED_plot_number();
-  if (m_kedPlot) 
+  if (m_KEDPlot) 
   {
     //not checking to make sure there is data since this already done
     //when the file was loaded.
-    m_kedPlot->addGraph();
+    m_KEDPlot->addGraph();
     //graph id number is zero-indexed so number of plots is actually
     //the id of the next plot
-    m_kedPlot->graph(m_numKEDPlots)->setData(dataX, modelY);
-    m_kedPlot->graph(m_numKEDPlots)->setLineStyle(QCPGraph::lsLine);
-    m_kedPlot->graph(m_numKEDPlots)->setPen(QPen(Qt::red));
-    m_kedPlot->replot();
+    m_KEDPlot->graph(m_numKEDPlots)->setData(dataX, modelY);
+    m_KEDPlot->graph(m_numKEDPlots)->setLineStyle(QCPGraph::lsLine);
+    m_KEDPlot->graph(m_numKEDPlots)->setPen(QPen(Qt::red));
+    m_KEDPlot->replot();
   }
   else
   {
@@ -2673,32 +2673,32 @@ void MainWindow::plot_KED_fit_curve()
     std::cout<< "OOPS! Something went wrong." << std::endl; 
   }
 
-  if (m_kedResultsPlot) 
+  if (m_KEDResultsPlot) 
   {
     //Need max counts to set plot scale.
     //not checking to make sure there is data since this already done
     //when the file was loaded.
     //plot the data
-    m_kedResultsPlot->addGraph();
-    m_kedResultsPlot->graph(0)->setData(dataX, dataY);
-    m_kedResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-    m_kedResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+    m_KEDResultsPlot->addGraph();
+    m_KEDResultsPlot->graph(0)->setData(dataX, dataY);
+    m_KEDResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+    m_KEDResultsPlot->graph(0)->setPen(QPen(Qt::blue));
     //plot the fit curve
-    m_kedResultsPlot->addGraph();
-    m_kedResultsPlot->graph(1)->setData(dataX, modelY);
-    m_kedResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-    m_kedResultsPlot->graph(1)->setPen(QPen(Qt::red));
+    m_KEDResultsPlot->addGraph();
+    m_KEDResultsPlot->graph(1)->setData(dataX, modelY);
+    m_KEDResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+    m_KEDResultsPlot->graph(1)->setPen(QPen(Qt::red));
     //plot the continuum
-    m_kedResultsPlot->addGraph();
-    m_kedResultsPlot->graph(2)->setData(dataX, continuumCounts);
-    m_kedResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
-    m_kedResultsPlot->graph(2)->setPen(QPen(Qt::green));
+    m_KEDResultsPlot->addGraph();
+    m_KEDResultsPlot->graph(2)->setData(dataX, continuumCounts);
+    m_KEDResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
+    m_KEDResultsPlot->graph(2)->setPen(QPen(Qt::green));
     //plot the coinc summing
-    m_kedResultsPlot->addGraph();
-    m_kedResultsPlot->graph(3)->setData(dataX, coincCounts);
-    m_kedResultsPlot->graph(3)->setLineStyle(QCPGraph::lsLine);
-    m_kedResultsPlot->graph(3)->setPen(QPen(Qt::gray));
-    //m_kedResultsPlot->replot();
+    m_KEDResultsPlot->addGraph();
+    m_KEDResultsPlot->graph(3)->setData(dataX, coincCounts);
+    m_KEDResultsPlot->graph(3)->setLineStyle(QCPGraph::lsLine);
+    m_KEDResultsPlot->graph(3)->setPen(QPen(Qt::gray));
+    //m_KEDResultsPlot->replot();
     
   }
   else
@@ -2707,22 +2707,22 @@ void MainWindow::plot_KED_fit_curve()
     std::cout<< "OOPS! Something went wrong." << std::endl; 
   }
 
-  if (m_kedResidualsPlot) 
+  if (m_KEDResidualsPlot) 
   {
     //get the data
-    QVector<double> residualsX(m_kedResults.m_residualsX.begin(), m_kedResults.m_residualsX.end());
-    QVector<double> residualsY(m_kedResults.m_residualsY.begin(), m_kedResults.m_residualsY.end());
-    double maxYResValue = KMath::maxCounts(m_kedResults.m_residualsY);
-    auto min_iterator = std::min_element(m_kedResults.m_residualsY.begin(), 
-                                         m_kedResults.m_residualsY.end());
+    QVector<double> residualsX(m_KEDResults.m_residualsX.begin(), m_KEDResults.m_residualsX.end());
+    QVector<double> residualsY(m_KEDResults.m_residualsY.begin(), m_KEDResults.m_residualsY.end());
+    double maxYResValue = KMath::maxCounts(m_KEDResults.m_residualsY);
+    auto min_iterator = std::min_element(m_KEDResults.m_residualsY.begin(), 
+                                         m_KEDResults.m_residualsY.end());
     double minYResValue = *min_iterator;
     //plot the data
-    m_kedResidualsPlot->addGraph();
-    m_kedResidualsPlot->graph(0)->setData(residualsX, residualsY);
-    m_kedResidualsPlot->graph(0)->setLineStyle(QCPGraph::lsLine);
-    m_kedResidualsPlot->graph(0)->setPen(QPen(Qt::red));
-    m_kedResidualsPlot->yAxis->setRange(minYResValue*1.1, maxYResValue*1.1);
-    m_kedResidualsPlot->replot();
+    m_KEDResidualsPlot->addGraph();
+    m_KEDResidualsPlot->graph(0)->setData(residualsX, residualsY);
+    m_KEDResidualsPlot->graph(0)->setLineStyle(QCPGraph::lsLine);
+    m_KEDResidualsPlot->graph(0)->setPen(QPen(Qt::red));
+    m_KEDResidualsPlot->yAxis->setRange(minYResValue*1.1, maxYResValue*1.1);
+    m_KEDResidualsPlot->replot();
   }
   else
   {
@@ -2732,38 +2732,38 @@ void MainWindow::plot_KED_fit_curve()
 
   const parameter_data::KParameterData& constants =
   KFileManager::getInstance().m_workingParameterSet;
-  m_kedResultsPlot->xAxis->setRange(constants.m_KEDFitLowerBound, 
+  m_KEDResultsPlot->xAxis->setRange(constants.m_KEDFitLowerBound, 
                                     constants.m_KEDFitUpperBound);
-  m_kedResultsPlot->yAxis->setRange(0, maxYValue);
+  m_KEDResultsPlot->yAxis->setRange(0, maxYValue);
 }
 
 void MainWindow::plot_XRF_fit_curve()
 {
-  QVector<double> dataX(m_xrfResults.m_fitROIEnergies.begin(),     m_xrfResults.m_fitROIEnergies.end());
-  QVector<double> dataY(m_xrfResults.m_fitROIDataCounts.begin(),   m_xrfResults.m_fitROIDataCounts.end());
-  QVector<double> modelY(m_xrfResults.m_fitROIModelCounts.begin(), m_xrfResults.m_fitROIModelCounts.end());
+  QVector<double> dataX(m_XRFResults.m_fitROIEnergies.begin(),     m_XRFResults.m_fitROIEnergies.end());
+  QVector<double> dataY(m_XRFResults.m_fitROIDataCounts.begin(),   m_XRFResults.m_fitROIDataCounts.end());
+  QVector<double> modelY(m_XRFResults.m_fitROIModelCounts.begin(), m_XRFResults.m_fitROIModelCounts.end());
 
-  QVector<double> residualsX(m_xrfResults.m_residualsX.begin(), m_xrfResults.m_residualsX.end());
-  QVector<double> residualsY(m_xrfResults.m_residualsY.begin(), m_xrfResults.m_residualsY.end());
+  QVector<double> residualsX(m_XRFResults.m_residualsX.begin(), m_XRFResults.m_residualsX.end());
+  QVector<double> residualsY(m_XRFResults.m_residualsY.begin(), m_XRFResults.m_residualsY.end());
 
-  QVector<double> continuumCounts(m_xrfResults.m_continuumCounts.begin(), m_xrfResults.m_continuumCounts.end());
-  QVector<double> coincCounts(m_xrfResults.m_coincCounts.begin(), m_xrfResults.m_coincCounts.end());
+  QVector<double> continuumCounts(m_XRFResults.m_continuumCounts.begin(), m_XRFResults.m_continuumCounts.end());
+  QVector<double> coincCounts(m_XRFResults.m_coincCounts.begin(), m_XRFResults.m_coincCounts.end());
 
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts);
-  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_energies);
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts);
+  double maxXValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_energies);
 
   m_numXRFPlots = KFileManager::getInstance().calc_XRF_plot_number();
-  if (m_xrfPlot) 
+  if (m_XRFPlot) 
   {
     //not checking to make sure there is data since this already done
     //when the file was loaded.
-    m_xrfPlot->addGraph();
+    m_XRFPlot->addGraph();
     //graph id number is zero-indexed so number of plots is actually
     //the id of the next plot
-    m_xrfPlot->graph(m_numXRFPlots)->setData(dataX, modelY);
-    m_xrfPlot->graph(m_numXRFPlots)->setLineStyle(QCPGraph::lsLine);
-    m_xrfPlot->graph(m_numXRFPlots)->setPen(QPen(Qt::red));
-    m_xrfPlot->replot();
+    m_XRFPlot->graph(m_numXRFPlots)->setData(dataX, modelY);
+    m_XRFPlot->graph(m_numXRFPlots)->setLineStyle(QCPGraph::lsLine);
+    m_XRFPlot->graph(m_numXRFPlots)->setPen(QPen(Qt::red));
+    m_XRFPlot->replot();
   }
   else
   {
@@ -2771,32 +2771,32 @@ void MainWindow::plot_XRF_fit_curve()
     std::cout<< "OOPS! Something went wrong." << std::endl; 
   }
 
-  if (m_xrfResultsPlot) 
+  if (m_XRFResultsPlot) 
   {
     //Need max counts to set plot scale.
     //not checking to make sure there is data since this already done
     //when the file was loaded.
     //plot the data
-    m_xrfResultsPlot->addGraph();
-    m_xrfResultsPlot->graph(0)->setData(dataX, dataY);
-    m_xrfResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-    m_xrfResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+    m_XRFResultsPlot->addGraph();
+    m_XRFResultsPlot->graph(0)->setData(dataX, dataY);
+    m_XRFResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+    m_XRFResultsPlot->graph(0)->setPen(QPen(Qt::blue));
     //plot the fit curve
-    m_xrfResultsPlot->addGraph();
-    m_xrfResultsPlot->graph(1)->setData(dataX, modelY);
-    m_xrfResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-    m_xrfResultsPlot->graph(1)->setPen(QPen(Qt::red));
+    m_XRFResultsPlot->addGraph();
+    m_XRFResultsPlot->graph(1)->setData(dataX, modelY);
+    m_XRFResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+    m_XRFResultsPlot->graph(1)->setPen(QPen(Qt::red));
     //plot the continuum
-    //m_xrfResultsPlot->addGraph();
-    //m_xrfResultsPlot->graph(2)->setData(dataX, continuumCounts);
-    //m_xrfResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
-    //m_xrfResultsPlot->graph(2)->setPen(QPen(Qt::green));
+    //m_XRFResultsPlot->addGraph();
+    //m_XRFResultsPlot->graph(2)->setData(dataX, continuumCounts);
+    //m_XRFResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
+    //m_XRFResultsPlot->graph(2)->setPen(QPen(Qt::green));
     //plot the coinc summing
-    m_xrfResultsPlot->addGraph();
-    m_xrfResultsPlot->graph(2)->setData(dataX, coincCounts);
-    m_xrfResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
-    m_xrfResultsPlot->graph(2)->setPen(QPen(Qt::gray));
-    //m_xrfResultsPlot->replot();
+    m_XRFResultsPlot->addGraph();
+    m_XRFResultsPlot->graph(2)->setData(dataX, coincCounts);
+    m_XRFResultsPlot->graph(2)->setLineStyle(QCPGraph::lsLine);
+    m_XRFResultsPlot->graph(2)->setPen(QPen(Qt::gray));
+    //m_XRFResultsPlot->replot();
     
   }
   else
@@ -2805,22 +2805,22 @@ void MainWindow::plot_XRF_fit_curve()
     std::cout<< "OOPS! Something went wrong." << std::endl; 
   }
 
-  if (m_xrfResidualsPlot) 
+  if (m_XRFResidualsPlot) 
   {
     //get the data
-    QVector<double> residualsX(m_xrfResults.m_residualsX.begin(), m_xrfResults.m_residualsX.end());
-    QVector<double> residualsY(m_xrfResults.m_residualsY.begin(), m_xrfResults.m_residualsY.end());
-    double maxYResValue = KMath::maxCounts(m_xrfResults.m_residualsY);
-    auto min_iterator = std::min_element(m_xrfResults.m_residualsY.begin(), 
-                                         m_xrfResults.m_residualsY.end());
+    QVector<double> residualsX(m_XRFResults.m_residualsX.begin(), m_XRFResults.m_residualsX.end());
+    QVector<double> residualsY(m_XRFResults.m_residualsY.begin(), m_XRFResults.m_residualsY.end());
+    double maxYResValue = KMath::maxCounts(m_XRFResults.m_residualsY);
+    auto min_iterator = std::min_element(m_XRFResults.m_residualsY.begin(), 
+                                         m_XRFResults.m_residualsY.end());
     double minYResValue = *min_iterator;
     //plot the data
-    m_xrfResidualsPlot->addGraph();
-    m_xrfResidualsPlot->graph(0)->setData(residualsX, residualsY);
-    m_xrfResidualsPlot->graph(0)->setLineStyle(QCPGraph::lsLine);
-    m_xrfResidualsPlot->graph(0)->setPen(QPen(Qt::red));
-    m_xrfResidualsPlot->yAxis->setRange(minYResValue*1.1, maxYResValue*1.1);
-    m_xrfResidualsPlot->replot();
+    m_XRFResidualsPlot->addGraph();
+    m_XRFResidualsPlot->graph(0)->setData(residualsX, residualsY);
+    m_XRFResidualsPlot->graph(0)->setLineStyle(QCPGraph::lsLine);
+    m_XRFResidualsPlot->graph(0)->setPen(QPen(Qt::red));
+    m_XRFResidualsPlot->yAxis->setRange(minYResValue*1.1, maxYResValue*1.1);
+    m_XRFResidualsPlot->replot();
   }
   else
   {
@@ -2830,9 +2830,9 @@ void MainWindow::plot_XRF_fit_curve()
 
   const parameter_data::KParameterData& constants =
   KFileManager::getInstance().m_workingParameterSet;
-  m_xrfResultsPlot->xAxis->setRange(constants.m_XRFFitLowerBound, 
+  m_XRFResultsPlot->xAxis->setRange(constants.m_XRFFitLowerBound, 
                                     constants.m_XRFFitUpperBound);
-  m_xrfResultsPlot->yAxis->setRange(0, maxYValue);
+  m_XRFResultsPlot->yAxis->setRange(0, maxYValue);
 }
 
 
@@ -2871,13 +2871,13 @@ void MainWindow::on_KED_lin_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_kedPlot->yAxis->setScaleType(QCPAxis::stLinear);
+  m_KEDPlot->yAxis->setScaleType(QCPAxis::stLinear);
   QSharedPointer<QCPAxisTicker> linearTicker(new QCPAxisTicker);
   linearTicker->setTickCount(6);
-  m_kedPlot->yAxis->setTicker(linearTicker);
-  m_kedPlot->yAxis->setNumberFormat("g");
-  m_kedPlot->yAxis->setNumberPrecision(6);
-  m_kedPlot->replot();
+  m_KEDPlot->yAxis->setTicker(linearTicker);
+  m_KEDPlot->yAxis->setNumberFormat("g");
+  m_KEDPlot->yAxis->setNumberPrecision(6);
+  m_KEDPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected KED Lin radio button");
 }
@@ -2886,13 +2886,13 @@ void MainWindow::on_XRF_lin_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_xrfPlot->yAxis->setScaleType(QCPAxis::stLinear);
+  m_XRFPlot->yAxis->setScaleType(QCPAxis::stLinear);
   QSharedPointer<QCPAxisTicker> linearTicker(new QCPAxisTicker);
   linearTicker->setTickCount(6);
-  m_xrfPlot->yAxis->setTicker(linearTicker);
-  m_xrfPlot->yAxis->setNumberFormat("g");
-  m_xrfPlot->yAxis->setNumberPrecision(6);
-  m_xrfPlot->replot();
+  m_XRFPlot->yAxis->setTicker(linearTicker);
+  m_XRFPlot->yAxis->setNumberFormat("g");
+  m_XRFPlot->yAxis->setNumberPrecision(6);
+  m_XRFPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected XRF Lin radio button");
 }
@@ -2901,14 +2901,14 @@ void MainWindow::on_KED_log_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_kedPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
+  m_KEDPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
   QSharedPointer<QCPAxisTickerLog> logTicker(new QCPAxisTickerLog);
   logTicker->setLogBase(10);
   logTicker->setSubTickCount(8);
-  m_kedPlot->yAxis->setTicker(logTicker);
-  m_kedPlot->yAxis->setNumberFormat("eb");
-  m_kedPlot->yAxis->setNumberPrecision(0);
-  m_kedPlot->replot();
+  m_KEDPlot->yAxis->setTicker(logTicker);
+  m_KEDPlot->yAxis->setNumberFormat("eb");
+  m_KEDPlot->yAxis->setNumberPrecision(0);
+  m_KEDPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected KED Log radio button");
 }
@@ -2917,14 +2917,14 @@ void MainWindow::on_XRF_log_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_xrfPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
+  m_XRFPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
   QSharedPointer<QCPAxisTickerLog> logTicker(new QCPAxisTickerLog);
   logTicker->setLogBase(10);
   logTicker->setSubTickCount(8);
-  m_xrfPlot->yAxis->setTicker(logTicker);
-  m_xrfPlot->yAxis->setNumberFormat("eb");
-  m_xrfPlot->yAxis->setNumberPrecision(0);
-  m_xrfPlot->replot();
+  m_XRFPlot->yAxis->setTicker(logTicker);
+  m_XRFPlot->yAxis->setNumberFormat("eb");
+  m_XRFPlot->yAxis->setNumberPrecision(0);
+  m_XRFPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected XRF Log radio button");
 }
@@ -2933,13 +2933,13 @@ void MainWindow::on_KED_results_lin_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_kedResultsPlot->yAxis->setScaleType(QCPAxis::stLinear);
+  m_KEDResultsPlot->yAxis->setScaleType(QCPAxis::stLinear);
   QSharedPointer<QCPAxisTicker> linearTicker(new QCPAxisTicker);
   linearTicker->setTickCount(6);
-  m_kedResultsPlot->yAxis->setTicker(linearTicker);
-  m_kedResultsPlot->yAxis->setNumberFormat("g");
-  m_kedResultsPlot->yAxis->setNumberPrecision(6);
-  m_kedResultsPlot->replot();
+  m_KEDResultsPlot->yAxis->setTicker(linearTicker);
+  m_KEDResultsPlot->yAxis->setNumberFormat("g");
+  m_KEDResultsPlot->yAxis->setNumberPrecision(6);
+  m_KEDResultsPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected KED Results Lin radio button");
 }
@@ -2948,14 +2948,14 @@ void MainWindow::on_KED_results_log_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_kedResultsPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
+  m_KEDResultsPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
   QSharedPointer<QCPAxisTickerLog> logTicker(new QCPAxisTickerLog);
   logTicker->setLogBase(10);
   logTicker->setSubTickCount(8);
-  m_kedResultsPlot->yAxis->setTicker(logTicker);
-  m_kedResultsPlot->yAxis->setNumberFormat("eb");
-  m_kedResultsPlot->yAxis->setNumberPrecision(0);
-  m_kedResultsPlot->replot();
+  m_KEDResultsPlot->yAxis->setTicker(logTicker);
+  m_KEDResultsPlot->yAxis->setNumberFormat("eb");
+  m_KEDResultsPlot->yAxis->setNumberPrecision(0);
+  m_KEDResultsPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected KED Results Log radio button");
 }
@@ -2964,13 +2964,13 @@ void MainWindow::on_XRF_results_lin_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_xrfResultsPlot->yAxis->setScaleType(QCPAxis::stLinear);
+  m_XRFResultsPlot->yAxis->setScaleType(QCPAxis::stLinear);
   QSharedPointer<QCPAxisTicker> linearTicker(new QCPAxisTicker);
   linearTicker->setTickCount(6);
-  m_xrfResultsPlot->yAxis->setTicker(linearTicker);
-  m_xrfResultsPlot->yAxis->setNumberFormat("g");
-  m_xrfResultsPlot->yAxis->setNumberPrecision(6);
-  m_xrfResultsPlot->replot();
+  m_XRFResultsPlot->yAxis->setTicker(linearTicker);
+  m_XRFResultsPlot->yAxis->setNumberFormat("g");
+  m_XRFResultsPlot->yAxis->setNumberPrecision(6);
+  m_XRFResultsPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected XRF Results Lin radio button");
 }
@@ -2979,29 +2979,29 @@ void MainWindow::on_XRF_results_log_button_toggled(bool isChecked)
 {
   if (!isChecked) return;
 
-  m_xrfResultsPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
+  m_XRFResultsPlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
   QSharedPointer<QCPAxisTickerLog> logTicker(new QCPAxisTickerLog);
   logTicker->setLogBase(10);
   logTicker->setSubTickCount(8);
-  m_xrfResultsPlot->yAxis->setTicker(logTicker);
-  m_xrfResultsPlot->yAxis->setNumberFormat("eb");
-  m_xrfResultsPlot->yAxis->setNumberPrecision(0);
-  m_xrfResultsPlot->replot();
+  m_XRFResultsPlot->yAxis->setTicker(logTicker);
+  m_XRFResultsPlot->yAxis->setNumberFormat("eb");
+  m_XRFResultsPlot->yAxis->setNumberPrecision(0);
+  m_XRFResultsPlot->replot();
 
   KDevLogger::getInstance().logEvent("User selected KED Results Log radio button");
 }
 
 void MainWindow::on_KED_reset_button_clicked()
 {
-  if(KFileManager::getInstance().m_kedSampData.m_isLoaded)
+  if(KFileManager::getInstance().m_KEDSampData.m_isLoaded)
   {
     KFileManager::getInstance().scale_KED_y_data(0, 1.0);
   }
-  if(KFileManager::getInstance().m_kedBkgdData.m_isLoaded)
+  if(KFileManager::getInstance().m_KEDBkgdData.m_isLoaded)
   {
     KFileManager::getInstance().scale_KED_y_data(1, 1.0);
   }
-  if(KFileManager::getInstance().m_kedRefData.m_isLoaded)
+  if(KFileManager::getInstance().m_KEDRefData.m_isLoaded)
   {
     KFileManager::getInstance().scale_KED_y_data(2, 1.0);
   }
@@ -3011,41 +3011,41 @@ void MainWindow::on_KED_reset_button_clicked()
   //while you are halfway through reset. 
   //Block the signal during reset:
   {
-    QSignalBlocker blocker(m_kedSlider);
-    m_kedSlider->setValue(500);
+    QSignalBlocker blocker(m_KEDSlider);
+    m_KEDSlider->setValue(500);
   }
 
-  m_kedSampSliderPosition = 500;
-  m_kedBkgdSliderPosition = 500;
-  m_kedRefSliderPosition = 500;
-  m_kedScaleField->setText("1.00");
-  m_kedPlot->rescaleAxes();
+  m_KEDSampSliderPosition = 500;
+  m_KEDBkgdSliderPosition = 500;
+  m_KEDRefSliderPosition = 500;
+  m_KEDScaleField->setText("1.00");
+  m_KEDPlot->rescaleAxes();
   
-  if (m_kedLogButton->isChecked())
+  if (m_KEDLogButton->isChecked())
   {
-    double upper = m_kedPlot->yAxis->range().upper;
+    double upper = m_KEDPlot->yAxis->range().upper;
     if (upper <= 1.0)
     {
       upper = 10.0;
     }
-    m_kedPlot->yAxis->setRange(1.0, upper);
+    m_KEDPlot->yAxis->setRange(1.0, upper);
   }
   
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
   KDevLogger::getInstance().logEvent("User selected KED Reset Plot button");
 }
 
 void MainWindow::on_XRF_reset_button_clicked()
 {
-  if(KFileManager::getInstance().m_xrfSampData.m_isLoaded)
+  if(KFileManager::getInstance().m_XRFSampData.m_isLoaded)
   {
     KFileManager::getInstance().scale_XRF_y_data(0, 1.0);
   }
-  if(KFileManager::getInstance().m_xrfBkgdData.m_isLoaded)
+  if(KFileManager::getInstance().m_XRFBkgdData.m_isLoaded)
   {
     KFileManager::getInstance().scale_XRF_y_data(1, 1.0);
   }
-  if(KFileManager::getInstance().m_xrfRefData.m_isLoaded)
+  if(KFileManager::getInstance().m_XRFRefData.m_isLoaded)
   {
     KFileManager::getInstance().scale_XRF_y_data(2, 1.0);
   }
@@ -3055,27 +3055,27 @@ void MainWindow::on_XRF_reset_button_clicked()
   //while you are halfway through reset. 
   //Block the signal during reset:
   {
-    QSignalBlocker blocker(m_xrfSlider);
-    m_xrfSlider->setValue(500);
+    QSignalBlocker blocker(m_XRFSlider);
+    m_XRFSlider->setValue(500);
   }
 
-  m_xrfSampSliderPosition = 500;
-  m_xrfBkgdSliderPosition = 500;
-  m_xrfRefSliderPosition = 500;
-  m_xrfScaleField->setText("1.00");
-  m_xrfPlot->rescaleAxes();
+  m_XRFSampSliderPosition = 500;
+  m_XRFBkgdSliderPosition = 500;
+  m_XRFRefSliderPosition = 500;
+  m_XRFScaleField->setText("1.00");
+  m_XRFPlot->rescaleAxes();
   
-  if (m_xrfLogButton->isChecked())
+  if (m_XRFLogButton->isChecked())
   {
-    double upper = m_xrfPlot->yAxis->range().upper;
+    double upper = m_XRFPlot->yAxis->range().upper;
     if (upper <= 1.0)
     {
       upper = 10.0;
     }
-    m_xrfPlot->yAxis->setRange(1.0, upper);
+    m_XRFPlot->yAxis->setRange(1.0, upper);
   }
 
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
   KDevLogger::getInstance().logEvent("User selected XRF Reset Plot button");
 }
 
@@ -3083,7 +3083,7 @@ void MainWindow::on_XRF_reset_button_clicked()
 void MainWindow::on_KED_samp_checkBox_toggled()
 {
   handle_KED_graphing();
-  bool state = m_kedSampCheckBox->isChecked();
+  bool state = m_KEDSampCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected KED sample check box");
@@ -3097,7 +3097,7 @@ void MainWindow::on_KED_samp_checkBox_toggled()
 void MainWindow::on_XRF_samp_checkBox_toggled()
 {
   handle_XRF_graphing();
-  bool state = m_xrfSampCheckBox->isChecked();
+  bool state = m_XRFSampCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected XRF sample check box");
@@ -3111,7 +3111,7 @@ void MainWindow::on_XRF_samp_checkBox_toggled()
 void MainWindow::on_KED_bkgd_checkBox_toggled()
 {
   handle_KED_graphing();
-  bool state = m_kedBkgdCheckBox->isChecked();
+  bool state = m_KEDBkgdCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected KED background check box");
@@ -3125,7 +3125,7 @@ void MainWindow::on_KED_bkgd_checkBox_toggled()
 void MainWindow::on_XRF_bkgd_checkBox_toggled()
 {
   handle_XRF_graphing();
-  bool state = m_xrfBkgdCheckBox->isChecked();
+  bool state = m_XRFBkgdCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected XRF background check box");
@@ -3139,7 +3139,7 @@ void MainWindow::on_XRF_bkgd_checkBox_toggled()
 void MainWindow::on_KED_ref_checkBox_toggled()
 {
   handle_KED_graphing();
-  bool state = m_kedRefCheckBox->isChecked();
+  bool state = m_KEDRefCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected KED reference check box");
@@ -3153,7 +3153,7 @@ void MainWindow::on_KED_ref_checkBox_toggled()
 void MainWindow::on_XRF_ref_checkBox_toggled()
 {
   handle_XRF_graphing();
-  bool state = m_xrfRefCheckBox->isChecked();
+  bool state = m_XRFRefCheckBox->isChecked();
   if(state)
   {
     KDevLogger::getInstance().logEvent("User selected XRF reference check box");
@@ -3202,75 +3202,75 @@ void MainWindow::on_XRF_ref_comboBox_toggled()
 
 void MainWindow::on_KED_x_grid_checkBox_toggled()
 {
-  if(m_kedXGridCheckBox->isChecked()) 
+  if(m_KEDXGridCheckBox->isChecked()) 
   {
-    m_kedPlot->xAxis->grid()->setVisible(true);
+    m_KEDPlot->xAxis->grid()->setVisible(true);
     KDevLogger::getInstance().logEvent("User selected KED x-gridlines check box");
   } 
   else 
   {
-    m_kedPlot->xAxis->grid()->setVisible(false);
+    m_KEDPlot->xAxis->grid()->setVisible(false);
     KDevLogger::getInstance().logEvent("User deselected KED x-gridlines check box");
   }
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
 }
 
 void MainWindow::on_XRF_x_grid_checkBox_toggled()
 {
-  if(m_xrfXGridCheckBox->isChecked()) 
+  if(m_XRFXGridCheckBox->isChecked()) 
   {
-    m_xrfPlot->xAxis->grid()->setVisible(true);
+    m_XRFPlot->xAxis->grid()->setVisible(true);
     KDevLogger::getInstance().logEvent("User selected XRF x-gridlines check box");
   } 
   else 
   {
-    m_xrfPlot->xAxis->grid()->setVisible(false);
+    m_XRFPlot->xAxis->grid()->setVisible(false);
     KDevLogger::getInstance().logEvent("User deselected XRF x-gridlines check box");
   }
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
 }
 
 void MainWindow::on_KED_y_grid_checkBox_toggled()
 {
-  if(m_kedYGridCheckBox->isChecked()) 
+  if(m_KEDYGridCheckBox->isChecked()) 
   {
-    m_kedPlot->yAxis->grid()->setVisible(true);
+    m_KEDPlot->yAxis->grid()->setVisible(true);
     KDevLogger::getInstance().logEvent("User selected KED y-gridlines check box");
   } 
   else 
   {
-    m_kedPlot->yAxis->grid()->setVisible(false);
+    m_KEDPlot->yAxis->grid()->setVisible(false);
     KDevLogger::getInstance().logEvent("User deselected KED y-gridlines check box");
   }
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
 }
 
 void MainWindow::on_XRF_y_grid_checkBox_toggled()
 {
-  if(m_xrfYGridCheckBox->isChecked()) 
+  if(m_XRFYGridCheckBox->isChecked()) 
   {
-    m_xrfPlot->yAxis->grid()->setVisible(true);
+    m_XRFPlot->yAxis->grid()->setVisible(true);
     KDevLogger::getInstance().logEvent("User selected XRF y-gridlines check box");
   } 
   else 
   {
-    m_xrfPlot->yAxis->grid()->setVisible(false);
+    m_XRFPlot->yAxis->grid()->setVisible(false);
     KDevLogger::getInstance().logEvent("User deselected XRF y-gridlines check box");
   }
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
 }
 
 void MainWindow::on_KED_cd109_checkBox_toggled()
 {
   if (m_cd109Line == nullptr) 
   {
-    m_cd109Line = new QCPItemStraightLine(m_kedPlot);
+    m_cd109Line = new QCPItemStraightLine(m_KEDPlot);
     m_cd109Line->point1->setCoords(88.03, 0);
     m_cd109Line->point2->setCoords(88.03, 1);
     m_cd109Line->setPen(QPen(Qt::black));
   }
-  m_cd109Line->setVisible(m_kedCd109CheckBox->isChecked());
-  if(m_kedCd109CheckBox->isChecked()) 
+  m_cd109Line->setVisible(m_KEDCd109CheckBox->isChecked());
+  if(m_KEDCd109CheckBox->isChecked()) 
   {
     KDevLogger::getInstance().logEvent("User selected KED Cd-109 line check box");
   }
@@ -3278,20 +3278,20 @@ void MainWindow::on_KED_cd109_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected KED Cd-109 line check box");
   }
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
 }
 
 void MainWindow::on_KED_Pu_KEdge_checkBox_toggled()
 {
   if (m_puKEdgeLine == nullptr) 
   {
-    m_puKEdgeLine = new QCPItemStraightLine(m_kedPlot);
+    m_puKEdgeLine = new QCPItemStraightLine(m_KEDPlot);
     m_puKEdgeLine->point1->setCoords(121.8, 0);
     m_puKEdgeLine->point2->setCoords(121.8, 1);
     m_puKEdgeLine->setPen(QPen(Qt::black));
   }
-  m_puKEdgeLine->setVisible(m_kedPuKEdgeCheckBox->isChecked());
-  if(m_kedPuKEdgeCheckBox->isChecked()) 
+  m_puKEdgeLine->setVisible(m_KEDPuKEdgeCheckBox->isChecked());
+  if(m_KEDPuKEdgeCheckBox->isChecked()) 
   {
     KDevLogger::getInstance().logEvent("User selected KED Pu k-edge line check box");
   }
@@ -3299,20 +3299,20 @@ void MainWindow::on_KED_Pu_KEdge_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected KED Pu k-edge line check box");
   }
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
 }
 
 void MainWindow::on_KED_U_KEdge_checkBox_toggled()
 {
   if (m_uKEdgeLine == nullptr) 
   {
-    m_uKEdgeLine = new QCPItemStraightLine(m_kedPlot);
+    m_uKEdgeLine = new QCPItemStraightLine(m_KEDPlot);
     m_uKEdgeLine->point1->setCoords(115.6, 0);
     m_uKEdgeLine->point2->setCoords(115.6, 1);
     m_uKEdgeLine->setPen(QPen(Qt::red));
   }
-  m_uKEdgeLine->setVisible(m_kedUKEdgeCheckBox->isChecked());
-  if(m_kedUKEdgeCheckBox->isChecked()) 
+  m_uKEdgeLine->setVisible(m_KEDUKEdgeCheckBox->isChecked());
+  if(m_KEDUKEdgeCheckBox->isChecked()) 
   {
     KDevLogger::getInstance().logEvent("User selected KED U k-edge line check box");
   }
@@ -3320,7 +3320,7 @@ void MainWindow::on_KED_U_KEdge_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected KED U k-edge line check box");
   }
-  m_kedPlot->replot();
+  m_KEDPlot->replot();
 }
 
 
@@ -3329,7 +3329,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Alpha_1 McElroy MEXRF
   if(m_puKAlpha1Line==nullptr) 
   {
-    m_puKAlpha1Line = new QCPItemStraightLine(m_xrfPlot);
+    m_puKAlpha1Line = new QCPItemStraightLine(m_XRFPlot);
     m_puKAlpha1Line->point1->setCoords(103.734, 0);
     m_puKAlpha1Line->point2->setCoords(103.734, 1);
     m_puKAlpha1Line->setPen(QPen(Qt::black));
@@ -3337,7 +3337,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Alpha_2 McElroy MEXRF
   if(m_puKAlpha2Line==nullptr) 
   {
-    m_puKAlpha2Line = new QCPItemStraightLine(m_xrfPlot);
+    m_puKAlpha2Line = new QCPItemStraightLine(m_XRFPlot);
     m_puKAlpha2Line->point1->setCoords(99.5232, 0);
     m_puKAlpha2Line->point2->setCoords(99.5232, 1);
     m_puKAlpha2Line->setPen(QPen(Qt::black));
@@ -3345,7 +3345,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Alpha_3 McElroy MEXRF
   if(m_puKAlpha3Line==nullptr) 
   {
-    m_puKAlpha3Line = new QCPItemStraightLine(m_xrfPlot);
+    m_puKAlpha3Line = new QCPItemStraightLine(m_XRFPlot);
     m_puKAlpha3Line->point1->setCoords(98.6815, 0);
     m_puKAlpha3Line->point2->setCoords(98.6815, 1);
     m_puKAlpha3Line->setPen(QPen(Qt::black));
@@ -3353,7 +3353,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Beta_1 McElroy MEXRF
   if(m_puKBeta1Line==nullptr)
   {
-    m_puKBeta1Line = new QCPItemStraightLine(m_xrfPlot);
+    m_puKBeta1Line = new QCPItemStraightLine(m_XRFPlot);
     m_puKBeta1Line->point1->setCoords(117.2437, 0); 
     m_puKBeta1Line->point2->setCoords(117.2437, 1);
     m_puKBeta1Line->setPen(QPen(Qt::black));
@@ -3361,7 +3361,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Beta_3 McElroy MEXRF
   if(m_puKBeta3Line==nullptr)
   {
-    m_puKBeta3Line = new QCPItemStraightLine(m_xrfPlot);
+    m_puKBeta3Line = new QCPItemStraightLine(m_XRFPlot);
     m_puKBeta3Line->point1->setCoords(116.2518, 0); 
     m_puKBeta3Line->point2->setCoords(116.2518, 1);
     m_puKBeta3Line->setPen(QPen(Qt::black));
@@ -3369,7 +3369,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Beta_2I Zchornak
   if(m_puKBeta2ILine==nullptr)
   {
-    m_puKBeta2ILine = new QCPItemStraightLine(m_xrfPlot);
+    m_puKBeta2ILine = new QCPItemStraightLine(m_XRFPlot);
     m_puKBeta2ILine->point1->setCoords(120.674, 0); 
     m_puKBeta2ILine->point2->setCoords(120.674, 1);
     m_puKBeta2ILine->setPen(QPen(Qt::black));
@@ -3377,7 +3377,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Beta_2II Zchornak
   if(m_puKBeta2IILine==nullptr)
   {
-    m_puKBeta2IILine = new QCPItemStraightLine(m_xrfPlot);
+    m_puKBeta2IILine = new QCPItemStraightLine(m_XRFPlot);
     m_puKBeta2IILine->point1->setCoords(120.4052, 0); 
     m_puKBeta2IILine->point2->setCoords(120.4052, 1);
     m_puKBeta2IILine->setPen(QPen(Qt::black));
@@ -3385,20 +3385,20 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   //Pu K-Beta_4I McElroy MEXRF
   if(m_puKBeta4ILine==nullptr)
   {
-    m_puKBeta4ILine = new QCPItemStraightLine(m_xrfPlot);
+    m_puKBeta4ILine = new QCPItemStraightLine(m_XRFPlot);
     m_puKBeta4ILine->point1->setCoords(120.991, 0); 
     m_puKBeta4ILine->point2->setCoords(120.991, 1);
     m_puKBeta4ILine->setPen(QPen(Qt::black));
   }
-  m_puKAlpha1Line->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKAlpha2Line->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKAlpha3Line->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKBeta1Line->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKBeta3Line->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKBeta2ILine->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKBeta2IILine->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  m_puKBeta4ILine->setVisible(m_xrfPuXrayCheckBox->isChecked());
-  if(m_xrfPuXrayCheckBox->isChecked())
+  m_puKAlpha1Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKAlpha2Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKAlpha3Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta1Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta3Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta2ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta2IILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta4ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  if(m_XRFPuXrayCheckBox->isChecked())
   {
     KDevLogger::getInstance().logEvent("User selected XRF Pu x-rays check box");
   }
@@ -3406,7 +3406,7 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected XRF Pu x-rays check box");
   }
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
 }
 
 void MainWindow::on_XRF_U_xray_checkBox_toggled()
@@ -3414,7 +3414,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Alpha_1 McElroy MEXRF
   if(m_uKAlpha1Line==nullptr)
   {
-    m_uKAlpha1Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKAlpha1Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKAlpha1Line->point1->setCoords(98.434, 0); 
     m_uKAlpha1Line->point2->setCoords(98.434, 1);
     m_uKAlpha1Line->setPen(QPen(Qt::red));
@@ -3422,7 +3422,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Alpha_2 McElroy MEXRF
   if(m_uKAlpha2Line==nullptr)
   {
-    m_uKAlpha2Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKAlpha2Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKAlpha2Line->point1->setCoords(94.654, 0); 
     m_uKAlpha2Line->point2->setCoords(94.654, 1);
     m_uKAlpha2Line->setPen(QPen(Qt::red));
@@ -3430,7 +3430,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Beta_1 McElroy MEXRF
   if(m_uKBeta1Line==nullptr)
   {
-    m_uKBeta1Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKBeta1Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKBeta1Line->point1->setCoords(111.298, 0); 
     m_uKBeta1Line->point2->setCoords(111.298, 1);
     m_uKBeta1Line->setPen(QPen(Qt::red));
@@ -3439,7 +3439,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Beta_2 McElroy MEXRF
   if(m_uKBeta2Line==nullptr)
   {
-    m_uKBeta2Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKBeta2Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKBeta2Line->point1->setCoords(114.445, 0); 
     m_uKBeta2Line->point2->setCoords(114.445, 1);
     m_uKBeta2Line->setPen(QPen(Qt::red));
@@ -3447,7 +3447,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Beta_3 McElroy MEXRF
   if(m_uKBeta3Line==nullptr)
   {
-    m_uKBeta3Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKBeta3Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKBeta3Line->point1->setCoords(110.421, 0); 
     m_uKBeta3Line->point2->setCoords(110.421, 1);
     m_uKBeta3Line->setPen(QPen(Qt::red));
@@ -3455,18 +3455,18 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   //U K-Beta_4 McElroy MEXRF
   if(m_uKBeta4Line==nullptr)
   {
-    m_uKBeta4Line = new QCPItemStraightLine(m_xrfPlot);
+    m_uKBeta4Line = new QCPItemStraightLine(m_XRFPlot);
     m_uKBeta4Line->point1->setCoords(114.844, 0); 
     m_uKBeta4Line->point2->setCoords(114.844, 1);
     m_uKBeta4Line->setPen(QPen(Qt::red));
   }
-  m_uKAlpha1Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  m_uKAlpha2Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  m_uKBeta1Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  m_uKBeta3Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  m_uKBeta2Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  m_uKBeta4Line->setVisible(m_xrfUXrayCheckBox->isChecked());
-  if(m_xrfUXrayCheckBox->isChecked())
+  m_uKAlpha1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKAlpha2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta3Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta4Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  if(m_XRFUXrayCheckBox->isChecked())
   {
     KDevLogger::getInstance().logEvent("User selected XRF U x-rays check box");
   }
@@ -3474,7 +3474,7 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected XRF U x-rays check box");
   }
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
 }
 
 void MainWindow::on_XRF_fission_checkBox_toggled()
@@ -3482,7 +3482,7 @@ void MainWindow::on_XRF_fission_checkBox_toggled()
   //Eu154 123 keV line
   if(m_eu154_123Line==nullptr)
   {
-    m_eu154_123Line = new QCPItemStraightLine(m_xrfPlot);
+    m_eu154_123Line = new QCPItemStraightLine(m_XRFPlot);
     m_eu154_123Line->point1->setCoords(123.07, 0); 
     m_eu154_123Line->point2->setCoords(123.07, 1);
     m_eu154_123Line->setPen(QPen(Qt::green));
@@ -3490,14 +3490,14 @@ void MainWindow::on_XRF_fission_checkBox_toggled()
   //Eu-155 105 keV line
   if(m_eu155_105Line==nullptr)
   {
-    m_eu155_105Line = new QCPItemStraightLine(m_xrfPlot);
+    m_eu155_105Line = new QCPItemStraightLine(m_XRFPlot);
     m_eu155_105Line->point1->setCoords(105.31, 0); 
     m_eu155_105Line->point2->setCoords(105.31, 1);
     m_eu155_105Line->setPen(QPen(Qt::green));
   }
-  m_eu154_123Line->setVisible(m_xrfFissionCheckBox->isChecked());
-  m_eu155_105Line->setVisible(m_xrfFissionCheckBox->isChecked());
-  if(m_xrfFissionCheckBox->isChecked())
+  m_eu154_123Line->setVisible(m_XRFFissionCheckBox->isChecked());
+  m_eu155_105Line->setVisible(m_XRFFissionCheckBox->isChecked());
+  if(m_XRFFissionCheckBox->isChecked())
   {
     KDevLogger::getInstance().logEvent("User selected XRF fission products check box");
   }
@@ -3505,13 +3505,13 @@ void MainWindow::on_XRF_fission_checkBox_toggled()
   {
     KDevLogger::getInstance().logEvent("User deselected XRF fission products check box");
   }
-  m_xrfPlot->replot();
+  m_XRFPlot->replot();
 }
 
 void MainWindow::on_KED_fit_curve_button_toggled()
 {
   //make sure the vectors have been filled before using
-  if(!m_kedResults.m_fitROIEnergies.empty() && !m_kedResults.m_fitROIModelCounts.empty())
+  if(!m_KEDResults.m_fitROIEnergies.empty() && !m_KEDResults.m_fitROIModelCounts.empty())
   {
     handle_KED_graphing(); //rerun plotter
   }
@@ -3521,11 +3521,11 @@ void MainWindow::on_KED_results_reset_button_clicked()
 {
   const parameter_data::KParameterData& constants =
   KFileManager::getInstance().m_workingParameterSet;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_kedSampData.m_counts);
-  m_kedResultsPlot->xAxis->setRange(constants.m_KEDFitLowerBound, 
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_KEDSampData.m_counts);
+  m_KEDResultsPlot->xAxis->setRange(constants.m_KEDFitLowerBound, 
                                     constants.m_KEDFitUpperBound);
-  m_kedResultsPlot->yAxis->setRange(0, maxYValue);
-  m_kedResultsPlot->replot();
+  m_KEDResultsPlot->yAxis->setRange(0, maxYValue);
+  m_KEDResultsPlot->replot();
   KDevLogger::getInstance().logEvent("User selected KED results Reset Plot button");
 }
 
@@ -3533,160 +3533,160 @@ void MainWindow::on_XRF_results_reset_button_clicked()
 {
   const parameter_data::KParameterData& constants =
   KFileManager::getInstance().m_workingParameterSet;
-  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_xrfSampData.m_counts);
-  m_xrfResultsPlot->xAxis->setRange(constants.m_XRFFitLowerBound, 
+  double maxYValue = KMath::maxCounts(KFileManager::getInstance().m_XRFSampData.m_counts);
+  m_XRFResultsPlot->xAxis->setRange(constants.m_XRFFitLowerBound, 
                                     constants.m_XRFFitUpperBound);
-  m_xrfResultsPlot->yAxis->setRange(0, maxYValue);
-  m_xrfResultsPlot->replot();
+  m_XRFResultsPlot->yAxis->setRange(0, maxYValue);
+  m_XRFResultsPlot->replot();
   KDevLogger::getInstance().logEvent("User selected KED results Reset Plot button");
 }
 
 void MainWindow::on_KED_results_fit_checkBox_toggled()
 {
-  if(m_kedResultsPlot->graph(1))
+  if(m_KEDResultsPlot->graph(1))
   {
-    if(m_kedResultsFitCheckBox->isChecked()) 
+    if(m_KEDResultsFitCheckBox->isChecked()) 
     {
-      m_kedResultsPlot->graph(1)->setVisible(true);
+      m_KEDResultsPlot->graph(1)->setVisible(true);
       KDevLogger::getInstance().logEvent("User selected KED results fit check box");
     } 
     else 
     {
-      m_kedResultsPlot->graph(1)->setVisible(false);
+      m_KEDResultsPlot->graph(1)->setVisible(false);
       KDevLogger::getInstance().logEvent("User deselected KED results fit check box");
     }
-    m_kedResultsPlot->replot();
+    m_KEDResultsPlot->replot();
   }
 }
 
 void MainWindow::on_XRF_results_fit_checkBox_toggled()
 {
-  if(m_xrfResultsPlot->graph(1))
+  if(m_XRFResultsPlot->graph(1))
   {
-    if(m_xrfResultsFitCheckBox->isChecked()) 
+    if(m_XRFResultsFitCheckBox->isChecked()) 
     {
-      m_xrfResultsPlot->graph(1)->setVisible(true);
+      m_XRFResultsPlot->graph(1)->setVisible(true);
       KDevLogger::getInstance().logEvent("User selected XRF results fit check box");
     } 
     else 
     {
-      m_xrfResultsPlot->graph(1)->setVisible(false);
+      m_XRFResultsPlot->graph(1)->setVisible(false);
       KDevLogger::getInstance().logEvent("User deselected XRF results fit check box");
     }
-    m_xrfResultsPlot->replot();
+    m_XRFResultsPlot->replot();
   }
 }
 
 void MainWindow::on_KED_results_continuum_checkBox_toggled()
 {
-  if(m_kedResultsPlot->graph(2))
+  if(m_KEDResultsPlot->graph(2))
   {
-    if(m_kedResultsContCheckBox->isChecked()) 
+    if(m_KEDResultsContCheckBox->isChecked()) 
     {
-      m_kedResultsPlot->graph(2)->setVisible(true);
+      m_KEDResultsPlot->graph(2)->setVisible(true);
       KDevLogger::getInstance().logEvent("User selected KED results continuum check box");
     } 
     else 
     {
-      m_kedResultsPlot->graph(2)->setVisible(false);
+      m_KEDResultsPlot->graph(2)->setVisible(false);
       KDevLogger::getInstance().logEvent("User deselected KED results continuum check box");
     }
-    m_kedResultsPlot->replot();
+    m_KEDResultsPlot->replot();
   }
 }
 
 void MainWindow::on_XRF_results_continuum_checkBox_toggled()
 {
-  if(m_xrfResultsPlot->graph(2))
+  if(m_XRFResultsPlot->graph(2))
   {
-    if(m_xrfResultsContCheckBox->isChecked()) 
+    if(m_XRFResultsContCheckBox->isChecked()) 
     {
-      m_xrfResultsPlot->graph(2)->setVisible(true);
+      m_XRFResultsPlot->graph(2)->setVisible(true);
       KDevLogger::getInstance().logEvent("User selected XRF results continuum check box");
     } 
     else 
     {
-      m_xrfResultsPlot->graph(2)->setVisible(false);
+      m_XRFResultsPlot->graph(2)->setVisible(false);
       KDevLogger::getInstance().logEvent("User deselected XRF results continuum check box");
     }
-    m_xrfResultsPlot->replot();
+    m_XRFResultsPlot->replot();
   }
 }
 
 void MainWindow::update_ked_ecal_boxes(std::array<float,3> a_coeffs)
 {
-  m_kedOffsetField->setText(QString::number(a_coeffs.at(0)));
-  m_kedLinearField->setText(QString::number(a_coeffs.at(1)));
-  m_kedQuadraticField->setText(QString::number(a_coeffs.at(2)));
+  m_KEDOffsetField->setText(QString::number(a_coeffs.at(0)));
+  m_KEDLinearField->setText(QString::number(a_coeffs.at(1)));
+  m_KEDQuadraticField->setText(QString::number(a_coeffs.at(2)));
 }
 
 void MainWindow::update_xrf_ecal_boxes(std::array<float,3> a_coeffs)
 {
-  m_xrfOffsetField->setText(QString::number(a_coeffs.at(0)));
-  m_xrfLinearField->setText(QString::number(a_coeffs.at(1)));
-  m_xrfQuadraticField->setText(QString::number(a_coeffs.at(2)));
+  m_XRFOffsetField->setText(QString::number(a_coeffs.at(0)));
+  m_XRFLinearField->setText(QString::number(a_coeffs.at(1)));
+  m_XRFQuadraticField->setText(QString::number(a_coeffs.at(2)));
 }
 
 void MainWindow::on_KED_Ecal_group_toggled(int a_id, bool a_checked)
 {
   if (!a_checked) return; //only care about checked=true
-  int m_kedEnergyCalGroupCurrentID = a_id;
-  save_KED_slider_positons(m_kedEnergyCalGroupPrevID);
-  m_kedEnergyCalGroupPrevID = m_kedEnergyCalGroupCurrentID;
+  int m_KEDEnergyCalGroupCurrentID = a_id;
+  save_KED_slider_positons(m_KEDEnergyCalGroupPrevID);
+  m_KEDEnergyCalGroupPrevID = m_KEDEnergyCalGroupCurrentID;
 
   std::array<float,3> coeffs = {0.,0.,0.};
-  switch (m_kedEnergyCalGroupCurrentID) 
+  switch (m_KEDEnergyCalGroupCurrentID) 
   {
   case 0:
-      coeffs.at(0) = KFileManager::getInstance().m_kedSampData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_kedSampData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_kedSampData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_KEDSampData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_KEDSampData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_KEDSampData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_kedSampData.m_coeffs.at(2);
+        coeffs.at(2) = KFileManager::getInstance().m_KEDSampData.m_coeffs.at(2);
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_kedSampData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_KEDSampData.m_coeffs.push_back(0.0);
       }
       update_ked_ecal_boxes(coeffs);
       //Update the slider info too
-      m_kedSlider->setValue(m_kedSampSliderPosition);
-      m_kedScaleField->setText(QString::number(map_slider_to_scaler(m_kedSampSliderPosition), 'f', 2));
+      m_KEDSlider->setValue(m_KEDSampSliderPosition);
+      m_KEDScaleField->setText(QString::number(map_slider_to_scaler(m_KEDSampSliderPosition), 'f', 2));
       break;
   case 1:
-      coeffs.at(0) = KFileManager::getInstance().m_kedBkgdData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_kedBkgdData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_kedBkgdData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_KEDBkgdData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_KEDBkgdData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_KEDBkgdData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_kedBkgdData.m_coeffs.at(2);
+        coeffs.at(2) = KFileManager::getInstance().m_KEDBkgdData.m_coeffs.at(2);
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_kedBkgdData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_KEDBkgdData.m_coeffs.push_back(0.0);
       }
       update_ked_ecal_boxes(coeffs);
       //Update the slider info too
-      m_kedSlider->setValue(m_kedBkgdSliderPosition);
-      m_kedScaleField->setText(QString::number(map_slider_to_scaler(m_kedBkgdSliderPosition), 'f', 2));
+      m_KEDSlider->setValue(m_KEDBkgdSliderPosition);
+      m_KEDScaleField->setText(QString::number(map_slider_to_scaler(m_KEDBkgdSliderPosition), 'f', 2));
       break;
   case 2:
-      coeffs.at(0) = KFileManager::getInstance().m_kedRefData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_kedRefData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_kedRefData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_KEDRefData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_KEDRefData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_KEDRefData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_kedRefData.m_coeffs.at(2);
+        coeffs.at(2) = KFileManager::getInstance().m_KEDRefData.m_coeffs.at(2);
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_kedRefData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_KEDRefData.m_coeffs.push_back(0.0);
       }
       update_ked_ecal_boxes(coeffs);
       //Update the slider info too
-      m_kedSlider->setValue(m_kedRefSliderPosition);
-      m_kedScaleField->setText(QString::number(map_slider_to_scaler(m_kedRefSliderPosition), 'f', 2));
+      m_KEDSlider->setValue(m_KEDRefSliderPosition);
+      m_KEDScaleField->setText(QString::number(map_slider_to_scaler(m_KEDRefSliderPosition), 'f', 2));
       break;
   }
 }
@@ -3694,63 +3694,63 @@ void MainWindow::on_KED_Ecal_group_toggled(int a_id, bool a_checked)
 void MainWindow::on_XRF_Ecal_group_toggled(int a_id, bool a_checked)
 {
   if (!a_checked) return; //only care about checked=true
-  int m_xrfEnergyCalGroupCurrentID = a_id;
-  save_XRF_slider_positons(m_xrfEnergyCalGroupPrevID);
-  m_xrfEnergyCalGroupPrevID = m_xrfEnergyCalGroupCurrentID;
+  int m_XRFEnergyCalGroupCurrentID = a_id;
+  save_XRF_slider_positons(m_XRFEnergyCalGroupPrevID);
+  m_XRFEnergyCalGroupPrevID = m_XRFEnergyCalGroupCurrentID;
 
   std::array<float,3> coeffs = {0.,0.,0.};
-  switch (m_xrfEnergyCalGroupCurrentID) 
+  switch (m_XRFEnergyCalGroupCurrentID) 
   {
   case 0:
-      coeffs.at(0) = KFileManager::getInstance().m_xrfSampData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_xrfSampData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_xrfSampData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_XRFSampData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_xrfSampData.m_coeffs.at(2);;
+        coeffs.at(2) = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(2);;
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_xrfSampData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_XRFSampData.m_coeffs.push_back(0.0);
       }
       update_xrf_ecal_boxes(coeffs);
       //Update the slider info too
-      m_xrfSlider->setValue(m_xrfSampSliderPosition);
-      m_xrfScaleField->setText(QString::number(map_slider_to_scaler(m_xrfSampSliderPosition), 'f', 2));
+      m_XRFSlider->setValue(m_XRFSampSliderPosition);
+      m_XRFScaleField->setText(QString::number(map_slider_to_scaler(m_XRFSampSliderPosition), 'f', 2));
       break;
   case 1:
-      coeffs.at(0) = KFileManager::getInstance().m_xrfBkgdData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_xrfBkgdData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_xrfBkgdData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_XRFBkgdData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_XRFBkgdData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_XRFBkgdData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_xrfBkgdData.m_coeffs.at(2);;
+        coeffs.at(2) = KFileManager::getInstance().m_XRFBkgdData.m_coeffs.at(2);;
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_xrfBkgdData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_XRFBkgdData.m_coeffs.push_back(0.0);
       }
       update_xrf_ecal_boxes(coeffs);
       //Update the slider info too
-      m_xrfSlider->setValue(m_xrfBkgdSliderPosition);
-      m_xrfScaleField->setText(QString::number(map_slider_to_scaler(m_xrfBkgdSliderPosition), 'f', 2));
+      m_XRFSlider->setValue(m_XRFBkgdSliderPosition);
+      m_XRFScaleField->setText(QString::number(map_slider_to_scaler(m_XRFBkgdSliderPosition), 'f', 2));
       break;
   case 2:
-      coeffs.at(0) = KFileManager::getInstance().m_xrfRefData.m_coeffs.at(0);
-      coeffs.at(1) = KFileManager::getInstance().m_xrfRefData.m_coeffs.at(1);
-      if(KFileManager::getInstance().m_xrfRefData.m_coeffs.size()>2)
+      coeffs.at(0) = KFileManager::getInstance().m_XRFRefData.m_coeffs.at(0);
+      coeffs.at(1) = KFileManager::getInstance().m_XRFRefData.m_coeffs.at(1);
+      if(KFileManager::getInstance().m_XRFRefData.m_coeffs.size()>2)
       {
-        coeffs.at(2) = KFileManager::getInstance().m_xrfRefData.m_coeffs.at(2);;
+        coeffs.at(2) = KFileManager::getInstance().m_XRFRefData.m_coeffs.at(2);;
       }
       else
       {
         coeffs.at(2) = 0.;
-        KFileManager::getInstance().m_xrfRefData.m_coeffs.push_back(0.0);
+        KFileManager::getInstance().m_XRFRefData.m_coeffs.push_back(0.0);
       }
       update_xrf_ecal_boxes(coeffs);
       //Update the slider info too
-      m_xrfSlider->setValue(m_xrfRefSliderPosition);
-      m_xrfScaleField->setText(QString::number(map_slider_to_scaler(m_xrfRefSliderPosition), 'f', 2));
+      m_XRFSlider->setValue(m_XRFRefSliderPosition);
+      m_XRFScaleField->setText(QString::number(map_slider_to_scaler(m_XRFRefSliderPosition), 'f', 2));
       break;
   }
 }
@@ -3758,21 +3758,21 @@ void MainWindow::on_XRF_Ecal_group_toggled(int a_id, bool a_checked)
 void MainWindow::on_KED_mouse_move(QMouseEvent* a_event) 
 {
   // map mouse position to plot coordinates for the default axes
-  double xCoord = m_kedPlot->xAxis->pixelToCoord(a_event->pos().x());
-  double yCoord = m_kedPlot->yAxis->pixelToCoord(a_event->pos().y());
+  double xCoord = m_KEDPlot->xAxis->pixelToCoord(a_event->pos().x());
+  double yCoord = m_KEDPlot->yAxis->pixelToCoord(a_event->pos().y());
   // Find the nearest data point on a specific graph (e.g., graph(0))
-  if (m_kedPlot->graphCount() > 0) 
+  if (m_KEDPlot->graphCount() > 0) 
   {
-    QCPGraph* graph = m_kedPlot->graph(0); // Assuming you want data from the first graph
+    QCPGraph* graph = m_KEDPlot->graph(0); // Assuming you want data from the first graph
     QCPGraphDataContainer::const_iterator it = graph->data()->findBegin(xCoord);
     if (it != graph->data()->constEnd()) 
     {
       QString tooltipText = QString("X: %1, Y: %2").arg(it->key).arg(it->value);
-      m_kedPlot->setToolTip(tooltipText);
+      m_KEDPlot->setToolTip(tooltipText);
     } 
     else 
     {
-      m_kedPlot->setToolTip(""); // Clear tooltip if no point is found
+      m_KEDPlot->setToolTip(""); // Clear tooltip if no point is found
     }
   }
 }
@@ -3780,21 +3780,21 @@ void MainWindow::on_KED_mouse_move(QMouseEvent* a_event)
 void MainWindow::on_XRF_mouse_move(QMouseEvent* a_event) 
 {
   // map mouse position to plot coordinates for the default axes
-  double xCoord = m_xrfPlot->xAxis->pixelToCoord(a_event->pos().x());
-  double yCoord = m_xrfPlot->yAxis->pixelToCoord(a_event->pos().y());
+  double xCoord = m_XRFPlot->xAxis->pixelToCoord(a_event->pos().x());
+  double yCoord = m_XRFPlot->yAxis->pixelToCoord(a_event->pos().y());
   // Find the nearest data point on a specific graph (e.g., graph(0))
-  if (m_xrfPlot->graphCount() > 0) 
+  if (m_XRFPlot->graphCount() > 0) 
   {
-    QCPGraph* graph = m_xrfPlot->graph(0); // Assuming you want data from the first graph
+    QCPGraph* graph = m_XRFPlot->graph(0); // Assuming you want data from the first graph
     QCPGraphDataContainer::const_iterator it = graph->data()->findBegin(xCoord);
     if (it != graph->data()->constEnd()) 
     {
       QString tooltipText = QString("X: %1, Y: %2").arg(it->key).arg(it->value);
-      m_xrfPlot->setToolTip(tooltipText);
+      m_XRFPlot->setToolTip(tooltipText);
     } 
     else 
     {
-      m_xrfPlot->setToolTip(""); // Clear tooltip if no point is found
+      m_XRFPlot->setToolTip(""); // Clear tooltip if no point is found
     }
   }
 }
@@ -3804,12 +3804,12 @@ void MainWindow::on_KED_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
   if(item == m_uKEdgeLine)
   {
     QString tooltipText = "U: 115.6 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_kedPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_KEDPlot);
   }
   else if(item == m_puKEdgeLine)
   {
     QString tooltipText = "Pu: 121.8 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_kedPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_KEDPlot);
   }
 }
 
@@ -3819,101 +3819,101 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "Pu K" + alpha + "1: 103.734 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   if(item == m_puKAlpha2Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "Pu K" + alpha + "2: 99.5232 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   if(item == m_puKAlpha3Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "Pu K" + alpha + "3: 98.615 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta3Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "Pu K" + beta + "3: 116.241 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta1Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "Pu K" + beta + "1: 117.232 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta2ILine)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "Pu K" + beta + "2I: 120.674 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta2IILine)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "Pu K" + beta + "2II: 120.4052 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta4ILine)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "Pu K" + beta + "4I: 120.991 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKAlpha1Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "U K" + alpha + "1: 98.439 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKAlpha2Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "U K" + alpha + "2: 94.653 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKBeta1Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "1: 111.296 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKBeta3Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "3: 110.416 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKBeta2Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "2: 114.117 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKBeta4Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "4: 115.011 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_eu154_123Line)
   {
     QString tooltipText = "Eu154: 123.07 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_eu155_105Line)
   {
     QString tooltipText = "Eu155: 105.31 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_xrfPlot);
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
 }
 
 void MainWindow::on_KED_offsetField_return()
 {
-  QString newOffsetString = m_kedOffsetField->text();
+  QString newOffsetString = m_KEDOffsetField->text();
   bool ok = false;
   float newOffset = newOffsetString.toFloat(&ok);
   if(!ok)
@@ -3922,15 +3922,15 @@ void MainWindow::on_KED_offsetField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_kedEnergyCalGroup->checkedId();
+  int checkedId = m_KEDEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_KED_energy_calibration(checkedId, 0, newOffset);
   KKEDPlotManager::getInstance().setState(KFileManager::getInstance().calc_KED_state_number());
-  KKEDPlotManager::getInstance().applyState(m_kedPlot);
+  KKEDPlotManager::getInstance().applyState(m_KEDPlot);
 }
 
 void MainWindow::on_KED_linearField_return()
 {
-  QString newLinearString = m_kedLinearField->text();
+  QString newLinearString = m_KEDLinearField->text();
   bool ok = false;
   float newLinear = newLinearString.toFloat(&ok);
   if(!ok)
@@ -3939,15 +3939,15 @@ void MainWindow::on_KED_linearField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_kedEnergyCalGroup->checkedId();
+  int checkedId = m_KEDEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_KED_energy_calibration(checkedId, 1, newLinear);
   KKEDPlotManager::getInstance().setState(KFileManager::getInstance().calc_KED_state_number());
-  KKEDPlotManager::getInstance().applyState(m_kedPlot);
+  KKEDPlotManager::getInstance().applyState(m_KEDPlot);
 }
 
 void MainWindow::on_KED_quadraticField_return()
 {
-  QString newQuadraticString = m_kedQuadraticField->text();
+  QString newQuadraticString = m_KEDQuadraticField->text();
   bool ok = false;
   float newQuadratic = newQuadraticString.toFloat(&ok);
   if(!ok)
@@ -3956,15 +3956,15 @@ void MainWindow::on_KED_quadraticField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_kedEnergyCalGroup->checkedId();
+  int checkedId = m_KEDEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_KED_energy_calibration(checkedId, 2, newQuadratic);
   KKEDPlotManager::getInstance().setState(KFileManager::getInstance().calc_KED_state_number());
-  KKEDPlotManager::getInstance().applyState(m_kedPlot);
+  KKEDPlotManager::getInstance().applyState(m_KEDPlot);
 }
 
 void MainWindow::on_XRF_offsetField_return()
 {
-  QString newOffsetString = m_xrfOffsetField->text();
+  QString newOffsetString = m_XRFOffsetField->text();
   bool ok = false;
   float newOffset = newOffsetString.toFloat(&ok);
   if(!ok)
@@ -3973,15 +3973,15 @@ void MainWindow::on_XRF_offsetField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_xrfEnergyCalGroup->checkedId();
+  int checkedId = m_XRFEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_XRF_energy_calibration(checkedId, 0, newOffset);
   KXRFPlotManager::getInstance().setState(KFileManager::getInstance().calc_XRF_state_number());
-  KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+  KXRFPlotManager::getInstance().applyState(m_XRFPlot);
 }
 
 void MainWindow::on_XRF_linearField_return()
 {
-  QString newLinearString = m_xrfLinearField->text();
+  QString newLinearString = m_XRFLinearField->text();
   bool ok = false;
   float newLinear = newLinearString.toFloat(&ok);
   if(!ok)
@@ -3990,15 +3990,15 @@ void MainWindow::on_XRF_linearField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_xrfEnergyCalGroup->checkedId();
+  int checkedId = m_XRFEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_XRF_energy_calibration(checkedId, 1, newLinear);
   KXRFPlotManager::getInstance().setState(KFileManager::getInstance().calc_XRF_state_number());
-  KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+  KXRFPlotManager::getInstance().applyState(m_XRFPlot);
 }
 
 void MainWindow::on_XRF_quadraticField_return()
 {
-  QString newQuadraticString = m_xrfQuadraticField->text();
+  QString newQuadraticString = m_XRFQuadraticField->text();
   bool ok = false;
   float newQuadratic = newQuadraticString.toFloat(&ok);
   if(!ok)
@@ -4007,10 +4007,10 @@ void MainWindow::on_XRF_quadraticField_return()
     int ret = msgBox.exec();
     return;
   }
-  int checkedId = m_xrfEnergyCalGroup->checkedId();
+  int checkedId = m_XRFEnergyCalGroup->checkedId();
   KFileManager::getInstance().update_XRF_energy_calibration(checkedId, 2, newQuadratic);
   KXRFPlotManager::getInstance().setState(KFileManager::getInstance().calc_XRF_state_number());
-  KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+  KXRFPlotManager::getInstance().applyState(m_XRFPlot);
 }
 
 void MainWindow::on_ked_mouse_pressed(QMouseEvent* event)
@@ -4020,7 +4020,7 @@ void MainWindow::on_ked_mouse_pressed(QMouseEvent* event)
     // Get pixel coordinates
     int peakPixel = event->pos().x();
     // map pixel coordinates to plot coordinates
-    m_peakLocActual = m_kedPlot->xAxis->pixelToCoord(peakPixel);
+    m_peakLocActual = m_KEDPlot->xAxis->pixelToCoord(peakPixel);
   }
   else if(event->button() == Qt::LeftButton) 
   {
@@ -4035,16 +4035,16 @@ void MainWindow::on_ked_mouse_released(QMouseEvent *event)
     // Get pixel coordinates
     int peakPixel = event->pos().x();
     // map pixel coordinates to plot coordinates
-    m_peakLocDesired = m_kedPlot->xAxis->pixelToCoord(peakPixel);
+    m_peakLocDesired = m_KEDPlot->xAxis->pixelToCoord(peakPixel);
     if(typeid(*KKEDPlotManager::getInstance().get_plot_state()) == typeid(KKEDDefaultPlotState)) 
     {
       return;
     }
     //get the initial cal vlaues
-    int checkedId = m_kedEnergyCalGroup->checkedId();
+    int checkedId = m_KEDEnergyCalGroup->checkedId();
     std::array<float,3> coeffs = KFileManager::getInstance().update_KED_energy_calibration(checkedId, m_peakLocActual, m_peakLocDesired);
     KKEDPlotManager::getInstance().setState(KFileManager::getInstance().calc_KED_state_number());
-    KKEDPlotManager::getInstance().applyState(m_kedPlot);
+    KKEDPlotManager::getInstance().applyState(m_KEDPlot);
     update_ked_ecal_boxes(coeffs);
   }
   else
@@ -4060,7 +4060,7 @@ void MainWindow::on_xrf_mouse_pressed(QMouseEvent* event)
     // Get pixel coordinates
     int peakPixel = event->pos().x();
     // map pixel coordinates to plot coordinates
-    m_peakLocActual = m_xrfPlot->xAxis->pixelToCoord(peakPixel);
+    m_peakLocActual = m_XRFPlot->xAxis->pixelToCoord(peakPixel);
   }
   else if(event->button() == Qt::LeftButton) 
   {
@@ -4075,16 +4075,16 @@ void MainWindow::on_xrf_mouse_released(QMouseEvent* event)
     // Get pixel coordinates
     int peakPixel = event->pos().x();
     // map pixel coordinates to plot coordinates
-    m_peakLocDesired = m_xrfPlot->xAxis->pixelToCoord(peakPixel);
+    m_peakLocDesired = m_XRFPlot->xAxis->pixelToCoord(peakPixel);
     if(typeid(*KXRFPlotManager::getInstance().get_plot_state()) == typeid(KXRFDefaultPlotState)) 
     {
       return;
     }
     //get the initial cal values
-    int checkedId = m_xrfEnergyCalGroup->checkedId();
+    int checkedId = m_XRFEnergyCalGroup->checkedId();
     std::array<float,3> coeffs = KFileManager::getInstance().update_XRF_energy_calibration(checkedId, m_peakLocActual, m_peakLocDesired);
     KXRFPlotManager::getInstance().setState(KFileManager::getInstance().calc_XRF_state_number());
-    KXRFPlotManager::getInstance().applyState(m_xrfPlot);
+    KXRFPlotManager::getInstance().applyState(m_XRFPlot);
     update_xrf_ecal_boxes(coeffs);
   }
   else
@@ -4096,13 +4096,13 @@ void MainWindow::on_xrf_mouse_released(QMouseEvent* event)
 void MainWindow::on_KED_slider_changed()
 {
   //make sure plot exists
-  if(m_kedPlot)
+  if(m_KEDPlot)
   {
-    int sliderValue = m_kedSlider->value();
+    int sliderValue = m_KEDSlider->value();
     //If the signal comes from the slider then don't remake the plot every time. 
     //Only do it every four steps to reduce computing overherad.
     //If the signal source is the QLineEdit box then do it every time
-    if(m_kedScaleSignalSource)
+    if(m_KEDScaleSignalSource)
     {
       if(sliderValue % 4 == 0)
       {
@@ -4120,26 +4120,26 @@ void MainWindow::on_KED_slider_changed()
 
 void MainWindow::do_KED_slider_changed(int a_sliderValue)
 {
-  int checkedId = m_kedEnergyCalGroup->checkedId();
+  int checkedId = m_KEDEnergyCalGroup->checkedId();
   double mappedValue = map_slider_to_scaler(a_sliderValue);
   KFileManager::getInstance().scale_KED_y_data(checkedId, mappedValue);
   handle_KED_graphing();
-  m_kedPlot->rescaleAxes();
-  m_kedPlot->replot();
-  m_kedScaleField->setText(QString::number(mappedValue, 'f', 2));
+  m_KEDPlot->rescaleAxes();
+  m_KEDPlot->replot();
+  m_KEDScaleField->setText(QString::number(mappedValue, 'f', 2));
   save_KED_slider_positons(checkedId);
 }
 
 void MainWindow::on_XRF_slider_changed()
 {
   //make sure plot exists
-  if(m_xrfPlot)
+  if(m_XRFPlot)
   {
-    int sliderValue = m_xrfSlider->value();
+    int sliderValue = m_XRFSlider->value();
     //If the signal comes from the slider then don't remake the plot every time. 
     //Only do it every four steps to reduce computing overherad.
     //If the signal source is the QLineEdit box then do it every time
-    if(m_xrfScaleSignalSource)
+    if(m_XRFScaleSignalSource)
     {
       if(sliderValue % 4 == 0)
       {
@@ -4157,13 +4157,13 @@ void MainWindow::on_XRF_slider_changed()
 
 void MainWindow::do_XRF_slider_changed(int a_sliderValue)
 {
-  int checkedId = m_xrfEnergyCalGroup->checkedId();
+  int checkedId = m_XRFEnergyCalGroup->checkedId();
   double mappedValue = map_slider_to_scaler(a_sliderValue);
   KFileManager::getInstance().scale_XRF_y_data(checkedId, mappedValue);
   handle_XRF_graphing();
-  m_xrfPlot->rescaleAxes();
-  m_xrfPlot->replot();
-  m_xrfScaleField->setText(QString::number(mappedValue, 'f', 2));
+  m_XRFPlot->rescaleAxes();
+  m_XRFPlot->replot();
+  m_XRFScaleField->setText(QString::number(mappedValue, 'f', 2));
 }
 
 void MainWindow::save_KED_slider_positons(int a_prevID)
@@ -4172,22 +4172,22 @@ void MainWindow::save_KED_slider_positons(int a_prevID)
   {
     case 0:
     {
-      m_kedSampSliderPosition = m_kedSlider->value();
+      m_KEDSampSliderPosition = m_KEDSlider->value();
       break;
     }
     case 1:
     {
-      m_kedBkgdSliderPosition = m_kedSlider->value();
+      m_KEDBkgdSliderPosition = m_KEDSlider->value();
       break;
     }
     case 2:
     {
-      m_kedRefSliderPosition = m_kedSlider->value();
+      m_KEDRefSliderPosition = m_KEDSlider->value();
       break;
     }
     default: 
     {
-      m_kedSampSliderPosition = m_kedSlider->value();
+      m_KEDSampSliderPosition = m_KEDSlider->value();
       break;
     }
   }
@@ -4199,22 +4199,22 @@ void MainWindow::save_XRF_slider_positons(int a_prevID)
   {
     case 0:
     {
-      m_xrfSampSliderPosition = m_xrfSlider->value();
+      m_XRFSampSliderPosition = m_XRFSlider->value();
       break;
     }
     case 1:
     {
-      m_xrfBkgdSliderPosition = m_xrfSlider->value();
+      m_XRFBkgdSliderPosition = m_XRFSlider->value();
       break;
     }
     case 2:
     {
-      m_xrfRefSliderPosition = m_xrfSlider->value();
+      m_XRFRefSliderPosition = m_XRFSlider->value();
       break;
     }
     default: 
     {
-      m_xrfSampSliderPosition = m_xrfSlider->value();
+      m_XRFSampSliderPosition = m_XRFSlider->value();
       break;
     }
   }
@@ -4228,12 +4228,12 @@ void MainWindow::on_KED_scaler_return()
   // Set the locale to 'C' to ensure the dot (.) is always the decimal separator
   validator->setLocale(QLocale::C); 
   // Apply it to the line edit
-  m_kedScaleField->setValidator(validator);
+  m_KEDScaleField->setValidator(validator);
 
   //set flag to false to bypass moduldo 
-  m_kedScaleSignalSource = false; 
+  m_KEDScaleSignalSource = false; 
   //get the user entry
-  QString newScaleString = m_kedScaleField->text();
+  QString newScaleString = m_KEDScaleField->text();
   bool ok = false;
   double newScaleMapped = newScaleString.toDouble(&ok);
   //No check if !ok since QDoubleValidator does this already
@@ -4244,16 +4244,16 @@ void MainWindow::on_KED_scaler_return()
   if(newScaleMapped < 0.1) newScaleMapped = 0.1;
   //map user entered value to slider position int
   int sliderValue = map_scaler_to_slider(newScaleMapped);
-  int checkedId = m_kedEnergyCalGroup->checkedId();
+  int checkedId = m_KEDEnergyCalGroup->checkedId();
   KFileManager::getInstance().scale_KED_y_data(checkedId, newScaleMapped);
   handle_KED_graphing();
-  m_kedPlot->rescaleAxes();
-  m_kedPlot->replot();
-  m_kedSlider->setValue(sliderValue);
+  m_KEDPlot->rescaleAxes();
+  m_KEDPlot->replot();
+  m_KEDSlider->setValue(sliderValue);
   save_KED_slider_positons(checkedId);
   std::string comment = "User changed KED slider scale box to " + std::to_string(newScaleMapped);
   KDevLogger::getInstance().logEvent(comment);
-  m_kedScaleSignalSource = true; //reset flag back 
+  m_KEDScaleSignalSource = true; //reset flag back 
 }
 
 void MainWindow::on_XRF_scaler_return()
@@ -4264,12 +4264,12 @@ void MainWindow::on_XRF_scaler_return()
   // Set the locale to 'C' to ensure the dot (.) is always the decimal separator
   validator->setLocale(QLocale::C); 
   // Apply it to the line edit
-  m_xrfScaleField->setValidator(validator);
+  m_XRFScaleField->setValidator(validator);
 
   //set flag to false to bypass moduldo 
-  m_xrfScaleSignalSource = false; 
+  m_XRFScaleSignalSource = false; 
   //get the user entry
-  QString newScaleString = m_xrfScaleField->text();
+  QString newScaleString = m_XRFScaleField->text();
   bool ok = false;
   double newScaleMapped = newScaleString.toDouble(&ok);
   //No check if !ok since QDoubleValidator does this already
@@ -4280,16 +4280,16 @@ void MainWindow::on_XRF_scaler_return()
   if(newScaleMapped < 0.1) newScaleMapped = 0.1;
   //map user entered value to slider position int
   int sliderValue = map_scaler_to_slider(newScaleMapped);
-  int checkedId = m_xrfEnergyCalGroup->checkedId();
+  int checkedId = m_XRFEnergyCalGroup->checkedId();
   KFileManager::getInstance().scale_XRF_y_data(checkedId, newScaleMapped);
   handle_XRF_graphing();
-  m_xrfPlot->rescaleAxes();
-  m_xrfPlot->replot();
-  m_xrfSlider->setValue(sliderValue);
+  m_XRFPlot->rescaleAxes();
+  m_XRFPlot->replot();
+  m_XRFSlider->setValue(sliderValue);
   save_XRF_slider_positons(checkedId);
   std::string comment = "User changed XRF slider scale box to " + std::to_string(newScaleMapped);
   KDevLogger::getInstance().logEvent(comment);
-  m_xrfScaleSignalSource = true; //reset flag back 
+  m_XRFScaleSignalSource = true; //reset flag back 
 }
 
 double MainWindow::map_slider_to_scaler(int a_sliderValue)
@@ -4304,9 +4304,9 @@ int MainWindow::map_scaler_to_slider(double a_scalerValue)
 
 void MainWindow::reset_KED_slider()
 {
-  m_kedSlider->setValue(500);
-  m_kedSlider->setDisabled(true);
-  m_kedSlider->setStyleSheet(
+  m_KEDSlider->setValue(500);
+  m_KEDSlider->setDisabled(true);
+  m_KEDSlider->setStyleSheet(
                               "QSlider:vertical \
                               {\
                                 border: none;\
@@ -4324,9 +4324,9 @@ void MainWindow::reset_KED_slider()
 
 void MainWindow::reset_XRF_slider()
 {
-  m_xrfSlider->setValue(500);
-  m_xrfSlider->setDisabled(true);
-  m_xrfSlider->setStyleSheet(
+  m_XRFSlider->setValue(500);
+  m_XRFSlider->setDisabled(true);
+  m_XRFSlider->setStyleSheet(
                               "QSlider:vertical \
                               {\
                                 border: none;\

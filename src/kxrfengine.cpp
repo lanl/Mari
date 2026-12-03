@@ -24,8 +24,8 @@ bool KXRFEngine::fitting_analysis()
   // --------------------------------------------------------------
   // Load the data
   // --------------------------------------------------------------
-  const std::vector<double>& energies = KFileManager::getInstance().m_xrfSampData.m_energies;
-  std::vector<double>& counts   = KFileManager::getInstance().m_xrfSampData.m_originalCounts;
+  const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
+  std::vector<double>& counts   = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
   const std::size_t nObs = energies.size();
 
   const parameter_data::KParameterData& constants =
@@ -296,8 +296,8 @@ bool KXRFEngine::fitting_analysis()
 
 bool KXRFEngine::fitting_analysis()
 {
-  const std::vector<double>& energies = KFileManager::getInstance().m_xrfSampData.m_energies;
-  const std::vector<double>& counts = KFileManager::getInstance().m_xrfSampData.m_originalCounts;
+  const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
+  const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
   const parameter_data::KParameterData& constants = KFileManager::getInstance().m_workingParameterSet;
 
   if (energies.size() != counts.size() || energies.empty())
@@ -645,8 +645,6 @@ bool KXRFEngine::solve_stage(ceres::Problem& a_problem,
   m_XRFResults.m_ceresResults.m_relDecrease = last.relative_decrease;
   m_XRFResults.m_ceresResults.m_stepNorm    = last.step_norm; 
   m_XRFResults.m_ceresResults.m_stepSucess  = last.step_is_successful;
-  std::cout << "test" <<std::endl;
-
 
   return true;
 }
@@ -962,11 +960,11 @@ void KXRFEngine::compute_final_statistics(double* a_params,
         KFileManager::getInstance().m_workingParameterSet;
 
   //using SpecUtils method to integrate low E bkgd region
-  const double lowECountSum = KFileManager::getInstance().m_xrfSampData.m_measurement->gamma_integral(constants.m_XRFBkgdLowLowBound, constants.m_XRFBkgdLowHighBound);
+  const double lowECountSum = KFileManager::getInstance().m_XRFSampData.m_measurement->gamma_integral(constants.m_XRFBkgdLowLowBound, constants.m_XRFBkgdLowHighBound);
   //FRY: needs to be updated to account for fractional bins FRY//
   const int lowEChannelSum = 
-            KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowHighBound) -
-            KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowLowBound);
+            KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowHighBound) -
+            KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowLowBound);
   
   double lowECountAvg, highECountAvg;
   //make sure num channels is not zero or negative. If it is, use the bin value
@@ -977,17 +975,17 @@ void KXRFEngine::compute_final_statistics(double* a_params,
   }
   else
   {
-    int bin = KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowHighBound);
-    lowECountAvg = KFileManager::getInstance().m_xrfSampData.m_originalCounts.at(bin);
+    int bin = KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdLowHighBound);
+    lowECountAvg = KFileManager::getInstance().m_XRFSampData.m_originalCounts.at(bin);
   }
 
   //using SpecUtils method to integrate high E bkgd region
-  const double highECountSum = KFileManager::getInstance().m_xrfSampData.m_measurement->gamma_integral(constants.m_XRFBkgdHighLowBound, constants.m_XRFBkgdHighHighBound);
+  const double highECountSum = KFileManager::getInstance().m_XRFSampData.m_measurement->gamma_integral(constants.m_XRFBkgdHighLowBound, constants.m_XRFBkgdHighHighBound);
 
   //FRY: needs to be updated to account for fractional bins FRY//
   const int highEChannelSum = 
-            KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighHighBound) -
-            KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighLowBound);
+            KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighHighBound) -
+            KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighLowBound);
   
   //make sure num channels is not zero or negative. If it is, use the bin value
   //at right side of bkgd region
@@ -997,12 +995,12 @@ void KXRFEngine::compute_final_statistics(double* a_params,
   }
   else
   {
-    int bin = KFileManager::getInstance().m_xrfSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighHighBound);
-    highECountAvg = KFileManager::getInstance().m_xrfSampData.m_originalCounts.at(bin);
+    int bin = KFileManager::getInstance().m_XRFSampData.m_measurement->find_gamma_channel(constants.m_XRFBkgdHighHighBound);
+    highECountAvg = KFileManager::getInstance().m_XRFSampData.m_originalCounts.at(bin);
   }
 
   //using SpecUtils method to integrate ROI denominator region
-  const double roiCountSum = KFileManager::getInstance().m_xrfSampData.m_measurement->gamma_integral(constants.m_XRFBkgdLowHighBound, constants.m_XRFBkgdHighLowBound);
+  const double roiCountSum = KFileManager::getInstance().m_XRFSampData.m_measurement->gamma_integral(constants.m_XRFBkgdLowHighBound, constants.m_XRFBkgdHighLowBound);
 
   //loop over data and calculate the continuum spectrum
   for (int bin = 0; bin < numChannels; ++bin) 
@@ -1021,7 +1019,7 @@ void KXRFEngine::compute_final_statistics(double* a_params,
 std::vector<double> KXRFEngine::compute_coinc_summing(const std::vector<double>& a_counts)
 {
   std::vector<double> coincCounts;
-  const double liveTime = KFileManager::getInstance().m_xrfSampData.m_measurement->live_time();
+  const double liveTime = KFileManager::getInstance().m_XRFSampData.m_measurement->live_time();
   //FRY: This constant needs to be added to paramter set //FRY
   const double coincTime = 0.00000085; 
   const int numChan = a_counts.size();
@@ -1042,7 +1040,7 @@ std::vector<double> KXRFEngine::compute_coinc_summing(const std::vector<double>&
 std::vector<double> KXRFEngine::compute_coinc_summing_tsn(const std::vector<double>& a_counts)
 {
   std::vector<double> coincCounts;
-  const double liveTime = KFileManager::getInstance().m_xrfSampData.m_measurement->live_time();
+  const double liveTime = KFileManager::getInstance().m_XRFSampData.m_measurement->live_time();
   //FRY: This constant needs to be added to paramter set //FRY
   const double coincTime = 0.00000085; 
   const int numChan = a_counts.size();

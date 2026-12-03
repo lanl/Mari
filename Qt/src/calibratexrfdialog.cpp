@@ -93,7 +93,7 @@ analyzeVLayout->addWidget(subtractBkgdContainer);
   loadXrfBkgdLabel->setText("Background:");
   m_loadXRFBkgdField = new NonUpdatableLabel;
   m_loadXRFBkgdField->setObjectName("loadXrfBkgdField");
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
   DeleteButton* xrfBkgdDelete = new DeleteButton();
   xrfBkgdDelete->setObjectName("xrfBkgdDelete");
   BrowseButton* loadXRFBkgdBrowse = new BrowseButton();
@@ -111,7 +111,7 @@ analyzeVLayout->addWidget(subtractBkgdContainer);
   loadXrfRefLabel->setText("Reference:");
   m_loadXRFRefField = new NonUpdatableLabel;
   m_loadXRFRefField->setObjectName("loadXrfRefField");
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
   DeleteButton* xrfRefDelete = new DeleteButton();
   xrfRefDelete->setObjectName("xrfRefDelete");
   loadRefHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
@@ -212,14 +212,14 @@ std::string CalibrateXRFDialog::strip_path(std::string a_filenameAndPath)
 bool CalibrateXRFDialog::check_if_data_loaded()
 {
   bool xrfPass = false;
-  xrfPass = KFileManager::getInstance().m_xrfRefData.m_isLoaded;
+  xrfPass = KFileManager::getInstance().m_XRFRefData.m_isLoaded;
 
   return xrfPass;
 }
 
 bool CalibrateXRFDialog::can_analyze() const
 {
-  bool xrfPass = KFileManager::getInstance().m_xrfRefData.m_isLoaded;
+  bool xrfPass = KFileManager::getInstance().m_XRFRefData.m_isLoaded;
   return xrfPass;
 }
 
@@ -232,9 +232,9 @@ void CalibrateXRFDialog::update_analyze_button_state()
 
 void CalibrateXRFDialog::on_bkgd_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_xrfBkgdData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_XRFBkgdData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_xrfBkgdData.m_filename = filename;
+  KFileManager::getInstance().m_XRFBkgdData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as XRF Background");
   if (m_loadXRFBkgdField) 
   {
@@ -245,36 +245,36 @@ void CalibrateXRFDialog::on_bkgd_browse_button_clicked(std::string a_filenameAnd
     m_subBkgdCheckBox->setVisible(true);
     m_subBkgdCheckLabel->setVisible(true);
   }
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = true;
-  if(KFileManager::getInstance().m_xrfBkgdData.m_loadMe == true) 
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = true;
+  if(KFileManager::getInstance().m_XRFBkgdData.m_loadMe == true) 
   {
-    KFileManager::getInstance().load_with_SpecUtils(KFileManager::getInstance().m_xrfBkgdData);
+    KFileManager::getInstance().load_with_SpecUtils(KFileManager::getInstance().m_XRFBkgdData);
   }
   update_analyze_button_state();
 }
 
 void CalibrateXRFDialog::on_ref_browse_button_clicked(std::string a_filenameAndPath)
 {
-  KFileManager::getInstance().m_xrfRefData.m_filenameAndPath = a_filenameAndPath;
+  KFileManager::getInstance().m_XRFRefData.m_filenameAndPath = a_filenameAndPath;
   std::string filename = strip_path(a_filenameAndPath);
-  KFileManager::getInstance().m_xrfRefData.m_filename = filename;
+  KFileManager::getInstance().m_XRFRefData.m_filename = filename;
   KDevLogger::getInstance().logEvent("User selected file " + filename +" as XRF Reference");
   if (m_loadXRFRefField) 
   {
     m_loadXRFRefField->setText(QString::fromStdString(filename));
   }
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = true;
-  if(KFileManager::getInstance().m_xrfRefData.m_loadMe == true) 
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = true;
+  if(KFileManager::getInstance().m_XRFRefData.m_loadMe == true) 
   {
-    KFileManager::getInstance().load_with_SpecUtils(KFileManager::getInstance().m_xrfRefData);
+    KFileManager::getInstance().load_with_SpecUtils(KFileManager::getInstance().m_XRFRefData);
   }
   update_analyze_button_state();
 }
 
 void CalibrateXRFDialog::handle_field_update()
 {
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
 
   update_analyze_button_state();
 }
@@ -282,10 +282,10 @@ void CalibrateXRFDialog::handle_field_update()
 
 void CalibrateXRFDialog::on_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfBkgdData.clear_data();
+  KFileManager::getInstance().m_XRFBkgdData.clear_data();
   m_loadXRFBkgdField->setText("");
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_isLoaded = false;
   m_subBkgdCheckBox->setVisible(false);
   m_subBkgdCheckLabel->setVisible(false);
   
@@ -294,10 +294,10 @@ void CalibrateXRFDialog::on_bkgd_delete_button_clicked()
 
 void CalibrateXRFDialog::on_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfRefData.clear_data();
+  KFileManager::getInstance().m_XRFRefData.clear_data();
   m_loadXRFRefField->setText("");
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFRefData.m_isLoaded = false;
   update_analyze_button_state();
 }
 

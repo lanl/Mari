@@ -44,12 +44,12 @@ public:
   QDateTime m_date;
 
   //file info
-  QString m_kedSampleFile;
-  QString m_kedBkgdFile;
-  QString m_kedRefFile;
-  QString m_xrfSampleFile;
-  QString m_xrfBkgdFile;
-  QString m_xrfRefFile;
+  QString m_KEDSampleFile;
+  QString m_KEDBkgdFile;
+  QString m_KEDRefFile;
+  QString m_XRFSampleFile;
+  QString m_XRFBkgdFile;
+  QString m_XRFRefFile;
 
   //Analysis options
   QString m_paramSet;

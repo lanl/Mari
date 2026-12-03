@@ -20,25 +20,25 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
 
   //Horizontal layout for KED/XRF check boxes
   QHBoxLayout* kedXRFCheckBoxHLayout = new QHBoxLayout();
-  m_kedCheckBox = new QCheckBox();
-  m_kedCheckBox->setObjectName("kedCheckBox");
-  m_kedCheckBox->setChecked(true);
+  m_KEDCheckBox = new QCheckBox();
+  m_KEDCheckBox->setObjectName("kedCheckBox");
+  m_KEDCheckBox->setChecked(true);
 
   QLabel* kedCheckLabel = new QLabel();
   kedCheckLabel->setText("K-Edge (KED)");
 
-  m_xrfCheckBox =  new QCheckBox();
-  m_xrfCheckBox->setObjectName("xrfCheckBox");
-  m_xrfCheckBox->setChecked(true);
+  m_XRFCheckBox =  new QCheckBox();
+  m_XRFCheckBox->setObjectName("xrfCheckBox");
+  m_XRFCheckBox->setChecked(true);
 
   QLabel* xrfCheckLabel = new QLabel();
   xrfCheckLabel->setText("X-Ray Fluorescence (XRF)");
 
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  kedXRFCheckBoxHLayout->addWidget(m_kedCheckBox);
+  kedXRFCheckBoxHLayout->addWidget(m_KEDCheckBox);
   kedXRFCheckBoxHLayout->addWidget(kedCheckLabel);
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(50, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  kedXRFCheckBoxHLayout->addWidget(m_xrfCheckBox);
+  kedXRFCheckBoxHLayout->addWidget(m_XRFCheckBox);
   kedXRFCheckBoxHLayout->addWidget(xrfCheckLabel);
   kedXRFCheckBoxHLayout->addItem(new QSpacerItem(26, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
@@ -106,7 +106,7 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
   loadKedBkgdLabel->setText("Background:");
   m_loadKEDBkgdField = new NonUpdatableLabel;
   m_loadKEDBkgdField->setObjectName("loadKedBkgdField");
-  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_kedBkgdData.m_filename));
+  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDBkgdData.m_filename));
   DeleteButton* kedBkgdDelete = new DeleteButton();
   kedBkgdDelete->setObjectName("kedBkgdDelete");
 
@@ -114,7 +114,7 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
   loadXrfBkgdLabel->setText("Background:");
   m_loadXRFBkgdField = new NonUpdatableLabel;
   m_loadXRFBkgdField->setObjectName("loadXrfBkgdField");
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
   DeleteButton* xrfBkgdDelete = new DeleteButton();
   xrfBkgdDelete->setObjectName("xrfBkgdDelete");
 
@@ -132,7 +132,7 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
   loadKedRefLabel->setText("Reference:");
   m_loadKEDRefField = new NonUpdatableLabel;
   m_loadKEDRefField->setObjectName("loadKedRefField");
-  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_kedRefData.m_filename));
+  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDRefData.m_filename));
   DeleteButton* kedRefDelete = new DeleteButton();
   kedRefDelete->setObjectName("kedRefDelete");
 
@@ -140,7 +140,7 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
   loadXrfRefLabel->setText("Reference:");
   m_loadXRFRefField = new NonUpdatableLabel;
   m_loadXRFRefField->setObjectName("loadXrfRefField");
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
   DeleteButton* xrfRefDelete = new DeleteButton();
   xrfRefDelete->setObjectName("xrfRefDelete");
 
@@ -245,8 +245,8 @@ CalibrateKEDDialog::CalibrateKEDDialog(QWidget *parent)
   //connect ok button to internal slot
   connect(m_calibrateButton, &QPushButton::clicked, this, &CalibrateKEDDialog::on_calibrate_button_clicked);
 
-  connect(m_kedCheckBox, &QCheckBox::toggled,    this, &CalibrateKEDDialog::on_kedCheckBox_clicked);
-  connect(m_xrfCheckBox, &QCheckBox::toggled,    this, &CalibrateKEDDialog::on_xrfCheckBox_clicked);
+  connect(m_KEDCheckBox, &QCheckBox::toggled,    this, &CalibrateKEDDialog::on_kedCheckBox_clicked);
+  connect(m_XRFCheckBox, &QCheckBox::toggled,    this, &CalibrateKEDDialog::on_xrfCheckBox_clicked);
   connect(kedBkgdDelete, &DeleteButton::clicked, this, &CalibrateKEDDialog::on_KED_bkgd_delete_button_clicked);
   connect(kedRefDelete,  &DeleteButton::clicked, this, &CalibrateKEDDialog::on_KED_ref_delete_button_clicked);
   connect(xrfBkgdDelete, &DeleteButton::clicked, this, &CalibrateKEDDialog::on_XRF_bkgd_delete_button_clicked);
@@ -273,18 +273,18 @@ bool CalibrateKEDDialog::check_if_data_loaded()
   bool kedPass = false;
   bool xrfPass = false;
 
-  if (m_kedCheckBox->isChecked())
+  if (m_KEDCheckBox->isChecked())
   {
-    kedPass = KFileManager::getInstance().m_kedRefData.m_isLoaded;
+    kedPass = KFileManager::getInstance().m_KEDRefData.m_isLoaded;
   }
   else
   {
     kedPass = true;
   }
 
-  if (m_xrfCheckBox->isChecked())
+  if (m_XRFCheckBox->isChecked())
   {
-    xrfPass = KFileManager::getInstance().m_xrfRefData.m_isLoaded;
+    xrfPass = KFileManager::getInstance().m_XRFRefData.m_isLoaded;
   }
   else
   {
@@ -296,11 +296,11 @@ bool CalibrateKEDDialog::check_if_data_loaded()
 
 bool CalibrateKEDDialog::can_analyze() const
 {
-  bool kedPass = !m_kedCheckBox->isChecked() ||
-                 KFileManager::getInstance().m_kedRefData.m_isLoaded;
+  bool kedPass = !m_KEDCheckBox->isChecked() ||
+                 KFileManager::getInstance().m_KEDRefData.m_isLoaded;
 
-  bool xrfPass = !m_xrfCheckBox->isChecked() ||
-                 KFileManager::getInstance().m_xrfRefData.m_isLoaded;
+  bool xrfPass = !m_XRFCheckBox->isChecked() ||
+                 KFileManager::getInstance().m_XRFRefData.m_isLoaded;
   return kedPass && xrfPass;
 }
 
@@ -332,47 +332,47 @@ void CalibrateKEDDialog::on_load_spec_button_clicked()
 
 void CalibrateKEDDialog::handle_field_update()
 {
-  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_kedBkgdData.m_filename));
-  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_kedRefData.m_filename));
-  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfBkgdData.m_filename));
-  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_xrfRefData.m_filename));
+  m_loadKEDBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDBkgdData.m_filename));
+  m_loadKEDRefField->setText(QString::fromStdString(KFileManager::getInstance().m_KEDRefData.m_filename));
+  m_loadXRFBkgdField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFBkgdData.m_filename));
+  m_loadXRFRefField->setText(QString::fromStdString(KFileManager::getInstance().m_XRFRefData.m_filename));
 
   update_analyze_button_state();
 }
 
 void CalibrateKEDDialog::on_KED_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedBkgdData.clear_data();
+  KFileManager::getInstance().m_KEDBkgdData.clear_data();
   m_loadKEDBkgdField->setText("");
-  KFileManager::getInstance().m_kedBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_kedBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDBkgdData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void CalibrateKEDDialog::on_KED_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_kedRefData.clear_data();
+  KFileManager::getInstance().m_KEDRefData.clear_data();
   m_loadKEDRefField->setText("");
-  KFileManager::getInstance().m_kedRefData.m_loadMe = false;
-  KFileManager::getInstance().m_kedRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_KEDRefData.m_loadMe = false;
+  KFileManager::getInstance().m_KEDRefData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void CalibrateKEDDialog::on_XRF_bkgd_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfBkgdData.clear_data();
+  KFileManager::getInstance().m_XRFBkgdData.clear_data();
   m_loadXRFBkgdField->setText("");
-  KFileManager::getInstance().m_xrfBkgdData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfBkgdData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFBkgdData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
 void CalibrateKEDDialog::on_XRF_ref_delete_button_clicked()
 {
-  KFileManager::getInstance().m_xrfRefData.clear_data();
+  KFileManager::getInstance().m_XRFRefData.clear_data();
   m_loadXRFRefField->setText("");
-  KFileManager::getInstance().m_xrfRefData.m_loadMe = false;
-  KFileManager::getInstance().m_xrfRefData.m_isLoaded = false;
+  KFileManager::getInstance().m_XRFRefData.m_loadMe = false;
+  KFileManager::getInstance().m_XRFRefData.m_isLoaded = false;
   update_analyze_button_state();
 }
 
@@ -484,8 +484,8 @@ void CalibrateKEDDialog::on_thread_finished()
 
 void CalibrateKEDDialog::set_analysis_options(KCalibrateWorker* a_worker)
 {
-  a_worker->set_doKED(m_kedCheckBox->isChecked());
-  a_worker->set_doXRF(m_xrfCheckBox->isChecked());
+  a_worker->set_doKED(m_KEDCheckBox->isChecked());
+  a_worker->set_doXRF(m_XRFCheckBox->isChecked());
 }
 
 void CalibrateKEDDialog::save_analysis_header_info(KCalibrateWorker* a_worker)
@@ -501,9 +501,9 @@ void CalibrateKEDDialog::save_analysis_header_info(KCalibrateWorker* a_worker)
   a_worker->set_param_set(m_paramComboBox->currentText());
 
   int anaMode = 3;
-  if(m_kedCheckBox->isChecked() && m_xrfCheckBox->isChecked()) anaMode = 0;
-  else if(m_kedCheckBox->isChecked() && !m_xrfCheckBox->isChecked()) anaMode = 1;
-  else if(!m_kedCheckBox->isChecked() && m_xrfCheckBox->isChecked()) anaMode = 2;
+  if(m_KEDCheckBox->isChecked() && m_XRFCheckBox->isChecked()) anaMode = 0;
+  else if(m_KEDCheckBox->isChecked() && !m_XRFCheckBox->isChecked()) anaMode = 1;
+  else if(!m_KEDCheckBox->isChecked() && m_XRFCheckBox->isChecked()) anaMode = 2;
   else anaMode = 3;
   a_worker->set_ana_mode(anaMode);
 }
