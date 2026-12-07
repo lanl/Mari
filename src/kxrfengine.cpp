@@ -603,6 +603,7 @@ bool KXRFEngine::solve_stage(ceres::Problem& a_problem,
 {
   ceres::Solver::Options options;
   options.max_num_iterations = (a_stageName.find("Optional") != std::string::npos) ? 20 : 45;
+  //options.linear_solver_type = ceres::DENSE_NORMAL_CHOLESKY;
   options.linear_solver_type = ceres::DENSE_QR;
   options.minimizer_progress_to_stdout = false;
   options.function_tolerance = 1.0e-6;
