@@ -1666,15 +1666,19 @@ QWidget* MainWindow::layout_KED_results_ceres_tab()
   KEDFitDetailsSubsubtitleHLayout->addWidget(KEDFitDetailsSubsubtitleLabel);
   KEDFitDetailsSubsubtitleHLayout->setAlignment(KEDFitDetailsSubsubtitleLabel, Qt::AlignCenter);
 
-  //Add in Ceres diagnostics group of widgets
+  //Horizontal layout for Ceres diagnostics group of widgets
+  QHBoxLayout* ceresKEDDiagnosticsHLayout = new QHBoxLayout();
   m_ceresKEDDiagnostics = new CeresDiagnosticsWidget;
+  ceresKEDDiagnosticsHLayout->addItem(new QSpacerItem(75, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  ceresKEDDiagnosticsHLayout->addWidget(m_ceresKEDDiagnostics);
+  ceresKEDDiagnosticsHLayout->addItem(new QSpacerItem(75 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
   //Add the H layouts to the V layout
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsTitleHLayout);
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsSubtitleHLayout);
   KEDFitDetailsVLayout->addLayout(KEDFitDetailsSubsubtitleHLayout);
   KEDFitDetailsVLayout->addItem(new QSpacerItem(1, 30, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  KEDFitDetailsVLayout->addWidget(m_ceresKEDDiagnostics);
+  KEDFitDetailsVLayout->addLayout(ceresKEDDiagnosticsHLayout);
   KEDFitDetailsVLayout->addStretch(1);
 
   return KEDResultsCeresPage;
@@ -1922,15 +1926,19 @@ QWidget* MainWindow::layout_XRF_results_ceres_tab()
   XRFFitDetailsSubsubtitleHLayout->addWidget(XRFFitDetailsSubsubtitleLabel);
   XRFFitDetailsSubsubtitleHLayout->setAlignment(XRFFitDetailsSubsubtitleLabel, Qt::AlignCenter);
 
-  //Add in Ceres diagnostics group of widgets
+  //Horizontal layout for Ceres diagnostics group of widgets
+  QHBoxLayout* ceresXRFDiagnosticsHLayout = new QHBoxLayout();
   m_ceresXRFDiagnostics = new CeresDiagnosticsWidget;
+  ceresXRFDiagnosticsHLayout->addItem(new QSpacerItem(75, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  ceresXRFDiagnosticsHLayout->addWidget(m_ceresXRFDiagnostics);
+  ceresXRFDiagnosticsHLayout->addItem(new QSpacerItem(75 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
   //Add the H layouts to the V layout
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsTitleHLayout);
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsSubtitleHLayout);
   XRFFitDetailsVLayout->addLayout(XRFFitDetailsSubsubtitleHLayout);
   XRFFitDetailsVLayout->addItem(new QSpacerItem(1, 30, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  XRFFitDetailsVLayout->addWidget(m_ceresXRFDiagnostics);
+  XRFFitDetailsVLayout->addLayout(ceresXRFDiagnosticsHLayout);
   XRFFitDetailsVLayout->addStretch(1);
 
   return XRFResultsCeresPage;

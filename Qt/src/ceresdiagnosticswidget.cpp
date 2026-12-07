@@ -52,10 +52,10 @@ CeresDiagnosticsWidget::CeresDiagnosticsWidget(QWidget* parent)
   QLabel* msgLabel = new QLabel;
   msgLabel->setText("Message :");
   m_msgField = new NonUpdatableLabel;
-  m_msgField->setFixedWidth(732); 
+  //m_msgField->setFixedWidth(732); 
   messageHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   messageHLayout->addWidget(msgLabel);
-  messageHLayout->addItem(new QSpacerItem(1, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  messageHLayout->addItem(new QSpacerItem(39 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   messageHLayout->addWidget(m_msgField);
   messageHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
@@ -125,6 +125,7 @@ CeresDiagnosticsWidget::CeresDiagnosticsWidget(QWidget* parent)
   gradientHLayout->addWidget(m_stepNormButton);
   gradientHLayout->addItem(new QSpacerItem(13, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   gradientHLayout->addWidget(m_stepNormField);
+  gradientHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
   ceresDiagnosticsVLayout->addItem(new QSpacerItem(1, 20, QSizePolicy::Minimum, QSizePolicy::Fixed));
   ceresDiagnosticsVLayout->addLayout(algoAndConvTitleHLayout);
