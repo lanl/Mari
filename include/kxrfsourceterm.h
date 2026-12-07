@@ -39,35 +39,6 @@ perform publicly and display publicly, and to permit others to do so.
 #include "ceres/ceres.h"
 #include "ceres/jet.h"
 
-/*======================================================================
-  Gauss-Hermite quadrature utilities (order 8)
-======================================================================*/
-namespace GaussHermiteXRF
-{
-  constexpr int N = 8;
-
-  constexpr std::array<double, N> nodes = {
-      -2.930637420257244,
-      -1.981656756695843,
-      -1.157193712446780,
-      -0.381186990207322,
-       0.381186990207322,
-       1.157193712446780,
-       1.981656756695843,
-       2.930637420257244
-  };
-  constexpr std::array<double, N> weights = {
-      0.000199604072211,
-      0.017077983007413,
-      0.207802325814891,
-      0.661147012558241,
-      0.661147012558241,
-      0.207802325814891,
-      0.017077983007413,
-      0.000199604072211
-  };
-}
-
 /**---------------------------------------------------------------------------
  *  XRF source term - physics model for the XRF source term.
  * --------------------------------------------------------------------------**/
@@ -208,17 +179,6 @@ private:
     return (e > 0.0) && (e >= grid_min_energy()) && (e < grid_max_energy());
   }
 
-
-  // indices
-  // p[0] = Pb xray 84.4 Ht    
-  // p[1] = Pb xray 84.4 Sigma 
-  // p[2] = Pb xray 84.9 Ht    
-  // p[3] = Pb xray 84.9 Sigma 
-  // p[4] = Pb xray 87.3 Ht    
-  // p[5] = Pb xray 87.3 Sigma 
-
-
-
   // -----------------------------------------------------------------------
   //  U x-rays
   // -----------------------------------------------------------------------
@@ -226,21 +186,7 @@ private:
   static T u_xray_impl(const T& E,
                        const T* const p)
   {
-    
-    //using ceres::exp;
-    //const T uPks =  p[0]*exp( -(E - T(KAtomicData::m_uKalpha1_energy))*(E - T(KAtomicData::m_uKalpha1_energy))/(T(2.*0.315*0.315))) +
-    //                p[1]*exp( -(E - T(KAtomicData::m_uKalpha2_energy))*(E - T(KAtomicData::m_uKalpha2_energy))/(T(2.*0.315*0.315))) +
-    //                p[2]*exp( -(E - T(KAtomicData::m_uKalpha3_energy))*(E - T(KAtomicData::m_uKalpha3_energy))/(T(2.*0.315*0.315))) +
-    //                p[3]*exp( -(E - T(KAtomicData::m_uKbeta1_energy))*( E - T(KAtomicData::m_uKbeta1_energy))/(T(2.*0.315*0.315))) +
-    //                p[4]*exp( -(E - T(KAtomicData::m_uKbeta2_energy))*( E - T(KAtomicData::m_uKbeta2_energy))/(T(2.*0.315*0.315))) +
-    //                p[5]*exp( -(E - T(KAtomicData::m_uKbeta3_energy))*( E - T(KAtomicData::m_uKbeta3_energy))/(T(2.*0.315*0.315))) + 
-    //                p[6]*exp( -(E - T(KAtomicData::m_uKbeta4_energy))*( E - T(KAtomicData::m_uKbeta4_energy))/(T(2.*0.315*0.315))) + 
-    //                p[7]*exp( -(E - T(KAtomicData::m_uKbeta5_energy))*( E - T(KAtomicData::m_uKbeta5_energy))/(T(2.*0.315*0.315))) +
-    //                p[8]*exp( -(E - T(KAtomicData::m_uKO23_energy))*(   E - T(KAtomicData::m_uKO23_energy))/(T(2.*0.315*0.315))) + 
-    //                p[9]*exp( -(E - T(KAtomicData::m_uKP23_energy))*(   E - T(KAtomicData::m_uKP23_energy))/(T(2.*0.315*0.315)));
-
     const double e = scalar_value(E);
-
     const T uPks =  p[0]*czosnyka_voigt<double>(e, KAtomicData::m_uKalpha1_width/1000., 0.3, KAtomicData::m_uKalpha1_energy) + 
                     p[1]*czosnyka_voigt<double>(e, KAtomicData::m_uKalpha2_width/1000., 0.3, KAtomicData::m_uKalpha2_energy) + 
                     p[2]*czosnyka_voigt<double>(e, KAtomicData::m_uKalpha3_width/1000., 0.3, KAtomicData::m_uKalpha3_energy) + 
@@ -262,18 +208,6 @@ private:
   static T pu_xray_impl(const T& E,
                         const T* const p)
   {
-    //using ceres::exp;
-    //const T puPks =  p[10]*exp( -(E - T(KAtomicData::m_puKalpha1_energy))*(E - T(KAtomicData::m_puKalpha1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[11]*exp( -(E - T(KAtomicData::m_puKalpha2_energy))*(E - T(KAtomicData::m_puKalpha2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[12]*exp( -(E - T(KAtomicData::m_puKalpha3_energy))*(E - T(KAtomicData::m_puKalpha3_energy))/(T(2.*0.315*0.315))) +
-    //                 p[13]*exp( -(E - T(KAtomicData::m_puKbeta1_energy))*( E - T(KAtomicData::m_puKbeta1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[14]*exp( -(E - T(KAtomicData::m_puKbeta2_energy))*( E - T(KAtomicData::m_puKbeta2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[15]*exp( -(E - T(KAtomicData::m_puKbeta3_energy))*( E - T(KAtomicData::m_puKbeta3_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[16]*exp( -(E - T(KAtomicData::m_puKbeta4_energy))*( E - T(KAtomicData::m_puKbeta4_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[17]*exp( -(E - T(KAtomicData::m_puKbeta5_energy))*( E - T(KAtomicData::m_puKbeta5_energy))/(T(2.*0.315*0.315))) +
-    //                 p[18]*exp( -(E - T(KAtomicData::m_puKO23_energy))*(   E - T(KAtomicData::m_puKO23_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[19]*exp( -(E - T(KAtomicData::m_puKP23_energy))*(   E - T(KAtomicData::m_puKP23_energy))/(T(2.*0.315*0.315)));
-
     const double e = scalar_value(E);
     const T puPks =  p[10]*czosnyka_voigt<double>(e, KAtomicData::m_puKalpha1_width/1000., 0.3, KAtomicData::m_puKalpha1_energy) + 
                      p[11]*czosnyka_voigt<double>(e, KAtomicData::m_puKalpha2_width/1000., 0.3, KAtomicData::m_puKalpha2_energy) + 
@@ -296,18 +230,6 @@ private:
   static T np_xray_impl(const T& E,
                         const T* const p)
   {
-    //using ceres::exp;
-    //const T npPks =  p[20]*exp( -(E - T(KAtomicData::m_npKalpha1_energy))*(E - T(KAtomicData::m_npKalpha1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[21]*exp( -(E - T(KAtomicData::m_npKalpha2_energy))*(E - T(KAtomicData::m_npKalpha2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[22]*exp( -(E - T(KAtomicData::m_npKalpha3_energy))*(E - T(KAtomicData::m_npKalpha3_energy))/(T(2.*0.315*0.315))) +
-    //                 p[23]*exp( -(E - T(KAtomicData::m_npKbeta1_energy))*( E - T(KAtomicData::m_npKbeta1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[24]*exp( -(E - T(KAtomicData::m_npKbeta2_energy))*( E - T(KAtomicData::m_npKbeta2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[25]*exp( -(E - T(KAtomicData::m_npKbeta3_energy))*( E - T(KAtomicData::m_npKbeta3_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[26]*exp( -(E - T(KAtomicData::m_npKbeta4_energy))*( E - T(KAtomicData::m_npKbeta4_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[27]*exp( -(E - T(KAtomicData::m_npKbeta5_energy))*( E - T(KAtomicData::m_npKbeta5_energy))/(T(2.*0.315*0.315))) +
-    //                 p[28]*exp( -(E - T(KAtomicData::m_npKO23_energy))*(   E - T(KAtomicData::m_npKO23_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[29]*exp( -(E - T(KAtomicData::m_npKP23_energy))*(   E - T(KAtomicData::m_npKP23_energy))/(T(2.*0.315*0.315)));
-
     const double e = scalar_value(E);
     const T npPks =  p[20]*czosnyka_voigt<double>(e, KAtomicData::m_npKalpha1_width/1000., 0.3, KAtomicData::m_npKalpha1_energy) + 
                      p[21]*czosnyka_voigt<double>(e, KAtomicData::m_npKalpha2_width/1000., 0.3, KAtomicData::m_npKalpha2_energy) + 
@@ -329,18 +251,6 @@ private:
   static T am_xray_impl(const T& E,
                         const T* const p)
   {
-    //using ceres::exp;
-    //const T amPks =  p[30]*exp( -(E - T(KAtomicData::m_amKalpha1_energy))*(E - T(KAtomicData::m_amKalpha1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[31]*exp( -(E - T(KAtomicData::m_amKalpha2_energy))*(E - T(KAtomicData::m_amKalpha2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[32]*exp( -(E - T(KAtomicData::m_amKalpha3_energy))*(E - T(KAtomicData::m_amKalpha3_energy))/(T(2.*0.315*0.315))) +
-    //                 p[33]*exp( -(E - T(KAtomicData::m_amKbeta1_energy))*( E - T(KAtomicData::m_amKbeta1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[34]*exp( -(E - T(KAtomicData::m_amKbeta2_energy))*( E - T(KAtomicData::m_amKbeta2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[35]*exp( -(E - T(KAtomicData::m_amKbeta3_energy))*( E - T(KAtomicData::m_amKbeta3_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[36]*exp( -(E - T(KAtomicData::m_amKbeta4_energy))*( E - T(KAtomicData::m_amKbeta4_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[37]*exp( -(E - T(KAtomicData::m_amKbeta5_energy))*( E - T(KAtomicData::m_amKbeta5_energy))/(T(2.*0.315*0.315))) +
-    //                 p[38]*exp( -(E - T(KAtomicData::m_amKO23_energy))*(   E - T(KAtomicData::m_amKO23_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[39]*exp( -(E - T(KAtomicData::m_amKP23_energy))*(   E - T(KAtomicData::m_amKP23_energy))/(T(2.*0.315*0.315)));
-
     const double e = scalar_value(E);
     const T amPks =  p[30]*czosnyka_voigt<double>(e, KAtomicData::m_amKalpha1_width/1000., 0.3, KAtomicData::m_amKalpha1_energy) + 
                      p[31]*czosnyka_voigt<double>(e, KAtomicData::m_amKalpha2_width/1000., 0.3, KAtomicData::m_amKalpha2_energy) + 
@@ -362,18 +272,6 @@ private:
   static T cm_xray_impl(const T& E,
                         const T* const p)
   {
-    //using ceres::exp;
-    //const T cmPks =  p[40]*exp( -(E - T(KAtomicData::m_cmKalpha1_energy))*(E - T(KAtomicData::m_cmKalpha1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[41]*exp( -(E - T(KAtomicData::m_cmKalpha2_energy))*(E - T(KAtomicData::m_cmKalpha2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[42]*exp( -(E - T(KAtomicData::m_cmKalpha3_energy))*(E - T(KAtomicData::m_cmKalpha3_energy))/(T(2.*0.315*0.315))) +
-    //                 p[43]*exp( -(E - T(KAtomicData::m_cmKbeta1_energy))*( E - T(KAtomicData::m_cmKbeta1_energy))/(T(2.*0.315*0.315))) +
-    //                 p[44]*exp( -(E - T(KAtomicData::m_cmKbeta2_energy))*( E - T(KAtomicData::m_cmKbeta2_energy))/(T(2.*0.315*0.315))) +
-    //                 p[45]*exp( -(E - T(KAtomicData::m_cmKbeta3_energy))*( E - T(KAtomicData::m_cmKbeta3_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[46]*exp( -(E - T(KAtomicData::m_cmKbeta4_energy))*( E - T(KAtomicData::m_cmKbeta4_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[47]*exp( -(E - T(KAtomicData::m_cmKbeta5_energy))*( E - T(KAtomicData::m_cmKbeta5_energy))/(T(2.*0.315*0.315))) +
-    //                 p[48]*exp( -(E - T(KAtomicData::m_cmKO23_energy))*(   E - T(KAtomicData::m_cmKO23_energy))/(T(2.*0.315*0.315))) + 
-    //                 p[49]*exp( -(E - T(KAtomicData::m_cmKP23_energy))*(   E - T(KAtomicData::m_cmKP23_energy))/(T(2.*0.315*0.315)));
-
     const double e = scalar_value(E);
     const T cmPks =  p[40]*czosnyka_voigt<double>(e, KAtomicData::m_cmKalpha1_width/1000., 0.3, KAtomicData::m_cmKalpha1_energy) + 
                      p[41]*czosnyka_voigt<double>(e, KAtomicData::m_cmKalpha2_width/1000., 0.3, KAtomicData::m_cmKalpha2_energy) + 
@@ -389,10 +287,10 @@ private:
   }
 
   // -----------------------------------------------------------------------
-  //  Empirical Bremm continuum McElroy Eqn 16 App A
+  //  Empirical Bremmstrahlung continuum McElroy Eqn 16 App A
   // -----------------------------------------------------------------------
   template <typename T>
-  static T bremm_cont_impl(const T& E,
+  static T mcelroy_bremm_cont_impl(const T& E,
                            const T* const p)
   {
     const parameter_data::KParameterData& constants = 
@@ -410,39 +308,24 @@ private:
     const double b13 = constants.m_backScattb13;
     const double b14 = constants.m_backScattb14;
 
+    const double b1 = 85.283;
+    const double b2 = b1 + 2.39;
+
     using ceres::cosh;
     using ceres::pow;
     const double e = scalar_value(E);
     const double shape =  (
-                              b4  * safe_sech((e - 85.283) / b3) +
-                              b5  * safe_sech((e - 85.283 - 2.390) / b3) +
-                              b7  * safe_sech(pow(e - 85.283, 2) / b6) +
-                              b8  * safe_sech(pow(e - 85.283 - 2.390, 2) / b6) +
-                              b10 * safe_sech(pow(e - 85.283, 3) / b9) +
-                              b11 * safe_sech(pow(e - 85.283 - 2.390, 3) / b9) +
-                              b13 * safe_sech(pow(e - 85.283, 4) / b12) +
-                              b14 * safe_sech(pow(e - 85.283 - 2.390, 4) / b12)
+                              b4  * safe_sech((e - b1) / b3) +
+                              b5  * safe_sech((e - b2) / b3) +
+                              b7  * safe_sech(pow(e - b1, 2) / b6) +
+                              b8  * safe_sech(pow(e - b2, 2) / b6) +
+                              b10 * safe_sech(pow(e - b1, 3) / b9) +
+                              b11 * safe_sech(pow(e - b2, 3) / b9) +
+                              b13 * safe_sech(pow(e - b1, 4) / b12) +
+                              b14 * safe_sech(pow(e - b2, 4) / b12)
                             );
     return p[50] * shape;
   }
-
-
-  // -----------------------------------------------------------------------
-  //  Double exponential continuum
-  // -----------------------------------------------------------------------
-  template <typename T>
-  static T double_exp_cont_impl(const T& E,
-                                const T* const p)
-  { 
-    using ceres::exp;
-    const double refE = 85.0;
-
-    const T dblExpCont = p[50]*exp( -p[51]*(E - T(refE))) + 
-                         p[52]*exp( -p[53]*(E - T(refE))) +
-                         p[54];
-    return dblExpCont;
-  }
-
 
   template <typename T>
   static T safe_sech(const T& x)
@@ -488,68 +371,6 @@ private:
 //  }
 
   // -----------------------------------------------------------------------
-  //  Fast Gauss-Hermite convolution of full model
-  // -----------------------------------------------------------------------
-  template <typename T>
-  static T convolve_with_gaussian(const T& E,
-                                  const T* const p)
-  {
-    const parameter_data::KParameterData& constants =
-        KFileManager::getInstance().m_workingParameterSet;
-    const double A1 = constants.m_XRFA1;
-    const double A2 = constants.m_XRFA2;
-    const double A3 = constants.m_XRFA3;
-    double fwhm = KFWHMCalibration::calc_fwhm(scalar_value(E), A1, A2,A3);
-    const double sigma = fwhm / (2.0 * std::sqrt(2.0 * std::log(2.0)));
-
-    if (sigma <= 1.0e-9)
-    {
-      if (!is_physically_valid_energy(E))
-      {
-        return T(0.0);
-      }
-      return bare_model_impl<T>(E, p) * bare_attenuation_impl<T>(E, p) +
-             cd_peak_impl<T>(E, p, T(88.03)) + u_xray_impl<T>(E, p);
-    }
-
-    constexpr double sqrt2 = 1.4142135623730950488;
-    constexpr double invSqrtPi = 0.56418958354775628695;
-
-    T sum = T(0.0);
-    T weight_sum = T(0.0);
-
-    for (int i = 0; i < GaussHermiteXRF::N; ++i)
-    {
-      const T shiftedE = E + T(sqrt2 * sigma) * T(GaussHermiteXRF::nodes[i]);
-      const T shiftedCdCentroid = 88.03 + T(sqrt2 * sigma) * T(GaussHermiteXRF::nodes[i]);
-
-      if (!is_physically_valid_energy(shiftedE))
-      {
-        continue;
-      }
-
-      const T fullAtShiftedE =
-                                bare_model_impl<T>(shiftedE, p)       *
-                                bare_attenuation_impl<T>(shiftedE, p) +
-                                cd_peak_impl<T>(shiftedE, p, shiftedCdCentroid) + 
-                                u_xray_impl<T>(shiftedE, p);
-
-      const T wi = T(GaussHermiteXRF::weights[i]);
-      sum += wi * fullAtShiftedE;
-      weight_sum += wi;
-    }
-
-    if (scalar_value(weight_sum) <= 1.0e-18)
-    {
-      return T(0.0);
-    }
-
-    // Renormalize by surviving weights to keep the effective kernel normalized
-    // when nodes are dropped at the physical boundaries.
-    return T(invSqrtPi) * sum / (T(invSqrtPi) * weight_sum);
-  }
-
-  // -----------------------------------------------------------------------
   //  Public-facing full forward model
   // -----------------------------------------------------------------------
   template <typename T>
@@ -576,7 +397,7 @@ private:
             np_xray_impl<T>(E, p) + 
             am_xray_impl<T>(E, p) + 
             cm_xray_impl<T>(E, p) + 
-            bremm_cont_impl<T>(E, p);
+            mcelroy_bremm_cont_impl<T>(E, p);
   }
 
 
@@ -589,38 +410,41 @@ private:
                           const T& a_sigma,
                           const T& a_mu)
   {
-    //default czosnyka parameters
-    const T ka1 =  T(0.);
-    const T la1 =  T(0.);
-    const T ma1 =  T(1.32272);
-    const T na1 =  T(0.081905);
-    const T ka2 =  T(1.09148);
-    const T la2 =  T(0.090227);
-    const T ma2 =  T(1.29081);
-    const T na2 =  T(0.0093116);
-    const T ka3 =  T(2.30556);
-    const T la3 =  T(0.0035776);
-    const T ma3 =  T(1.17417);
-    const T na3 = -T(0.0116099);
 
     //non-indexed common parameters
     const T a = a_lambda/(T(2.0) * a_sigma);
     const T v = (a_energy - a_mu)/a_sigma;
+    const T vsq = v*v;
 
     const T voigt =  (T(2.0) * a_lambda)/(a * a_sigma) *
         ( 
-           ( (ka1*la1 + na1*(a + ma1))*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(2.0) * ka1 * la1 * v * v)/
-           ( (ka1*ka1 + (a + ma1)*(a + ma1) + v*v)*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(4.0)*ka1*ka1*v*v ) +  
+           ( (ka1*la1 + na1*(a + ma1))*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(2.0)*ka1*la1*vsq)/
+           ( (ka1*ka1 + (a + ma1)*(a + ma1) + vsq)*(ka1*ka1 + (a + ma1)*(a + ma1) + vsq) - T(4.0)*ka1*ka1*vsq ) +  
 
-           ( (ka2*la2 + na2*(a + ma2))*(ka2*ka2 + (a + ma2)*(a + ma2) + v*v) - T(2.0) * ka2 * la2 * v * v)/
-           ( (ka2*ka2 + (a + ma2)*(a + ma2) + v*v)*(ka2*ka2 + (a + ma2)*(a + ma2) + v*v) - T(4.0)*ka2*ka2*v*v ) + 
+           ( (ka2*la2 + na2*(a + ma2))*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(2.0) * ka2 * la2 * v * v)/
+           ( (ka2*ka2 + (a + ma2)*(a + ma2) + vsq)*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(4.0)*ka2*ka2*vsq ) + 
 
-           ( (ka3*la3 + na3*(a + ma3))*(ka3*ka3 + (a + ma3)*(a + ma3) + v*v) - T(2.0) * ka3 * la3 * v * v)/
-           ( (ka3*ka3 + (a + ma3)*(a + ma3) + v*v)*(ka3*ka3 + (a + ma3)*(a + ma3) + v*v) - T(4.0)*ka3*ka3*v*v )
+           ( (ka3*la3 + na3*(a + ma3))*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(2.0) * ka3 * la3 * v * v)/
+           ( (ka3*ka3 + (a + ma3)*(a + ma3) + vsq)*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(4.0)*ka3*ka3*vsq )
         );
 
     return voigt;
   }
+
+  //default czosnyka parameters
+  static constexpr double ka1 =  0.;
+  static constexpr double la1 =  0.;
+  static constexpr double ma1 =  1.32272;
+  static constexpr double na1 =  0.081905;
+  static constexpr double ka2 =  1.09148;
+  static constexpr double la2 =  0.090227;
+  static constexpr double ma2 =  1.29081;
+  static constexpr double na2 =  0.0093116;
+  static constexpr double ka3 =  2.30556;
+  static constexpr double la3 =  0.0035776;
+  static constexpr double ma3 =  1.17417;
+  static constexpr double na3 = -0.0116099;
+
 
   const double x_;  //x values (Energies in keV)
   const double y_;  //y-values (Bin counts)
@@ -630,25 +454,4 @@ private:
 
 #endif
 
-
-/*
-first 20 nodes
-      -5.387480890011232862, -4.603682449550744273, -3.944764040115625210,
-      -3.347854567383216124, -2.788806058428130830, -2.254974002089275523,
-      -1.738537712116586208, -1.234076215395323007, -0.737473728545394306,
-      -0.245340708300901262,  0.245340708300901262,  0.737473728545394306,
-       1.234076215395323007,  1.738537712116586208,  2.254974002089275523,
-       2.788806058428130830,  3.347854567383216124,  3.944764040115625210,
-       4.603682449550744273,  5.387480890011232862
-*/
-/*
-first 20 weights
-      2.229393645534151292e-13, 4.399340992273180554e-10, 1.086069370769281694e-07,
-      7.802556478532063694e-06, 0.000228338636016353967, 0.003243773342237814368,
-      0.02481052088746389117,  0.1090172060200233220,   0.286675505362834131,
-      0.462243669600610089,    0.462243669600610089,    0.286675505362834131,
-      0.1090172060200233220,   0.02481052088746389117,  0.003243773342237814368,
-      0.000228338636016353967, 7.802556478532063694e-06, 1.086069370769281694e-07,
-      4.399340992273180554e-10, 2.229393645534151292e-13
-*/
 
