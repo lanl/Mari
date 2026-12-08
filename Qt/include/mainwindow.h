@@ -512,6 +512,18 @@ private:
   QWidget* layout_results_summary_tab();
 
   /**
+   * Setup the GUI for the FWHM calibration results tab in the main tab widget.
+   * Sends layout back to MainWindow().
+   **/
+  QWidget* layout_fwhm_cal_results_tab();
+
+  /**
+   * Setup the GUI for the relative efficiency results tab in the main tab widget.
+   * Sends layout back to MainWindow().
+   **/
+  QWidget* layout_rel_eff_results_tab();
+
+  /**
    * Setup the GUI for the Compare tab in the main tab widget.
    * Sends layout back to MainWindow().
    **/
@@ -807,6 +819,22 @@ private:
   
   //XRF Results Ceres page
   CeresDiagnosticsWidget* m_ceresXRFDiagnostics;
+
+  //FWHM Cal Results Page
+  QCustomPlot* m_fwhmROI1ResultsPlot;
+  QCustomPlot* m_fwhmROI1ResidualsPlot;
+  QCustomPlot* m_fwhmROI2ResultsPlot;
+  QCustomPlot* m_fwhmROI2ResidualsPlot;
+  QCustomPlot* m_fwhmROI3ResultsPlot;
+  QCustomPlot* m_fwhmROI3ResidualsPlot;
+  QCustomPlot* m_fwhmROI4ResultsPlot;
+  QCustomPlot* m_fwhmROI4ResidualsPlot;
+  QCustomPlot* m_fwhmPlotResultsPlot;
+  QCustomPlot* m_fwhmPlotResidualsPlot;
+
+  //Relative Efficiency Results Page
+  QCustomPlot* m_relEffResultsPlot;
+  QCustomPlot* m_relEffResidualsPlot;
 
   QTextEdit* m_summaryTextEdit;//get rid of?
   

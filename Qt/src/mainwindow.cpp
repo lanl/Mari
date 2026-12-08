@@ -1097,6 +1097,8 @@ QWidget* MainWindow::layout_results_tab()
   resultsTabWidget->addTab(layout_results_summary_tab(), "Results Summary");
   resultsTabWidget->addTab(layout_KED_results_tab(), "KED Analysis");
   resultsTabWidget->addTab(layout_XRF_results_tab(), "XRF Analysis");
+  resultsTabWidget->addTab(layout_fwhm_cal_results_tab(), "FWHM Cal.");
+  resultsTabWidget->addTab(layout_rel_eff_results_tab(), "Rel. Eff.");
   resultsPageVLayout->addWidget(resultsTabWidget);
   return resultsPage;
 }
@@ -1943,6 +1945,147 @@ QWidget* MainWindow::layout_XRF_results_ceres_tab()
 
   return XRFResultsCeresPage;
 }
+
+QWidget* MainWindow::layout_fwhm_cal_results_tab()
+{
+  QWidget* fwhmCalResultsPage = new QWidget();
+
+  //Vertical layout will hold all the horizontal layouts
+  QVBoxLayout* fwhmCalVLayout = new QVBoxLayout(fwhmCalResultsPage);
+
+  //Horizontal layout for ROI plots 1&2
+  QHBoxLayout* fwhmROI12PlotHLayout = new QHBoxLayout();
+  m_fwhmROI1ResultsPlot = new QCustomPlot(this);
+  QFont labelFontX = m_fwhmROI1ResultsPlot->xAxis->labelFont();
+  labelFontX.setPointSize(11);
+  QFont labelFontY = m_fwhmROI1ResultsPlot->yAxis->labelFont();
+  labelFontY.setPointSize(11);
+  m_fwhmROI1ResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI1ResultsPlot->xAxis->setTickLabels(false);
+  m_fwhmROI1ResultsPlot->xAxis->setLabel("");
+  m_fwhmROI1ResultsPlot->yAxis->setLabel("Counts");
+  m_fwhmROI1ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  m_fwhmROI2ResultsPlot = new QCustomPlot(this);
+  m_fwhmROI2ResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI2ResultsPlot->xAxis->setTickLabels(false);
+  m_fwhmROI2ResultsPlot->xAxis->setLabel("");
+  m_fwhmROI2ResultsPlot->yAxis->setLabel("Counts");
+  m_fwhmROI2ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI12PlotHLayout->addWidget(m_fwhmROI1ResultsPlot);
+  fwhmROI12PlotHLayout->addWidget(m_fwhmROI2ResultsPlot);
+  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Horizontal layout for ROI residuals plots 1&2
+  QHBoxLayout* fwhmROI12ResidualsHLayout = new QHBoxLayout();
+  m_fwhmROI1ResidualsPlot = new QCustomPlot(this);
+  m_fwhmROI1ResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_fwhmROI1ResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI1ResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_fwhmROI1ResidualsPlot->yAxis->setLabel("Residual");
+  m_fwhmROI1ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  m_fwhmROI2ResidualsPlot = new QCustomPlot(this);
+  m_fwhmROI2ResidualsPlot = new QCustomPlot(this);
+  m_fwhmROI2ResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_fwhmROI2ResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI2ResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_fwhmROI2ResidualsPlot->yAxis->setLabel("Residual");
+  m_fwhmROI2ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmROI12ResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI12ResidualsHLayout->addWidget(m_fwhmROI1ResidualsPlot);
+  fwhmROI12ResidualsHLayout->addWidget(m_fwhmROI2ResidualsPlot);
+  fwhmROI12ResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Horizontal layout for ROI plots 3&4
+  QHBoxLayout* fwhmROI34PlotHLayout = new QHBoxLayout();
+  m_fwhmROI3ResultsPlot = new QCustomPlot(this);
+  m_fwhmROI3ResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI3ResultsPlot->xAxis->setTickLabels(false);
+  m_fwhmROI3ResultsPlot->xAxis->setLabel("");
+  m_fwhmROI3ResultsPlot->yAxis->setLabel("Counts");
+  m_fwhmROI3ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  m_fwhmROI4ResultsPlot = new QCustomPlot(this);
+  m_fwhmROI4ResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI4ResultsPlot->xAxis->setTickLabels(false);
+  m_fwhmROI4ResultsPlot->xAxis->setLabel("");
+  m_fwhmROI4ResultsPlot->yAxis->setLabel("Counts");
+  m_fwhmROI4ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmROI34PlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI34PlotHLayout->addWidget(m_fwhmROI3ResultsPlot);
+  fwhmROI34PlotHLayout->addWidget(m_fwhmROI4ResultsPlot);
+  fwhmROI34PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Horizontal layout for ROI residuals plots 3&4
+  QHBoxLayout* fwhmROI34ResidualsHLayout = new QHBoxLayout();
+  m_fwhmROI3ResidualsPlot = new QCustomPlot(this);
+  m_fwhmROI3ResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_fwhmROI3ResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI3ResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_fwhmROI3ResidualsPlot->yAxis->setLabel("Residual");
+  m_fwhmROI3ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  m_fwhmROI4ResidualsPlot = new QCustomPlot(this);
+  m_fwhmROI4ResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_fwhmROI4ResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmROI4ResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_fwhmROI4ResidualsPlot->yAxis->setLabel("Residual");
+  m_fwhmROI4ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmROI34ResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI34ResidualsHLayout->addWidget(m_fwhmROI3ResidualsPlot);
+  fwhmROI34ResidualsHLayout->addWidget(m_fwhmROI4ResidualsPlot);
+  fwhmROI34ResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Horizontal layout for final FWHM plot
+  QHBoxLayout* fwhmCalPlotHLayout = new QHBoxLayout();
+  m_fwhmPlotResultsPlot = new QCustomPlot(this);
+  m_fwhmPlotResultsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmPlotResultsPlot->xAxis->setTickLabels(false);
+  m_fwhmPlotResultsPlot->xAxis->setLabel("");
+  m_fwhmPlotResultsPlot->yAxis->setLabel("Counts");
+  m_fwhmPlotResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmCalPlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmCalPlotHLayout->addWidget(m_fwhmPlotResultsPlot);
+  fwhmCalPlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Horizontal layout for ROI residuals plots 3&4
+  QHBoxLayout* fwhmCalResidualsHLayout = new QHBoxLayout();
+  m_fwhmPlotResidualsPlot = new QCustomPlot(this);
+  m_fwhmPlotResidualsPlot->xAxis->setLabelFont(labelFontX);
+  m_fwhmPlotResidualsPlot->yAxis->setLabelFont(labelFontY);
+  m_fwhmPlotResidualsPlot->xAxis->setLabel("Energy (keV)");
+  m_fwhmPlotResidualsPlot->yAxis->setLabel("Residual");
+  m_fwhmPlotResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  //
+  fwhmCalResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmCalResidualsHLayout->addWidget(m_fwhmPlotResidualsPlot);
+  fwhmCalResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+
+  //Add the H layouts to the V layout
+  fwhmCalVLayout->addLayout(fwhmROI12PlotHLayout, 3);
+  fwhmCalVLayout->addLayout(fwhmROI12ResidualsHLayout, 1);
+  fwhmCalVLayout->addLayout(fwhmROI34PlotHLayout, 3);
+  fwhmCalVLayout->addLayout(fwhmROI34ResidualsHLayout, 1);
+  fwhmCalVLayout->addLayout(fwhmCalPlotHLayout, 3);
+  fwhmCalVLayout->addLayout(fwhmCalResidualsHLayout, 1);
+
+  return fwhmCalResultsPage;
+}
+
+QWidget* MainWindow::layout_rel_eff_results_tab()
+{
+  QWidget* relEffResultsPage = new QWidget();
+
+  return relEffResultsPage;
+}
+
 
 QWidget* MainWindow::layout_compare_tab()
 {
