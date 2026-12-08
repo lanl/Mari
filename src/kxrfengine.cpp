@@ -19,6 +19,11 @@ void KXRFEngine::receive(int a_message)
 {
 }
 
+bool KXRFEngine::XRF_fwhm_cal()
+{
+
+  return true;
+}
 
 bool KXRFEngine::fitting_analysis()
 {
@@ -26,6 +31,8 @@ bool KXRFEngine::fitting_analysis()
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
   const parameter_data::KParameterData& constants = KFileManager::getInstance().m_workingParameterSet;
 
+  KWidthModel widthModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_widthPoints);
+  
   if (energies.size() != counts.size() || energies.empty())
   {
     std::cerr << "XRF fit failed: invalid spectrum data.\n";
@@ -56,8 +63,6 @@ bool KXRFEngine::fitting_analysis()
     std::cerr << "XRF fit failed: too few channels in the fit ROI.\n";
     return false;
   }
-
-
 
   params[50] = 2;
   //params[50] = 200000; //A1

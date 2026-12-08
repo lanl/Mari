@@ -148,6 +148,7 @@ void KAnalysisWorker::do_analysis()
   if(m_doXRF == true)
   {
     bool XRFAnaSuccess = false;
+    bool XRFFWHMCalSuccess = false;
     KXRFEngine xrfEngine;
 
     //Receive the XRF results from the XRF Engine
@@ -155,6 +156,15 @@ void KAnalysisWorker::do_analysis()
             this, &KAnalysisWorker::receive_XRF_results);
 
     emit update_status("Doing XRF Spectral Fitting");
+
+    //do internal fwhm calibration
+    bool doFWHMCal = true; //FRY: change later to come from gui or something
+    if(doFWHMCal)
+    {
+      XRFFWHMCalSuccess = xrfEngine.XRF_fwhm_cal();
+    }
+
+    //do the full XRF analysis
     XRFAnaSuccess = xrfEngine.fitting_analysis();
 
     if(XRFAnaSuccess)

@@ -69,6 +69,50 @@ public:
     return true;
   }
 
+  // -----------------------------------------------------------------------
+  //  Czosnyka approximation to Voigt. 
+  // -----------------------------------------------------------------------
+  template <typename T>
+  static T czosnyka_voigt(const T& a_energy, 
+                          const T& a_lambda, 
+                          const T& a_sigma,
+                          const T& a_mu)
+  {
+
+    //non-indexed common parameters
+    const T a = a_lambda/(T(2.0) * a_sigma);
+    const T v = (a_energy - a_mu)/a_sigma;
+    const T vsq = v*v;
+
+    const T voigt =  (T(2.0) * a_lambda)/(a * a_sigma) *
+        ( 
+           ( (ka1*la1 + na1*(a + ma1))*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(2.0)*ka1*la1*vsq)/
+           ( (ka1*ka1 + (a + ma1)*(a + ma1) + vsq)*(ka1*ka1 + (a + ma1)*(a + ma1) + vsq) - T(4.0)*ka1*ka1*vsq ) +  
+
+           ( (ka2*la2 + na2*(a + ma2))*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(2.0) * ka2 * la2 * v * v)/
+           ( (ka2*ka2 + (a + ma2)*(a + ma2) + vsq)*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(4.0)*ka2*ka2*vsq ) + 
+
+           ( (ka3*la3 + na3*(a + ma3))*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(2.0) * ka3 * la3 * v * v)/
+           ( (ka3*ka3 + (a + ma3)*(a + ma3) + vsq)*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(4.0)*ka3*ka3*vsq )
+        );
+
+    return voigt;
+  }
+
+  //default czosnyka parameters
+  static constexpr double ka1 =  0.;
+  static constexpr double la1 =  0.;
+  static constexpr double ma1 =  1.32272;
+  static constexpr double na1 =  0.081905;
+  static constexpr double ka2 =  1.09148;
+  static constexpr double la2 =  0.090227;
+  static constexpr double ma2 =  1.29081;
+  static constexpr double na2 =  0.0093116;
+  static constexpr double ka3 =  2.30556;
+  static constexpr double la3 =  0.0035776;
+  static constexpr double ma3 =  1.17417;
+  static constexpr double na3 = -0.0116099;
+  
 private:
   // -----------------------------------------------------------------------
   //  Tunable controls
@@ -400,50 +444,6 @@ private:
             mcelroy_bremm_cont_impl<T>(E, p);
   }
 
-
-  // -----------------------------------------------------------------------
-  //  Czosnyka approximation to Voigt. 
-  // -----------------------------------------------------------------------
-  template <typename T>
-  static T czosnyka_voigt(const T& a_energy, 
-                          const T& a_lambda, 
-                          const T& a_sigma,
-                          const T& a_mu)
-  {
-
-    //non-indexed common parameters
-    const T a = a_lambda/(T(2.0) * a_sigma);
-    const T v = (a_energy - a_mu)/a_sigma;
-    const T vsq = v*v;
-
-    const T voigt =  (T(2.0) * a_lambda)/(a * a_sigma) *
-        ( 
-           ( (ka1*la1 + na1*(a + ma1))*(ka1*ka1 + (a + ma1)*(a + ma1) + v*v) - T(2.0)*ka1*la1*vsq)/
-           ( (ka1*ka1 + (a + ma1)*(a + ma1) + vsq)*(ka1*ka1 + (a + ma1)*(a + ma1) + vsq) - T(4.0)*ka1*ka1*vsq ) +  
-
-           ( (ka2*la2 + na2*(a + ma2))*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(2.0) * ka2 * la2 * v * v)/
-           ( (ka2*ka2 + (a + ma2)*(a + ma2) + vsq)*(ka2*ka2 + (a + ma2)*(a + ma2) + vsq) - T(4.0)*ka2*ka2*vsq ) + 
-
-           ( (ka3*la3 + na3*(a + ma3))*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(2.0) * ka3 * la3 * v * v)/
-           ( (ka3*ka3 + (a + ma3)*(a + ma3) + vsq)*(ka3*ka3 + (a + ma3)*(a + ma3) + vsq) - T(4.0)*ka3*ka3*vsq )
-        );
-
-    return voigt;
-  }
-
-  //default czosnyka parameters
-  static constexpr double ka1 =  0.;
-  static constexpr double la1 =  0.;
-  static constexpr double ma1 =  1.32272;
-  static constexpr double na1 =  0.081905;
-  static constexpr double ka2 =  1.09148;
-  static constexpr double la2 =  0.090227;
-  static constexpr double ma2 =  1.29081;
-  static constexpr double na2 =  0.0093116;
-  static constexpr double ka3 =  2.30556;
-  static constexpr double la3 =  0.0035776;
-  static constexpr double ma3 =  1.17417;
-  static constexpr double na3 = -0.0116099;
 
 
   const double x_;  //x values (Energies in keV)

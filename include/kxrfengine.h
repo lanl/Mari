@@ -44,6 +44,11 @@ public:
   virtual void receive(int a_message) override;
 
   /**
+   * Does the XRF FWHM internal calibration
+   **/
+  bool XRF_fwhm_cal();
+
+  /**
    * Does the XRF fitting analysis
    **/
   bool fitting_analysis();
@@ -108,6 +113,7 @@ private:
 
   KXRFResults   m_XRFResults;
 
+  std::vector<KLineFitResult> m_widthPoints;
 
 signals:
   void send_Ceres_results(const KCeresResults& a_results);
