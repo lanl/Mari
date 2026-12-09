@@ -81,10 +81,15 @@ signals:
    **/
   void send_KED_results(const KKEDResults& a_KEDResults);
 
-    /**
+  /**
    * Send the XRF analysis results to the ResultsManager
    **/
   void send_XRF_results(const KXRFResults& a_XRFResults);
+
+  /**
+   * Send the FWHM cal results to the ResultsManager
+   **/
+  void send_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults);
 
   /**
    * Send the final analysis results to the ResultsManager
@@ -100,16 +105,6 @@ public slots:
    void do_analysis();
 
   /**
-   * Receive the KED Ceres Solver analysis results
-   **/
-  //void receive_KED_Ceres_results(const KCeresResults& a_ceresResults);
-
-  /**
-   * Receive the XRF Ceres Solver analysis results
-   **/
-  //void receive_XRF_Ceres_results(const KCeresResults& a_ceresResults);
-
-  /**
    * Receive the KED analysis results from KKEDEngine
    **/
   void receive_KED_results(const KKEDResults& a_kedResults);
@@ -119,13 +114,16 @@ public slots:
    **/
   void receive_XRF_results(const KXRFResults& a_xrfResults);
 
+  /**
+   * Receive the FWHM cal results from KXRFEngine
+   **/
+  void receive_FWHM_cal_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
+
 private:
   //use optionals since we can run the two analyses separately 
   std::optional<KKEDResults> m_KEDResults;
   std::optional<KXRFResults> m_XRFResults;
-  //we will always have a Ceres results and a final results
-  //KCeresResults   m_KEDCeresResults;
-  //KCeresResults   m_XRFCeresResults;
+  std::optional<std::vector<KLineFitResult>> m_FWHMCalResults;
   KResultsSummary m_resultsSummary;
 
   /**

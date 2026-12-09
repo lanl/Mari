@@ -105,19 +105,20 @@ private:
   ElementStatus m_elementStatus;
 
   /**
-   * Total number of free paramters in the xrf source term model
+   * Total number of free paramters in the XRF source term model
    **/
   static constexpr int m_numParams = 51;
 
   int a_message;
 
-  KXRFResults   m_XRFResults;
-
-  std::vector<KLineFitResult> m_widthPoints;
+  KXRFResults m_XRFResults;
+  KWidthModel m_FWHMModel;
+  std::vector<KLineFitResult> m_FWHMCalResults;
 
 signals:
   void send_Ceres_results(const KCeresResults& a_results);
   void send_XRF_results(const KXRFResults& a_results);
+  void send_FWHM_cal_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
   void fit_summary(const QString& a_briefReport);
 };
 

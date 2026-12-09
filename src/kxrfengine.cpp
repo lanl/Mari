@@ -21,6 +21,11 @@ void KXRFEngine::receive(int a_message)
 
 bool KXRFEngine::XRF_fwhm_cal()
 {
+  const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
+  const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
+
+  m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_FWHMCalResults);
+  emit send_FWHM_cal_results(m_FWHMCalResults);
 
   return true;
 }
@@ -30,8 +35,6 @@ bool KXRFEngine::fitting_analysis()
   const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
   const parameter_data::KParameterData& constants = KFileManager::getInstance().m_workingParameterSet;
-
-  KWidthModel widthModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_widthPoints);
   
   if (energies.size() != counts.size() || energies.empty())
   {

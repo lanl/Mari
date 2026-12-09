@@ -84,6 +84,7 @@ MainWindow::MainWindow(QWidget *parent)
   connect(&KFileManager::getInstance(), &KFileManager::errorMessage, this, &MainWindow::print_error_message);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_results, this, &MainWindow::print_KED_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_results, this, &MainWindow::print_XRF_results);
+  connect(&KResultsManager::getInstance(), &KResultsManager::send_FWHM_calibration_results, this, &MainWindow::print_FWHM_cal_results);
   //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
   //connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_calibration_results, this, &MainWindow::display_XRF_cal_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_results_summary, this, &MainWindow::print_results_summary);
@@ -94,7 +95,7 @@ MainWindow::MainWindow(QWidget *parent)
   connect(this, &MainWindow::KED_widget_status, &KKEDPlotManager::getInstance(), &KKEDPlotManager::set_widget_status);
   connect(this, &MainWindow::XRF_widget_status, &KXRFPlotManager::getInstance(), &KXRFPlotManager::set_widget_status);
   connect(&KKEDPlotManager::getInstance(), &KKEDPlotManager::plot_fit_too_signal, this, &MainWindow::plot_KED_fit_curve);
-    //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
+  //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
   connect(&KRunManager::getInstance(), &KRunManager::send_cal_XRF_success, this, &MainWindow::display_XRF_cal_results);
 }
 
@@ -3000,6 +3001,32 @@ void MainWindow::display_XRF_cal_results()
   dialog->setAttribute(Qt::WA_DeleteOnClose);
   dialog->exec(); // Show modally
 }
+
+void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults)
+{
+
+  if (!m_fwhmROI1ResultsPlot || a_fwhmCalResults.empty()) 
+  { 
+    return; 
+  }
+  const KLineFitResult& r = a_fwhmCalResults[0];
+  if (r.m_ROIEnergies.empty()) 
+  { 
+    return; 
+  }
+
+  QVector<double> dataX(r.m_ROIEnergies.begin(), r.m_ROIEnergies.end());
+  QVector<double> dataY(r.m_ROICounts.begin(),   r.m_ROICounts.end());
+
+  m_fwhmROI1ResultsPlot->clearGraphs();
+  m_fwhmROI1ResultsPlot->addGraph();
+  m_fwhmROI1ResultsPlot->graph(0)->setData(dataX, dataY);
+  m_fwhmROI1ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+  m_fwhmROI1ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+  m_fwhmROI1ResultsPlot->rescaleAxes();
+  m_fwhmROI1ResultsPlot->replot();
+}
+
 
 //void MainWindow::display_KED_calibration()
 //{

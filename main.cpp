@@ -20,6 +20,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "krunmanager.h"
 #include "kresultsmanager.h"
 #include "kdevlogger.h"
+#include "kfwhmcalibration.h"
 //Qt includes
 #include <QApplication>
 #include <QStyleFactory>
@@ -90,6 +91,7 @@ int main(int argc, char *argv[])
   //Registers std::vector<double> with the Qt Meta-Object system at runtime. 
   //Needed when using custom types in queued signal-slot connections across threads
   qRegisterMetaType<std::vector<double>>("std::vector<double>");
+  qRegisterMetaType<std::vector<KLineFitResult>>("std::vector<KLineFitResult>");
   //#ifdef _WIN32
   //  // Allocate a console for the application if it doesn't have one
   //  if (AttachConsole(ATTACH_PARENT_PROCESS) || AllocConsole()) 

@@ -74,8 +74,8 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
                                                 const KLineGroup& a_group,
                                                 double a_sigmaGuess_keV)
 {
-  KLineFitResult res;
-  res.m_name = a_group.m_name;
+  KLineFitResult result;
+  result.m_name = a_group.m_name;
 
   // strongest line = nominal centroid; window spans the group +/- 1.5 keV
   const KFitLine* main = &a_group.m_lines.front();
@@ -106,9 +106,12 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
         new ceres::AutoDiffCostFunction<RoiFitCost, 1, 5>(
             new RoiFitCost(e, a_counts[i], main->m_energy_keV, &grp)),
         nullptr, p);
+    //store ROI data for plotting later
+    result.m_ROIEnergies.push_back(a_energies[i]);
+    result.m_ROICounts.push_back(a_counts[i]);
   }
-  res.m_numChannels = n;
-  if (n < 12) { return res; }   // too few channels (5 params)
+  result.m_numChannels = n;
+  if (n < 12) { return result; }   // too few channels (5 params)
 
   p[3] = std::max(0.0, a_counts[0] * 0.0 + maxY * 0.05);   // crude bg start
   p[0] = maxY * a_sigmaGuess_keV * 2.5;                    // rough area-ish start
@@ -125,12 +128,12 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
   ceres::Solver::Summary summary;
   ceres::Solve(options, &problem, &summary);
 
-  if (!summary.IsSolutionUsable()) { return res; }
+  if (!summary.IsSolutionUsable()) { return result; }
 
-  res.m_shift_keV   = p[1];
-  res.m_sigma_keV   = p[2];
-  res.m_energy_keV  = main->m_energy_keV + p[1];
-  res.m_chi2Red     = 2.0 * summary.final_cost / std::max(1, n - 5);
+  result.m_shift_keV   = p[1];
+  result.m_sigma_keV   = p[2];
+  result.m_energy_keV  = main->m_energy_keV + p[1];
+  result.m_chi2Red     = 2.0 * summary.final_cost / std::max(1, n - 5);
 
   // sigma uncertainty from the covariance
   ceres::Covariance::Options covOpt;
@@ -144,14 +147,14 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
     const double var = c[2 * 5 + 2];                    // sigma-sigma element
     if (var > 0.0)
     {
-      res.m_sigmaErr_keV = std::sqrt(var * std::max(1.0, res.m_chi2Red));
+      result.m_sigmaErr_keV = std::sqrt(var * std::max(1.0, result.m_chi2Red));
     }
   }
 
   // reject fits that sit on a bound or have a bad chi2
   const bool onBound = (p[2] <= 0.031) || (p[2] >= 0.999) || (std::abs(p[1]) >= 0.299);
-  res.m_valid = !onBound && res.m_chi2Red < 5.0 && res.m_sigmaErr_keV > 0.0;
-  return res;
+  result.m_valid = !onBound && result.m_chi2Red < 5.0 && result.m_sigmaErr_keV > 0.0;
+  return result;
 }
 
 KWidthModel KFWHMCalibration::fit_width_line(const std::vector<KLineFitResult>& a_points)
@@ -226,6 +229,6 @@ KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
               << " +/- " << 2.354820045 * r.m_sigmaErr_keV
               << " chi2r=" << r.m_chi2Red << "\n";
   }
-  if (a_pointsOut) { *a_pointsOut = points; }
+  *a_pointsOut = points;
   return model;
 }

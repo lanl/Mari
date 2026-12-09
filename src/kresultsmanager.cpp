@@ -47,6 +47,11 @@ void KResultsManager::receive_XRF_calibration_results(const KCalibrateXRFResults
   m_XRFCalResults = a_XRFCalResults;
 }
 
+void KResultsManager::receive_FWHM_calibration_results(const std::vector<KLineFitResult>& a_FWHMCalResults) 
+{
+  emit send_FWHM_calibration_results(a_FWHMCalResults);
+}
+
 void KResultsManager::receive_results_summary(const KResultsSummary& a_resultsSummary) 
 {
   emit send_results_summary(a_resultsSummary);

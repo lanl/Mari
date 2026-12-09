@@ -28,6 +28,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kcalibratekedresults.h"
 #include "kcalibratexrfresults.h"
 #include "kresultssummary.h"
+#include "kfwhmcalibration.h"
 //C++ includes
 #include <vector>
 
@@ -42,6 +43,7 @@ Q_DECLARE_METATYPE(KKEDResults)
 Q_DECLARE_METATYPE(KXRFResults)
 Q_DECLARE_METATYPE(KCalibrateKEDResults)
 Q_DECLARE_METATYPE(KCalibrateXRFResults)
+Q_DECLARE_METATYPE(std::vector<KLineFitResult>)
 Q_DECLARE_METATYPE(KResultsSummary)
 
 /**
@@ -99,6 +101,11 @@ public slots:
   void receive_XRF_calibration_results(const KCalibrateXRFResults& a_XRFCalResults);
 
   /**
+   * Receive the FWHM calibration results
+   **/
+  void receive_FWHM_calibration_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
+
+  /**
    * Receive the analysis results summary
    **/
   void receive_results_summary(const KResultsSummary& a_resultsSummary);
@@ -122,6 +129,7 @@ signals:
   void send_XRF_results(const KXRFResults& a_XRFResults);
   void send_KED_calibration_results(const KCalibrateKEDResults& a_KEDCalResults);
   void send_XRF_calibration_results(const KCalibrateXRFResults& a_XRFCalResults);
+  void send_FWHM_calibration_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
   void send_results_summary(const KResultsSummary& a_resultsSummary);
 
   void printable_summary(const QString& a_summary);

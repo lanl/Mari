@@ -161,6 +161,9 @@ void KAnalysisWorker::do_analysis()
     bool doFWHMCal = true; //FRY: change later to come from gui or something
     if(doFWHMCal)
     {
+      //Receive the FWHM cal results from the XRF Engine
+      connect(&xrfEngine, &KXRFEngine::send_FWHM_cal_results, 
+              this, &KAnalysisWorker::receive_FWHM_cal_results);
       XRFFWHMCalSuccess = xrfEngine.XRF_fwhm_cal();
     }
 
@@ -243,12 +246,19 @@ void KAnalysisWorker::process_results()
     emit send_XRF_results(m_XRFResults.value());
   }
 
+  if (m_FWHMCalResults) 
+  {
+    //Send FWHM cal results to the Results Manager
+    connect(this, &KAnalysisWorker::send_FWHM_cal_results, 
+            &KResultsManager::getInstance(), &KResultsManager::receive_FWHM_calibration_results);
+    emit send_FWHM_cal_results(m_FWHMCalResults.value());
+  }
+
   //Send final results to the Results Manager
   connect(this, &KAnalysisWorker::send_results_summary, 
           &KResultsManager::getInstance(), &KResultsManager::receive_results_summary);
   emit send_results_summary(m_resultsSummary);
 }
-
 
 void KAnalysisWorker::receive_KED_results(const KKEDResults& a_kedResults) 
 {
@@ -258,4 +268,9 @@ void KAnalysisWorker::receive_KED_results(const KKEDResults& a_kedResults)
 void KAnalysisWorker::receive_XRF_results(const KXRFResults& a_xrfResults) 
 {
   m_XRFResults = a_xrfResults;
+}
+
+void KAnalysisWorker::receive_FWHM_cal_results(const std::vector<KLineFitResult>& a_FWHMCalResults) 
+{
+  m_FWHMCalResults = a_FWHMCalResults;
 }

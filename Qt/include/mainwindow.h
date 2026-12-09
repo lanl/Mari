@@ -59,6 +59,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kkedresults.h"
 #include "kxrfresults.h"
 #include "kresultssummary.h"
+#include "kfwhmcalibration.h"
 //C++ includes
 #include <chrono>
 #include <format> 
@@ -190,7 +191,10 @@ public slots:
    **/
   void display_XRF_cal_results();
 
-
+  /**
+   * If the FWHM calibration succeded, display results
+   **/
+  void print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults);
 
 private slots:
   /**
