@@ -26,7 +26,7 @@ class QuestionButton : public QPushButton
   Q_OBJECT
 
 public:
-    explicit QuestionButton(QWidget *parent = nullptr);
+  explicit QuestionButton(QWidget *parent = nullptr);
 };
 
 #endif

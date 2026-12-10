@@ -1956,97 +1956,28 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
 
   //Horizontal layout for ROI plots 1&2
   QHBoxLayout* fwhmROI12PlotHLayout = new QHBoxLayout();
-  m_fwhmROI1ResultsPlot = new QCustomPlot(this);
-  QFont labelFontX = m_fwhmROI1ResultsPlot->xAxis->labelFont();
-  labelFontX.setPointSize(11);
-  QFont labelFontY = m_fwhmROI1ResultsPlot->yAxis->labelFont();
-  labelFontY.setPointSize(11);
-  m_fwhmROI1ResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI1ResultsPlot->xAxis->setTickLabels(false);
-  m_fwhmROI1ResultsPlot->xAxis->setLabel("");
-  m_fwhmROI1ResultsPlot->yAxis->setLabel("Counts");
-  m_fwhmROI1ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  m_fwhmROI2ResultsPlot = new QCustomPlot(this);
-  m_fwhmROI2ResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI2ResultsPlot->xAxis->setTickLabels(false);
-  m_fwhmROI2ResultsPlot->xAxis->setLabel("");
-  m_fwhmROI2ResultsPlot->yAxis->setLabel("Counts");
-  m_fwhmROI2ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmROI12PlotHLayout->addWidget(m_fwhmROI1ResultsPlot);
-  fwhmROI12PlotHLayout->addWidget(m_fwhmROI2ResultsPlot);
-  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  m_FWHMROI1 = new ResultsResidualsWidget();
+  m_FWHMROI2 = new ResultsResidualsWidget();
 
-  //Horizontal layout for ROI residuals plots 1&2
-  QHBoxLayout* fwhmROI12ResidualsHLayout = new QHBoxLayout();
-  m_fwhmROI1ResidualsPlot = new QCustomPlot(this);
-  m_fwhmROI1ResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_fwhmROI1ResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI1ResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_fwhmROI1ResidualsPlot->yAxis->setLabel("Residual");
-  m_fwhmROI1ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  m_fwhmROI2ResidualsPlot = new QCustomPlot(this);
-  m_fwhmROI2ResidualsPlot = new QCustomPlot(this);
-  m_fwhmROI2ResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_fwhmROI2ResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI2ResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_fwhmROI2ResidualsPlot->yAxis->setLabel("Residual");
-  m_fwhmROI2ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  fwhmROI12ResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmROI12ResidualsHLayout->addWidget(m_fwhmROI1ResidualsPlot);
-  fwhmROI12ResidualsHLayout->addWidget(m_fwhmROI2ResidualsPlot);
-  fwhmROI12ResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  fwhmROI12PlotHLayout->addWidget(m_FWHMROI1);
+  fwhmROI12PlotHLayout->addWidget(m_FWHMROI2);
+  fwhmROI12PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
   //Horizontal layout for ROI plots 3&4
   QHBoxLayout* fwhmROI34PlotHLayout = new QHBoxLayout();
-  m_fwhmROI3ResultsPlot = new QCustomPlot(this);
-  m_fwhmROI3ResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI3ResultsPlot->xAxis->setTickLabels(false);
-  m_fwhmROI3ResultsPlot->xAxis->setLabel("");
-  m_fwhmROI3ResultsPlot->yAxis->setLabel("Counts");
-  m_fwhmROI3ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  m_fwhmROI4ResultsPlot = new QCustomPlot(this);
-  m_fwhmROI4ResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI4ResultsPlot->xAxis->setTickLabels(false);
-  m_fwhmROI4ResultsPlot->xAxis->setLabel("");
-  m_fwhmROI4ResultsPlot->yAxis->setLabel("Counts");
-  m_fwhmROI4ResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
+  m_FWHMROI3 = new ResultsResidualsWidget();
+  m_FWHMROI4 = new ResultsResidualsWidget();
+  
   fwhmROI34PlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmROI34PlotHLayout->addWidget(m_fwhmROI3ResultsPlot);
-  fwhmROI34PlotHLayout->addWidget(m_fwhmROI4ResultsPlot);
+  fwhmROI34PlotHLayout->addWidget(m_FWHMROI3);
+  fwhmROI34PlotHLayout->addWidget(m_FWHMROI4);
   fwhmROI34PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-
-  //Horizontal layout for ROI residuals plots 3&4
-  QHBoxLayout* fwhmROI34ResidualsHLayout = new QHBoxLayout();
-  m_fwhmROI3ResidualsPlot = new QCustomPlot(this);
-  m_fwhmROI3ResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_fwhmROI3ResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI3ResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_fwhmROI3ResidualsPlot->yAxis->setLabel("Residual");
-  m_fwhmROI3ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  m_fwhmROI4ResidualsPlot = new QCustomPlot(this);
-  m_fwhmROI4ResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_fwhmROI4ResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmROI4ResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_fwhmROI4ResidualsPlot->yAxis->setLabel("Residual");
-  m_fwhmROI4ResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  fwhmROI34ResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmROI34ResidualsHLayout->addWidget(m_fwhmROI3ResidualsPlot);
-  fwhmROI34ResidualsHLayout->addWidget(m_fwhmROI4ResidualsPlot);
-  fwhmROI34ResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
   //Horizontal layout for final FWHM plot
   QHBoxLayout* fwhmCalPlotHLayout = new QHBoxLayout();
   m_fwhmPlotResultsPlot = new QCustomPlot(this);
-  m_fwhmPlotResultsPlot->yAxis->setLabelFont(labelFontY);
+  //m_fwhmPlotResultsPlot->yAxis->setLabelFont(labelFontY);
   m_fwhmPlotResultsPlot->xAxis->setTickLabels(false);
   m_fwhmPlotResultsPlot->xAxis->setLabel("");
   m_fwhmPlotResultsPlot->yAxis->setLabel("Counts");
@@ -2056,26 +1987,34 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
   fwhmCalPlotHLayout->addWidget(m_fwhmPlotResultsPlot);
   fwhmCalPlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
-  //Horizontal layout for ROI residuals plots 3&4
-  QHBoxLayout* fwhmCalResidualsHLayout = new QHBoxLayout();
-  m_fwhmPlotResidualsPlot = new QCustomPlot(this);
-  m_fwhmPlotResidualsPlot->xAxis->setLabelFont(labelFontX);
-  m_fwhmPlotResidualsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmPlotResidualsPlot->xAxis->setLabel("Energy (keV)");
-  m_fwhmPlotResidualsPlot->yAxis->setLabel("Residual");
-  m_fwhmPlotResidualsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
-  //
-  fwhmCalResidualsHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmCalResidualsHLayout->addWidget(m_fwhmPlotResidualsPlot);
-  fwhmCalResidualsHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+//  // Make plot areas align
+//  auto* marginGroup = new QCPMarginGroup(m_fwhmROI1ResultsPlot);
+//  m_fwhmROI1ResultsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+//  m_fwhmROI1ResidualsPlot->axisRect()->setMarginGroup(QCP::msLeft | QCP::msRight, marginGroup);
+//
+//  // Sync top/bottom secondary axes too
+//  connect(m_fwhmROI1ResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResultsPlot->xAxis2, SLOT(setRange(QCPRange)));
+//  connect(m_fwhmROI1ResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResidualsPlot->xAxis2, SLOT(setRange(QCPRange)));
+//
+//  // Sync main and residual x ranges
+//  connect(m_fwhmROI1ResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResidualsPlot->xAxis, SLOT(setRange(QCPRange)));
+//  connect(m_fwhmROI1ResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResultsPlot->xAxis, SLOT(setRange(QCPRange)));
+//
+//  // Replot the other widget when one range changes
+//  connect(m_fwhmROI1ResultsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResidualsPlot, SLOT(replot()));
+//
+//  connect(m_fwhmROI1ResidualsPlot->xAxis, SIGNAL(rangeChanged(QCPRange)),
+//          m_fwhmROI1ResultsPlot, SLOT(replot()));
 
   //Add the H layouts to the V layout
-  fwhmCalVLayout->addLayout(fwhmROI12PlotHLayout, 3);
-  fwhmCalVLayout->addLayout(fwhmROI12ResidualsHLayout, 1);
-  fwhmCalVLayout->addLayout(fwhmROI34PlotHLayout, 3);
-  fwhmCalVLayout->addLayout(fwhmROI34ResidualsHLayout, 1);
-  fwhmCalVLayout->addLayout(fwhmCalPlotHLayout, 3);
-  fwhmCalVLayout->addLayout(fwhmCalResidualsHLayout, 1);
+  fwhmCalVLayout->addLayout(fwhmROI12PlotHLayout);
+  fwhmCalVLayout->addLayout(fwhmROI34PlotHLayout);
+  fwhmCalVLayout->addLayout(fwhmCalPlotHLayout);
 
   return fwhmCalResultsPage;
 }
@@ -3005,7 +2944,7 @@ void MainWindow::display_XRF_cal_results()
 void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults)
 {
 
-  if (!m_fwhmROI1ResultsPlot || a_fwhmCalResults.empty()) 
+  if (!m_FWHMROI1 || a_fwhmCalResults.empty()) 
   { 
     return; 
   }
@@ -3017,19 +2956,8 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   QVector<double> dataX(roi1.m_ROIEnergies.begin(), roi1.m_ROIEnergies.end());
   QVector<double> dataY(roi1.m_ROICounts.begin(),   roi1.m_ROICounts.end());
-
-  m_fwhmROI1ResultsPlot->clearGraphs();
-  m_fwhmROI1ResultsPlot->addGraph();
-  m_fwhmROI1ResultsPlot->graph(0)->setData(dataX, dataY);
-  m_fwhmROI1ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-  m_fwhmROI1ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
-  m_fwhmROI1ResultsPlot->rescaleAxes();
   QVector<double> modelY(roi1.m_ROIModelCounts.begin(), roi1.m_ROIModelCounts.end());
-  m_fwhmROI1ResultsPlot->addGraph();
-  m_fwhmROI1ResultsPlot->graph(1)->setData(dataX, modelY);
-  m_fwhmROI1ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-  m_fwhmROI1ResultsPlot->graph(1)->setPen(QPen(Qt::red));
-  m_fwhmROI1ResultsPlot->replot();
+  m_FWHMROI1->fill_graphs(dataX, dataY, modelY);
 
   const KLineFitResult& roi2 = a_fwhmCalResults[1];
   if (roi2.m_ROIEnergies.empty()) 
@@ -3039,21 +2967,11 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   dataX.clear();
   dataY.clear();
+  modelY.clear();
   dataX.assign(roi2.m_ROIEnergies.begin(), roi2.m_ROIEnergies.end());
   dataY.assign(roi2.m_ROICounts.begin(),   roi2.m_ROICounts.end());
-  modelY.clear();
-  m_fwhmROI2ResultsPlot->clearGraphs();
-  m_fwhmROI2ResultsPlot->addGraph();
-  m_fwhmROI2ResultsPlot->graph(0)->setData(dataX, dataY);
-  m_fwhmROI2ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-  m_fwhmROI2ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
-  m_fwhmROI2ResultsPlot->rescaleAxes();
   modelY.assign(roi2.m_ROIModelCounts.begin(), roi2.m_ROIModelCounts.end());
-  m_fwhmROI2ResultsPlot->addGraph();
-  m_fwhmROI2ResultsPlot->graph(1)->setData(dataX, modelY);
-  m_fwhmROI2ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-  m_fwhmROI2ResultsPlot->graph(1)->setPen(QPen(Qt::red));
-  m_fwhmROI2ResultsPlot->replot();
+  m_FWHMROI2->fill_graphs(dataX, dataY, modelY);
 
   const KLineFitResult& roi3 = a_fwhmCalResults[2];
   if (roi3.m_ROIEnergies.empty()) 
@@ -3063,21 +2981,11 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   dataX.clear();
   dataY.clear();
+  modelY.clear();
   dataX.assign(roi3.m_ROIEnergies.begin(), roi3.m_ROIEnergies.end());
   dataY.assign(roi3.m_ROICounts.begin(),   roi3.m_ROICounts.end());
-  modelY.clear();
-  m_fwhmROI3ResultsPlot->clearGraphs();
-  m_fwhmROI3ResultsPlot->addGraph();
-  m_fwhmROI3ResultsPlot->graph(0)->setData(dataX, dataY);
-  m_fwhmROI3ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-  m_fwhmROI3ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
-  m_fwhmROI3ResultsPlot->rescaleAxes();
   modelY.assign(roi3.m_ROIModelCounts.begin(), roi3.m_ROIModelCounts.end());
-  m_fwhmROI3ResultsPlot->addGraph();
-  m_fwhmROI3ResultsPlot->graph(1)->setData(dataX, modelY);
-  m_fwhmROI3ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-  m_fwhmROI3ResultsPlot->graph(1)->setPen(QPen(Qt::red));
-  m_fwhmROI3ResultsPlot->replot();
+  m_FWHMROI3->fill_graphs(dataX, dataY, modelY);
 
   const KLineFitResult& roi4 = a_fwhmCalResults[3];
   if (roi4.m_ROIEnergies.empty()) 
@@ -3087,21 +2995,11 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   dataX.clear();
   dataY.clear();
+  modelY.clear();
   dataX.assign(roi4.m_ROIEnergies.begin(), roi4.m_ROIEnergies.end());
   dataY.assign(roi4.m_ROICounts.begin(),   roi4.m_ROICounts.end());
-  modelY.clear();
-  m_fwhmROI4ResultsPlot->clearGraphs();
-  m_fwhmROI4ResultsPlot->addGraph();
-  m_fwhmROI4ResultsPlot->graph(0)->setData(dataX, dataY);
-  m_fwhmROI4ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
-  m_fwhmROI4ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
-  m_fwhmROI4ResultsPlot->rescaleAxes();
   modelY.assign(roi4.m_ROIModelCounts.begin(), roi4.m_ROIModelCounts.end());
-  m_fwhmROI4ResultsPlot->addGraph();
-  m_fwhmROI4ResultsPlot->graph(1)->setData(dataX, modelY);
-  m_fwhmROI4ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
-  m_fwhmROI4ResultsPlot->graph(1)->setPen(QPen(Qt::red));
-  m_fwhmROI4ResultsPlot->replot();
+  m_FWHMROI4->fill_graphs(dataX, dataY, modelY);
 }
 
 

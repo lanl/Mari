@@ -52,6 +52,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "deleteparameterdialog.h"
 #include "aboutmarihelpdialog.h"
 #include "custommsgbox.h"
+#include "resultsresidualswidget.h"
 //Project includes
 #include "kvkedplotstate.h"
 #include "kvxrfplotstate.h"
@@ -825,16 +826,11 @@ private:
   CeresDiagnosticsWidget* m_ceresXRFDiagnostics;
 
   //FWHM Cal Results Page
-  QCustomPlot* m_fwhmROI1ResultsPlot;
-  QCustomPlot* m_fwhmROI1ResidualsPlot;
-  QCustomPlot* m_fwhmROI2ResultsPlot;
-  QCustomPlot* m_fwhmROI2ResidualsPlot;
-  QCustomPlot* m_fwhmROI3ResultsPlot;
-  QCustomPlot* m_fwhmROI3ResidualsPlot;
-  QCustomPlot* m_fwhmROI4ResultsPlot;
-  QCustomPlot* m_fwhmROI4ResidualsPlot;
+  ResultsResidualsWidget* m_FWHMROI1;
+  ResultsResidualsWidget* m_FWHMROI2;
+  ResultsResidualsWidget* m_FWHMROI3;
+  ResultsResidualsWidget* m_FWHMROI4;
   QCustomPlot* m_fwhmPlotResultsPlot;
-  QCustomPlot* m_fwhmPlotResidualsPlot;
 
   //Relative Efficiency Results Page
   QCustomPlot* m_relEffResultsPlot;
