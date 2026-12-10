@@ -1,5 +1,18 @@
 #include "kfwhmcalibration.h"
 
+template <typename T>
+T group_model(double a_x, double a_x0, const KLineGroup& a_group, const T* const p)
+{
+  T model = p[3] + p[4] * T(a_x - a_x0);
+  for (const KFitLine& l : a_group.m_lines)
+  {
+    model += p[0] * T(l.m_weight) *
+             KXRFSourceTerm::czosnyka_voigt<T>(T(a_x), T(l.m_lambda_keV),
+                                               p[2], T(l.m_energy_keV) + p[1]);
+  }
+  return model;
+}
+
 namespace
 {
   struct RoiFitCost
@@ -10,13 +23,7 @@ namespace
     template <typename T>
     bool operator()(const T* const p, T* residual) const
     {
-      T model = p[3] + p[4] * T(x_ - x0_);
-      for (const KFitLine& l : group_->m_lines)
-      {
-        model += p[0] * T(l.m_weight) *
-                 KXRFSourceTerm::czosnyka_voigt<T>(T(x_), T(l.m_lambda_keV),
-                                                   p[2], T(l.m_energy_keV) + p[1]);
-      }
+      const T model = group_model<T>(x_, x0_, *group_, p);
       residual[0] = (T(y_) - model) / T(std::sqrt(std::max(y_, 1.0)));
       return true;
     }
@@ -130,6 +137,12 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
 
   if (!summary.IsSolutionUsable()) { return result; }
 
+  result.m_amplitude = p[0];
+  result.m_ROIModelCounts.reserve(result.m_ROIEnergies.size());
+  for (double e : result.m_ROIEnergies)
+  {
+    result.m_ROIModelCounts.push_back(group_model<double>(e, main->m_energy_keV, grp, p));
+  }
   result.m_shift_keV   = p[1];
   result.m_sigma_keV   = p[2];
   result.m_energy_keV  = main->m_energy_keV + p[1];

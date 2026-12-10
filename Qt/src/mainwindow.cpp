@@ -3009,14 +3009,14 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   { 
     return; 
   }
-  const KLineFitResult& r = a_fwhmCalResults[0];
-  if (r.m_ROIEnergies.empty()) 
+  const KLineFitResult& roi1 = a_fwhmCalResults[0];
+  if (roi1.m_ROIEnergies.empty()) 
   { 
     return; 
   }
 
-  QVector<double> dataX(r.m_ROIEnergies.begin(), r.m_ROIEnergies.end());
-  QVector<double> dataY(r.m_ROICounts.begin(),   r.m_ROICounts.end());
+  QVector<double> dataX(roi1.m_ROIEnergies.begin(), roi1.m_ROIEnergies.end());
+  QVector<double> dataY(roi1.m_ROICounts.begin(),   roi1.m_ROICounts.end());
 
   m_fwhmROI1ResultsPlot->clearGraphs();
   m_fwhmROI1ResultsPlot->addGraph();
@@ -3024,7 +3024,84 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   m_fwhmROI1ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
   m_fwhmROI1ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
   m_fwhmROI1ResultsPlot->rescaleAxes();
+  QVector<double> modelY(roi1.m_ROIModelCounts.begin(), roi1.m_ROIModelCounts.end());
+  m_fwhmROI1ResultsPlot->addGraph();
+  m_fwhmROI1ResultsPlot->graph(1)->setData(dataX, modelY);
+  m_fwhmROI1ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+  m_fwhmROI1ResultsPlot->graph(1)->setPen(QPen(Qt::red));
   m_fwhmROI1ResultsPlot->replot();
+
+  const KLineFitResult& roi2 = a_fwhmCalResults[1];
+  if (roi2.m_ROIEnergies.empty()) 
+  { 
+    return; 
+  }
+
+  dataX.clear();
+  dataY.clear();
+  dataX.assign(roi2.m_ROIEnergies.begin(), roi2.m_ROIEnergies.end());
+  dataY.assign(roi2.m_ROICounts.begin(),   roi2.m_ROICounts.end());
+  modelY.clear();
+  m_fwhmROI2ResultsPlot->clearGraphs();
+  m_fwhmROI2ResultsPlot->addGraph();
+  m_fwhmROI2ResultsPlot->graph(0)->setData(dataX, dataY);
+  m_fwhmROI2ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+  m_fwhmROI2ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+  m_fwhmROI2ResultsPlot->rescaleAxes();
+  modelY.assign(roi2.m_ROIModelCounts.begin(), roi2.m_ROIModelCounts.end());
+  m_fwhmROI2ResultsPlot->addGraph();
+  m_fwhmROI2ResultsPlot->graph(1)->setData(dataX, modelY);
+  m_fwhmROI2ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+  m_fwhmROI2ResultsPlot->graph(1)->setPen(QPen(Qt::red));
+  m_fwhmROI2ResultsPlot->replot();
+
+  const KLineFitResult& roi3 = a_fwhmCalResults[2];
+  if (roi3.m_ROIEnergies.empty()) 
+  { 
+    return; 
+  }
+
+  dataX.clear();
+  dataY.clear();
+  dataX.assign(roi3.m_ROIEnergies.begin(), roi3.m_ROIEnergies.end());
+  dataY.assign(roi3.m_ROICounts.begin(),   roi3.m_ROICounts.end());
+  modelY.clear();
+  m_fwhmROI3ResultsPlot->clearGraphs();
+  m_fwhmROI3ResultsPlot->addGraph();
+  m_fwhmROI3ResultsPlot->graph(0)->setData(dataX, dataY);
+  m_fwhmROI3ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+  m_fwhmROI3ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+  m_fwhmROI3ResultsPlot->rescaleAxes();
+  modelY.assign(roi3.m_ROIModelCounts.begin(), roi3.m_ROIModelCounts.end());
+  m_fwhmROI3ResultsPlot->addGraph();
+  m_fwhmROI3ResultsPlot->graph(1)->setData(dataX, modelY);
+  m_fwhmROI3ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+  m_fwhmROI3ResultsPlot->graph(1)->setPen(QPen(Qt::red));
+  m_fwhmROI3ResultsPlot->replot();
+
+  const KLineFitResult& roi4 = a_fwhmCalResults[3];
+  if (roi4.m_ROIEnergies.empty()) 
+  { 
+    return; 
+  }
+
+  dataX.clear();
+  dataY.clear();
+  dataX.assign(roi4.m_ROIEnergies.begin(), roi4.m_ROIEnergies.end());
+  dataY.assign(roi4.m_ROICounts.begin(),   roi4.m_ROICounts.end());
+  modelY.clear();
+  m_fwhmROI4ResultsPlot->clearGraphs();
+  m_fwhmROI4ResultsPlot->addGraph();
+  m_fwhmROI4ResultsPlot->graph(0)->setData(dataX, dataY);
+  m_fwhmROI4ResultsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+  m_fwhmROI4ResultsPlot->graph(0)->setPen(QPen(Qt::blue));
+  m_fwhmROI4ResultsPlot->rescaleAxes();
+  modelY.assign(roi4.m_ROIModelCounts.begin(), roi4.m_ROIModelCounts.end());
+  m_fwhmROI4ResultsPlot->addGraph();
+  m_fwhmROI4ResultsPlot->graph(1)->setData(dataX, modelY);
+  m_fwhmROI4ResultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
+  m_fwhmROI4ResultsPlot->graph(1)->setPen(QPen(Qt::red));
+  m_fwhmROI4ResultsPlot->replot();
 }
 
 
