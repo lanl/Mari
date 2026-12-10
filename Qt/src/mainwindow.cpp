@@ -13,12 +13,16 @@ MainWindow::MainWindow(QWidget *parent)
   m_puKBeta2ILine(nullptr),
   m_puKBeta2IILine(nullptr),
   m_puKBeta4ILine(nullptr),
+  m_puKO23Line(nullptr),
+  m_puKP23Line(nullptr),
   m_uKAlpha1Line(nullptr),
   m_uKAlpha2Line(nullptr),
   m_uKBeta1Line(nullptr),
   m_uKBeta3Line(nullptr),
   m_uKBeta2Line(nullptr),
   m_uKBeta4Line(nullptr),
+  m_uKO23Line(nullptr),
+  m_uKP23Line(nullptr),
   m_eu154_123Line(nullptr),
   m_eu155_105Line(nullptr)
 {
@@ -2926,14 +2930,6 @@ void MainWindow::plot_XRF_fit_curve()
   m_XRFResultsPlot->yAxis->setRange(0, maxYValue);
 }
 
-
-//void MainWindow::display_KED_cal_results()
-//{
-//  CalibrateKEDResultsDialog* dialog = new CalibrateKEDResultsDialog(this);
-//  dialog->setAttribute(Qt::WA_DeleteOnClose);
-//  dialog->exec(); // Show modally
-//}
-
 void MainWindow::display_XRF_cal_results()
 {
   CalibrateXRFResultsDialog* dialog = new CalibrateXRFResultsDialog(this);
@@ -2941,19 +2937,30 @@ void MainWindow::display_XRF_cal_results()
   dialog->exec(); // Show modally
 }
 
+//void MainWindow::display_KED_calibration()
+//{
+//  CalibrateKEDResultsDialog* dialog = new CalibrateKEDResultsDialog(this);
+//  dialog->setAttribute(Qt::WA_DeleteOnClose);
+//  dialog->exec(); // Show modally
+//}
+
 void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults)
 {
 
-  if (!m_FWHMROI1 || a_fwhmCalResults.empty()) 
-  { 
-    return; 
-  }
-  const KLineFitResult& roi1 = a_fwhmCalResults[0];
-  if (roi1.m_ROIEnergies.empty()) 
-  { 
-    return; 
+  if (!m_FWHMROI1 || 
+      !m_FWHMROI2 ||
+      !m_FWHMROI3 ||
+      !m_FWHMROI4 ||
+      a_fwhmCalResults.empty())
+  {
+    return;
   }
 
+  const KLineFitResult& roi1 = a_fwhmCalResults[0];
+  if (roi1.m_ROIEnergies.empty()) 
+  {
+    return;
+  }
   QVector<double> dataX(roi1.m_ROIEnergies.begin(), roi1.m_ROIEnergies.end());
   QVector<double> dataY(roi1.m_ROICounts.begin(),   roi1.m_ROICounts.end());
   QVector<double> modelY(roi1.m_ROIModelCounts.begin(), roi1.m_ROIModelCounts.end());
@@ -2961,10 +2968,9 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   const KLineFitResult& roi2 = a_fwhmCalResults[1];
   if (roi2.m_ROIEnergies.empty()) 
-  { 
-    return; 
+  {
+    return;
   }
-
   dataX.clear();
   dataY.clear();
   modelY.clear();
@@ -2975,10 +2981,9 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   const KLineFitResult& roi3 = a_fwhmCalResults[2];
   if (roi3.m_ROIEnergies.empty()) 
-  { 
-    return; 
+  {
+    return;
   }
-
   dataX.clear();
   dataY.clear();
   modelY.clear();
@@ -2989,10 +2994,9 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
 
   const KLineFitResult& roi4 = a_fwhmCalResults[3];
   if (roi4.m_ROIEnergies.empty()) 
-  { 
-    return; 
+  {
+    return;
   }
-
   dataX.clear();
   dataY.clear();
   modelY.clear();
@@ -3002,20 +3006,6 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   m_FWHMROI4->fill_graphs(dataX, dataY, modelY);
 }
 
-
-//void MainWindow::display_KED_calibration()
-//{
-//  CalibrateKEDResultsDialog* dialog = new CalibrateKEDResultsDialog(this);
-//  dialog->setAttribute(Qt::WA_DeleteOnClose);
-//  dialog->exec(); // Show modally
-//}
-
-//void MainWindow::display_KED_calibration()
-//{
-//  CalibrateKEDResultsDialog* dialog = new CalibrateKEDResultsDialog(this);
-//  dialog->setAttribute(Qt::WA_DeleteOnClose);
-//  dialog->exec(); // Show modally
-//}
 
 /* 
     PRIVATE SLOTS
@@ -3543,6 +3533,22 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
     m_puKBeta4ILine->point2->setCoords(120.991, 1);
     m_puKBeta4ILine->setPen(QPen(Qt::black));
   }
+  //Pu KO23 McElroy MEXRF
+  if(m_puKO23Line==nullptr)
+  {
+    m_puKO23Line = new QCPItemStraightLine(m_XRFPlot);
+    m_puKO23Line->point1->setCoords(121.543, 0); 
+    m_puKO23Line->point2->setCoords(121.543, 1);
+    m_puKO23Line->setPen(QPen(Qt::black));
+  }
+  //Pu KP23 McElroy MEXRF
+  if(m_puKP23Line==nullptr)
+  {
+    m_puKP23Line = new QCPItemStraightLine(m_XRFPlot);
+    m_puKP23Line->point1->setCoords(121.767, 0); 
+    m_puKP23Line->point2->setCoords(121.767, 1);
+    m_puKP23Line->setPen(QPen(Qt::black));
+  }
   m_puKAlpha1Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKAlpha2Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKAlpha3Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
@@ -3551,6 +3557,8 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
   m_puKBeta2ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKBeta2IILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKBeta4ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKO23Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKP23Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   if(m_XRFPuXrayCheckBox->isChecked())
   {
     KDevLogger::getInstance().logEvent("User selected XRF Pu x-rays check box");
@@ -3613,12 +3621,30 @@ void MainWindow::on_XRF_U_xray_checkBox_toggled()
     m_uKBeta4Line->point2->setCoords(114.844, 1);
     m_uKBeta4Line->setPen(QPen(Qt::red));
   }
+  //U KO23 McElroy MEXRF
+  if(m_uKO23Line==nullptr)
+  {
+    m_uKO23Line = new QCPItemStraightLine(m_XRFPlot);
+    m_uKO23Line->point1->setCoords(115.377, 0); 
+    m_uKO23Line->point2->setCoords(115.377, 1);
+    m_uKO23Line->setPen(QPen(Qt::red));
+  }
+  //U KP23 McElroy MEXRF
+  if(m_uKP23Line==nullptr)
+  {
+    m_uKP23Line = new QCPItemStraightLine(m_XRFPlot);
+    m_uKP23Line->point1->setCoords(115.580, 0); 
+    m_uKP23Line->point2->setCoords(115.580, 1);
+    m_uKP23Line->setPen(QPen(Qt::red));
+  }
   m_uKAlpha1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKAlpha2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta3Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta4Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKO23Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKP23Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   if(m_XRFUXrayCheckBox->isChecked())
   {
     KDevLogger::getInstance().logEvent("User selected XRF U x-rays check box");
@@ -4016,6 +4042,16 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
     QString tooltipText = "Pu K" + beta + "4I: 120.991 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
+  else if(item == m_puKO23Line)
+  {
+    QString tooltipText = "Pu KO23 121.543 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
+  else if(item == m_puKP23Line)
+  {
+    QString tooltipText = "Pu KP23 121.767 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
   else if(item == m_uKAlpha1Line)
   {
     QString alpha = QChar(0x03B1);
@@ -4050,6 +4086,16 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "4: 115.011 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
+  else if(item == m_uKO23Line)
+  {
+    QString tooltipText = "U KO23 115.377 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
+  else if(item == m_uKP23Line)
+  {
+    QString tooltipText = "U KP23 115.580 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_eu154_123Line)

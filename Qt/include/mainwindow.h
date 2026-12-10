@@ -752,12 +752,16 @@ private:
   QCPItemStraightLine* m_puKBeta2ILine;
   QCPItemStraightLine* m_puKBeta2IILine;
   QCPItemStraightLine* m_puKBeta4ILine;
+  QCPItemStraightLine* m_puKO23Line;
+  QCPItemStraightLine* m_puKP23Line;
   QCPItemStraightLine* m_uKAlpha1Line;
   QCPItemStraightLine* m_uKAlpha2Line;
   QCPItemStraightLine* m_uKBeta1Line;
   QCPItemStraightLine* m_uKBeta3Line;
   QCPItemStraightLine* m_uKBeta2Line;
   QCPItemStraightLine* m_uKBeta4Line;
+  QCPItemStraightLine* m_uKO23Line;
+  QCPItemStraightLine* m_uKP23Line;
   QCPItemStraightLine* m_eu154_123Line;
   QCPItemStraightLine* m_eu155_105Line;
 
