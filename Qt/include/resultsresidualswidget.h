@@ -43,7 +43,9 @@ public:
    **/
   void fill_graphs(const QVector<double>& a_dataX,
                    const QVector<double>& a_dataY,
-                   const QVector<double>& a_modelY);
+                   const QVector<double>& a_modelY,
+                   const QVector<double>& a_residualsX,
+                   const QVector<double>& a_residualsY);
 
   /**
    * Clear both plots (call before a new analysis).

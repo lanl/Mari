@@ -54,9 +54,11 @@ struct KLineFitResult
   double m_amplitude = 0.0;
   double m_chi2Red = 0.0;
   int    m_numChannels = 0;
-  std::vector<double> m_ROIEnergies;
-  std::vector<double> m_ROICounts;
-  std::vector<double> m_ROIModelCounts;
+  std::vector<double> m_fitROIEnergies;
+  std::vector<double> m_fitROIDataCounts;
+  std::vector<double> m_fitROIModelCounts;
+  std::vector<double> m_residualsX;
+  std::vector<double> m_residualsY;
 };
 
 struct KWidthModel

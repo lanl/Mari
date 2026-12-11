@@ -114,8 +114,8 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
             new RoiFitCost(e, a_counts[i], main->m_energy_keV, &grp)),
         nullptr, p);
     //store ROI data for plotting later
-    result.m_ROIEnergies.push_back(a_energies[i]);
-    result.m_ROICounts.push_back(a_counts[i]);
+    result.m_fitROIEnergies.push_back(a_energies[i]);
+    result.m_fitROIDataCounts.push_back(a_counts[i]);
   }
   result.m_numChannels = n;
   if (n < 12) { return result; }   // too few channels (5 params)
@@ -138,10 +138,10 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
   if (!summary.IsSolutionUsable()) { return result; }
 
   result.m_amplitude = p[0];
-  result.m_ROIModelCounts.reserve(result.m_ROIEnergies.size());
-  for (double e : result.m_ROIEnergies)
+  result.m_fitROIModelCounts.reserve(result.m_fitROIEnergies.size());
+  for (double e : result.m_fitROIEnergies)
   {
-    result.m_ROIModelCounts.push_back(group_model<double>(e, main->m_energy_keV, grp, p));
+    result.m_fitROIModelCounts.push_back(group_model<double>(e, main->m_energy_keV, grp, p));
   }
   result.m_shift_keV   = p[1];
   result.m_sigma_keV   = p[2];

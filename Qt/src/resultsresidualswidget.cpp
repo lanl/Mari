@@ -62,7 +62,9 @@ void ResultsResidualsWidget::clear()
 
 void ResultsResidualsWidget::fill_graphs(const QVector<double>& a_dataX,
                                          const QVector<double>& a_dataY,
-                                         const QVector<double>& a_modelY)
+                                         const QVector<double>& a_modelY,
+                                         const QVector<double>& a_residualsX,
+                                         const QVector<double>& a_residualsY)
 {
   clear();
   if (a_dataX.empty() || a_dataY.empty() ) 
@@ -79,6 +81,11 @@ void ResultsResidualsWidget::fill_graphs(const QVector<double>& a_dataX,
   m_resultsPlot->graph(1)->setLineStyle(QCPGraph::lsLine);
   m_resultsPlot->graph(1)->setPen(QPen(Qt::red));
 
+
+  m_residualsPlot->addGraph();
+  m_residualsPlot->graph(0)->setData(a_residualsX, a_residualsY);
+  m_residualsPlot->graph(0)->setLineStyle(QCPGraph::lsStepCenter);
+  m_residualsPlot->graph(0)->setPen(QPen(Qt::blue));
 
   m_resultsPlot->rescaleAxes();
   m_residualsPlot->rescaleAxes();

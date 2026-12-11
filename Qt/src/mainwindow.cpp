@@ -2957,53 +2957,67 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   }
 
   const KLineFitResult& roi1 = a_fwhmCalResults[0];
-  if (roi1.m_ROIEnergies.empty()) 
+  if (roi1.m_fitROIEnergies.empty()) 
   {
     return;
   }
-  QVector<double> dataX(roi1.m_ROIEnergies.begin(), roi1.m_ROIEnergies.end());
-  QVector<double> dataY(roi1.m_ROICounts.begin(),   roi1.m_ROICounts.end());
-  QVector<double> modelY(roi1.m_ROIModelCounts.begin(), roi1.m_ROIModelCounts.end());
-  m_FWHMROI1->fill_graphs(dataX, dataY, modelY);
+  QVector<double> dataX(roi1.m_fitROIEnergies.begin(), roi1.m_fitROIEnergies.end());
+  QVector<double> dataY(roi1.m_fitROIDataCounts.begin(),   roi1.m_fitROIDataCounts.end());
+  QVector<double> modelY(roi1.m_fitROIModelCounts.begin(), roi1.m_fitROIModelCounts.end());
+  QVector<double> residualsX(roi1.m_residualsX.begin(), roi1.m_residualsX.end());
+  QVector<double> residualsY(roi1.m_residualsY.begin(), roi1.m_residualsY.end());
+  m_FWHMROI1->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 
   const KLineFitResult& roi2 = a_fwhmCalResults[1];
-  if (roi2.m_ROIEnergies.empty()) 
+  if (roi2.m_fitROIEnergies.empty()) 
   {
     return;
   }
   dataX.clear();
   dataY.clear();
   modelY.clear();
-  dataX.assign(roi2.m_ROIEnergies.begin(), roi2.m_ROIEnergies.end());
-  dataY.assign(roi2.m_ROICounts.begin(),   roi2.m_ROICounts.end());
-  modelY.assign(roi2.m_ROIModelCounts.begin(), roi2.m_ROIModelCounts.end());
-  m_FWHMROI2->fill_graphs(dataX, dataY, modelY);
+  residualsX.clear();
+  residualsY.clear();
+  dataX.assign(roi2.m_fitROIEnergies.begin(), roi2.m_fitROIEnergies.end());
+  dataY.assign(roi2.m_fitROIDataCounts.begin(),   roi2.m_fitROIDataCounts.end());
+  modelY.assign(roi2.m_fitROIModelCounts.begin(), roi2.m_fitROIModelCounts.end());
+  residualsX.assign(roi2.m_residualsX.begin(), roi2.m_residualsX.end());
+  residualsY.assign(roi2.m_residualsY.begin(), roi2.m_residualsY.end());
+  m_FWHMROI2->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 
   const KLineFitResult& roi3 = a_fwhmCalResults[2];
-  if (roi3.m_ROIEnergies.empty()) 
+  if (roi3.m_fitROIEnergies.empty()) 
   {
     return;
   }
   dataX.clear();
   dataY.clear();
   modelY.clear();
-  dataX.assign(roi3.m_ROIEnergies.begin(), roi3.m_ROIEnergies.end());
-  dataY.assign(roi3.m_ROICounts.begin(),   roi3.m_ROICounts.end());
-  modelY.assign(roi3.m_ROIModelCounts.begin(), roi3.m_ROIModelCounts.end());
-  m_FWHMROI3->fill_graphs(dataX, dataY, modelY);
+  residualsX.clear();
+  residualsY.clear();
+  dataX.assign(roi3.m_fitROIEnergies.begin(), roi3.m_fitROIEnergies.end());
+  dataY.assign(roi3.m_fitROIDataCounts.begin(),   roi3.m_fitROIDataCounts.end());
+  modelY.assign(roi3.m_fitROIModelCounts.begin(), roi3.m_fitROIModelCounts.end());
+  residualsX.assign(roi3.m_residualsX.begin(), roi3.m_residualsX.end());
+  residualsY.assign(roi3.m_residualsY.begin(), roi3.m_residualsY.end());
+  m_FWHMROI3->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 
   const KLineFitResult& roi4 = a_fwhmCalResults[3];
-  if (roi4.m_ROIEnergies.empty()) 
+  if (roi4.m_fitROIEnergies.empty()) 
   {
     return;
   }
   dataX.clear();
   dataY.clear();
   modelY.clear();
-  dataX.assign(roi4.m_ROIEnergies.begin(), roi4.m_ROIEnergies.end());
-  dataY.assign(roi4.m_ROICounts.begin(),   roi4.m_ROICounts.end());
-  modelY.assign(roi4.m_ROIModelCounts.begin(), roi4.m_ROIModelCounts.end());
-  m_FWHMROI4->fill_graphs(dataX, dataY, modelY);
+  residualsX.clear();
+  residualsY.clear();
+  dataX.assign(roi4.m_fitROIEnergies.begin(), roi4.m_fitROIEnergies.end());
+  dataY.assign(roi4.m_fitROIDataCounts.begin(),   roi4.m_fitROIDataCounts.end());
+  modelY.assign(roi4.m_fitROIModelCounts.begin(), roi4.m_fitROIModelCounts.end());
+  residualsX.assign(roi4.m_residualsX.begin(), roi4.m_residualsX.end());
+  residualsY.assign(roi4.m_residualsY.begin(), roi4.m_residualsY.end());
+  m_FWHMROI4->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 }
 
 

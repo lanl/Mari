@@ -248,6 +248,16 @@ void KAnalysisWorker::process_results()
 
   if (m_FWHMCalResults) 
   {
+    //calculate the residuals and add to XRF results
+    std::vector<double> residualX;
+    for(int i = 0; i < m_FWHMCalResults.value().size(); ++i)
+    {
+      std::vector<double> residualY = KMath::calculate_normalized_residuals<KLineFitResult>(m_FWHMCalResults.value().at(i),
+                                                                                            residualX);
+      m_FWHMCalResults.value().at(i).m_residualsX = residualX;
+      m_FWHMCalResults.value().at(i).m_residualsY = residualY;
+    }
+
     //Send FWHM cal results to the Results Manager
     connect(this, &KAnalysisWorker::send_FWHM_cal_results, 
             &KResultsManager::getInstance(), &KResultsManager::receive_FWHM_calibration_results);
