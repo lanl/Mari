@@ -44,6 +44,7 @@ perform publicly and display publicly, and to permit others to do so.
 //Project Qt includes
 #include "loadspectrumdialog.h"
 #include "analyzedialog.h"
+#include "katomicdata.h"
 #include "calibratekeddialog.h"
 #include "calibratexrfdialog.h"
 #include "calibratexrfresultsdialog.h"
@@ -750,24 +751,28 @@ private:
   QCPItemStraightLine* m_puKEdgeLine;
   QCPItemStraightLine* m_uKEdgeLine;
 
-  QCPItemStraightLine* m_puKAlpha1Line;
-  QCPItemStraightLine* m_puKAlpha2Line;
-  QCPItemStraightLine* m_puKAlpha3Line;
-  QCPItemStraightLine* m_puKBeta1Line;
-  QCPItemStraightLine* m_puKBeta3Line;
-  QCPItemStraightLine* m_puKBeta2ILine;
-  QCPItemStraightLine* m_puKBeta2IILine;
-  QCPItemStraightLine* m_puKBeta4ILine;
-  QCPItemStraightLine* m_puKO23Line;
-  QCPItemStraightLine* m_puKP23Line;
-  QCPItemStraightLine* m_uKAlpha1Line;
-  QCPItemStraightLine* m_uKAlpha2Line;
-  QCPItemStraightLine* m_uKBeta1Line;
-  QCPItemStraightLine* m_uKBeta3Line;
-  QCPItemStraightLine* m_uKBeta2Line;
-  QCPItemStraightLine* m_uKBeta4Line;
-  QCPItemStraightLine* m_uKO23Line;
-  QCPItemStraightLine* m_uKP23Line;
+  QCPItemLine* m_puKAlpha1Line;
+  QCPItemLine* m_puKAlpha2Line;
+  QCPItemLine* m_puKAlpha3Line;
+  QCPItemLine* m_puKBeta1Line;
+  QCPItemLine* m_puKBeta2Line;
+  QCPItemLine* m_puKBeta3Line;
+  QCPItemLine* m_puKBeta4Line;
+  QCPItemLine* m_puKBeta5Line;
+  QCPItemLine* m_puKO23Line;
+  QCPItemLine* m_puKP23Line;
+
+  QCPItemLine* m_uKAlpha1Line;
+  QCPItemLine* m_uKAlpha2Line;
+  QCPItemLine* m_uKAlpha3Line;
+  QCPItemLine* m_uKBeta1Line;
+  QCPItemLine* m_uKBeta3Line;
+  QCPItemLine* m_uKBeta2Line;
+  QCPItemLine* m_uKBeta4Line;
+  QCPItemLine* m_uKBeta5Line;
+  QCPItemLine* m_uKO23Line;
+  QCPItemLine* m_uKP23Line;
+
   QCPItemStraightLine* m_eu154_123Line;
   QCPItemStraightLine* m_eu155_105Line;
 

@@ -9,18 +9,20 @@ MainWindow::MainWindow(QWidget *parent)
   m_puKAlpha2Line(nullptr),
   m_puKAlpha3Line(nullptr),
   m_puKBeta1Line(nullptr),
+  m_puKBeta2Line(nullptr),
   m_puKBeta3Line(nullptr),
-  m_puKBeta2ILine(nullptr),
-  m_puKBeta2IILine(nullptr),
-  m_puKBeta4ILine(nullptr),
+  m_puKBeta4Line(nullptr),
+  m_puKBeta5Line(nullptr),
   m_puKO23Line(nullptr),
   m_puKP23Line(nullptr),
   m_uKAlpha1Line(nullptr),
   m_uKAlpha2Line(nullptr),
+  m_uKAlpha3Line(nullptr),
   m_uKBeta1Line(nullptr),
   m_uKBeta3Line(nullptr),
   m_uKBeta2Line(nullptr),
   m_uKBeta4Line(nullptr),
+  m_uKBeta5Line(nullptr),
   m_uKO23Line(nullptr),
   m_uKP23Line(nullptr),
   m_eu154_123Line(nullptr),
@@ -3539,94 +3541,180 @@ void MainWindow::on_KED_U_KEdge_checkBox_toggled()
 
 void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
 {
-  //Pu K-Alpha_1 McElroy MEXRF
+  const double minHeight = 0.95;
+  //Pu K-Alpha_1 
   if(m_puKAlpha1Line==nullptr) 
   {
-    m_puKAlpha1Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKAlpha1Line->point1->setCoords(103.734, 0);
-    m_puKAlpha1Line->point2->setCoords(103.734, 1);
+    m_puKAlpha1Line = new QCPItemLine(m_XRFPlot);
+    m_puKAlpha1Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha1Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha1Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha1Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha1Line->start->setCoords(KAtomicData::m_puKalpha1_energy, 1.0);
+    m_puKAlpha1Line->end->setCoords(KAtomicData::m_puKalpha1_energy, 0.0);//max
     m_puKAlpha1Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Alpha_2 McElroy MEXRF
+  //Pu K-Alpha_2 
   if(m_puKAlpha2Line==nullptr) 
   {
-    m_puKAlpha2Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKAlpha2Line->point1->setCoords(99.5232, 0);
-    m_puKAlpha2Line->point2->setCoords(99.5232, 1);
+    double height = 1. - KAtomicData::m_puKalpha2_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKAlpha2Line = new QCPItemLine(m_XRFPlot);
+    m_puKAlpha2Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha2Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha2Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha2Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha2Line->start->setCoords(KAtomicData::m_puKalpha2_energy, 1.0);
+    m_puKAlpha2Line->end->setCoords(KAtomicData::m_puKalpha2_energy, height);
     m_puKAlpha2Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Alpha_3 McElroy MEXRF
+  //Pu K-Alpha_3 
   if(m_puKAlpha3Line==nullptr) 
   {
-    m_puKAlpha3Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKAlpha3Line->point1->setCoords(98.6815, 0);
-    m_puKAlpha3Line->point2->setCoords(98.6815, 1);
+    double height = 1. - KAtomicData::m_puKalpha3_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKAlpha3Line = new QCPItemLine(m_XRFPlot);
+    m_puKAlpha3Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha3Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha3Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKAlpha3Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKAlpha3Line->start->setCoords(KAtomicData::m_puKalpha3_energy, 1.0);
+    m_puKAlpha3Line->end->setCoords(KAtomicData::m_puKalpha3_energy, height);
     m_puKAlpha3Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Beta_1 McElroy MEXRF
+  //Pu K-Beta_1
   if(m_puKBeta1Line==nullptr)
   {
-    m_puKBeta1Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKBeta1Line->point1->setCoords(117.2437, 0); 
-    m_puKBeta1Line->point2->setCoords(117.2437, 1);
+    double height = 1. - KAtomicData::m_puKbeta1_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKBeta1Line = new QCPItemLine(m_XRFPlot);
+    m_puKBeta1Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta1Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta1Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta1Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta1Line->start->setCoords(KAtomicData::m_puKbeta1_energy, 1.0);
+    m_puKBeta1Line->end->setCoords(KAtomicData::m_puKbeta1_energy, height);
     m_puKBeta1Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Beta_3 McElroy MEXRF
+  //Pu K-Beta_2
+  if(m_puKBeta2Line==nullptr)
+  {
+    double height = 1. - KAtomicData::m_puKbeta2_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKBeta2Line = new QCPItemLine(m_XRFPlot);
+    m_puKBeta2Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta2Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta2Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta2Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta2Line->start->setCoords(KAtomicData::m_puKbeta2_energy, 1.0);
+    m_puKBeta2Line->end->setCoords(KAtomicData::m_puKbeta2_energy, height);
+    m_puKBeta2Line->setPen(QPen(Qt::black));
+  }
+  //Pu K-Beta_3
   if(m_puKBeta3Line==nullptr)
   {
-    m_puKBeta3Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKBeta3Line->point1->setCoords(116.2518, 0); 
-    m_puKBeta3Line->point2->setCoords(116.2518, 1);
+    double height = 1. - KAtomicData::m_puKbeta3_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKBeta3Line = new QCPItemLine(m_XRFPlot);
+    m_puKBeta3Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta3Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta3Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta3Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta3Line->start->setCoords(KAtomicData::m_puKbeta3_energy, 1.0);
+    m_puKBeta3Line->end->setCoords(KAtomicData::m_puKbeta3_energy, height);
     m_puKBeta3Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Beta_2I Zchornak
-  if(m_puKBeta2ILine==nullptr)
+  //Pu K-Beta_4 
+  if(m_puKBeta4Line==nullptr)
   {
-    m_puKBeta2ILine = new QCPItemStraightLine(m_XRFPlot);
-    m_puKBeta2ILine->point1->setCoords(120.674, 0); 
-    m_puKBeta2ILine->point2->setCoords(120.674, 1);
-    m_puKBeta2ILine->setPen(QPen(Qt::black));
+    double height = 1. - KAtomicData::m_puKbeta4_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKBeta4Line = new QCPItemLine(m_XRFPlot);
+    m_puKBeta4Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta4Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta4Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta4Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta4Line->start->setCoords(KAtomicData::m_puKbeta4_energy, 1.0);
+    m_puKBeta4Line->end->setCoords(KAtomicData::m_puKbeta4_energy, height);
+    m_puKBeta4Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Beta_2II Zchornak
-  if(m_puKBeta2IILine==nullptr)
+  //Pu K-Beta_5 
+  if(m_puKBeta5Line==nullptr)
   {
-    m_puKBeta2IILine = new QCPItemStraightLine(m_XRFPlot);
-    m_puKBeta2IILine->point1->setCoords(120.4052, 0); 
-    m_puKBeta2IILine->point2->setCoords(120.4052, 1);
-    m_puKBeta2IILine->setPen(QPen(Qt::black));
+    double height = 1. - KAtomicData::m_puKbeta5_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKBeta5Line = new QCPItemLine(m_XRFPlot);
+    m_puKBeta5Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta5Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta5Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKBeta5Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKBeta5Line->start->setCoords(KAtomicData::m_puKbeta5_energy, 1.0);
+    m_puKBeta5Line->end->setCoords(KAtomicData::m_puKbeta5_energy, height);
+    m_puKBeta5Line->setPen(QPen(Qt::black));
   }
-  //Pu K-Beta_4I McElroy MEXRF
-  if(m_puKBeta4ILine==nullptr)
-  {
-    m_puKBeta4ILine = new QCPItemStraightLine(m_XRFPlot);
-    m_puKBeta4ILine->point1->setCoords(120.991, 0); 
-    m_puKBeta4ILine->point2->setCoords(120.991, 1);
-    m_puKBeta4ILine->setPen(QPen(Qt::black));
-  }
-  //Pu KO23 McElroy MEXRF
+  //Pu KO23 
   if(m_puKO23Line==nullptr)
   {
-    m_puKO23Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKO23Line->point1->setCoords(121.543, 0); 
-    m_puKO23Line->point2->setCoords(121.543, 1);
+    double height = 1. - KAtomicData::m_puKO23_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKO23Line = new QCPItemLine(m_XRFPlot);
+    m_puKO23Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKO23Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKO23Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKO23Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKO23Line->start->setCoords(KAtomicData::m_puKO23_energy, 1.0);
+    m_puKO23Line->end->setCoords(KAtomicData::m_puKO23_energy, height);
     m_puKO23Line->setPen(QPen(Qt::black));
   }
-  //Pu KP23 McElroy MEXRF
+  //Pu KP23 
   if(m_puKP23Line==nullptr)
   {
-    m_puKP23Line = new QCPItemStraightLine(m_XRFPlot);
-    m_puKP23Line->point1->setCoords(121.767, 0); 
-    m_puKP23Line->point2->setCoords(121.767, 1);
+    double height = 1. - KAtomicData::m_puKP23_yield/KAtomicData::m_puKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_puKP23Line = new QCPItemLine(m_XRFPlot);
+    m_puKP23Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKP23Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKP23Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_puKP23Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_puKP23Line->start->setCoords(KAtomicData::m_puKP23_energy, 1.0);
+    m_puKP23Line->end->setCoords(KAtomicData::m_puKP23_energy, height);
     m_puKP23Line->setPen(QPen(Qt::black));
   }
   m_puKAlpha1Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKAlpha2Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKAlpha3Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKBeta1Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta2Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKBeta3Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
-  m_puKBeta2ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
-  m_puKBeta2IILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
-  m_puKBeta4ILine->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta4Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
+  m_puKBeta5Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKO23Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   m_puKP23Line->setVisible(m_XRFPuXrayCheckBox->isChecked());
   if(m_XRFPuXrayCheckBox->isChecked())
@@ -3642,77 +3730,181 @@ void MainWindow::on_XRF_Pu_xray_checkBox_toggled()
 
 void MainWindow::on_XRF_U_xray_checkBox_toggled()
 {
-  //U K-Alpha_1 McElroy MEXRF
+  const double minHeight = 0.95;
+  //U K-Alpha_1 
   if(m_uKAlpha1Line==nullptr)
   {
-    m_uKAlpha1Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKAlpha1Line->point1->setCoords(98.434, 0); 
-    m_uKAlpha1Line->point2->setCoords(98.434, 1);
+    m_uKAlpha1Line = new QCPItemLine(m_XRFPlot);
+    m_uKAlpha1Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha1Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha1Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha1Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha1Line->start->setCoords(KAtomicData::m_uKalpha1_energy, 1.0);
+    m_uKAlpha1Line->end->setCoords(KAtomicData::m_uKalpha1_energy, 0.0);//max
     m_uKAlpha1Line->setPen(QPen(Qt::red));
   }
-  //U K-Alpha_2 McElroy MEXRF
+  //U K-Alpha_2 
   if(m_uKAlpha2Line==nullptr)
   {
-    m_uKAlpha2Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKAlpha2Line->point1->setCoords(94.654, 0); 
-    m_uKAlpha2Line->point2->setCoords(94.654, 1);
+    double height = 1. - KAtomicData::m_uKalpha2_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKAlpha2Line = new QCPItemLine(m_XRFPlot);
+    m_uKAlpha2Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha2Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha2Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha2Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha2Line->start->setCoords(KAtomicData::m_uKalpha2_energy, 1.0);
+    m_uKAlpha2Line->end->setCoords(KAtomicData::m_uKalpha2_energy, height);
     m_uKAlpha2Line->setPen(QPen(Qt::red));
   }
-  //U K-Beta_1 McElroy MEXRF
+  //U K-Alpha_3 
+  if(m_uKAlpha3Line==nullptr)
+  {
+    double height = 1. - KAtomicData::m_uKalpha3_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKAlpha3Line = new QCPItemLine(m_XRFPlot);
+    m_uKAlpha3Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha3Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha3Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKAlpha3Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKAlpha3Line->start->setCoords(KAtomicData::m_uKalpha3_energy, 1.0);
+    m_uKAlpha3Line->end->setCoords(KAtomicData::m_uKalpha3_energy, height);
+    m_uKAlpha3Line->setPen(QPen(Qt::red));
+  }
+  //U K-Beta_1 
   if(m_uKBeta1Line==nullptr)
   {
-    m_uKBeta1Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKBeta1Line->point1->setCoords(111.298, 0); 
-    m_uKBeta1Line->point2->setCoords(111.298, 1);
+    double height = 1. - KAtomicData::m_uKbeta1_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKBeta1Line = new QCPItemLine(m_XRFPlot);
+    m_uKBeta1Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta1Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta1Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta1Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta1Line->start->setCoords(KAtomicData::m_uKbeta1_energy, 1.0);
+    m_uKBeta1Line->end->setCoords(KAtomicData::m_uKbeta1_energy, height);
     m_uKBeta1Line->setPen(QPen(Qt::red));
   }
 
-  //U K-Beta_2 McElroy MEXRF
+  //U K-Beta_2 
   if(m_uKBeta2Line==nullptr)
   {
-    m_uKBeta2Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKBeta2Line->point1->setCoords(114.445, 0); 
-    m_uKBeta2Line->point2->setCoords(114.445, 1);
+    double height = 1. - KAtomicData::m_uKbeta2_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKBeta2Line = new QCPItemLine(m_XRFPlot);
+    m_uKBeta2Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta2Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta2Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta2Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta2Line->start->setCoords(KAtomicData::m_uKbeta2_energy, 1.0);
+    m_uKBeta2Line->end->setCoords(KAtomicData::m_uKbeta2_energy, height);
     m_uKBeta2Line->setPen(QPen(Qt::red));
   }
-  //U K-Beta_3 McElroy MEXRF
+  //U K-Beta_3 
   if(m_uKBeta3Line==nullptr)
   {
-    m_uKBeta3Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKBeta3Line->point1->setCoords(110.421, 0); 
-    m_uKBeta3Line->point2->setCoords(110.421, 1);
+    double height = 1. - KAtomicData::m_uKbeta3_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKBeta3Line = new QCPItemLine(m_XRFPlot);
+    m_uKBeta3Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta3Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta3Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta3Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta3Line->start->setCoords(KAtomicData::m_uKbeta3_energy, 1.0);
+    m_uKBeta3Line->end->setCoords(KAtomicData::m_uKbeta3_energy, height);
     m_uKBeta3Line->setPen(QPen(Qt::red));
   }
-  //U K-Beta_4 McElroy MEXRF
+  //U K-Beta_4 
   if(m_uKBeta4Line==nullptr)
   {
-    m_uKBeta4Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKBeta4Line->point1->setCoords(114.844, 0); 
-    m_uKBeta4Line->point2->setCoords(114.844, 1);
+    double height = 1. - KAtomicData::m_uKbeta4_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKBeta4Line = new QCPItemLine(m_XRFPlot);
+    m_uKBeta4Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta4Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta4Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta4Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta4Line->start->setCoords(KAtomicData::m_uKbeta4_energy, 1.0);
+    m_uKBeta4Line->end->setCoords(KAtomicData::m_uKbeta4_energy, height);
     m_uKBeta4Line->setPen(QPen(Qt::red));
   }
-  //U KO23 McElroy MEXRF
+  //U K-Beta_5 
+  if(m_uKBeta5Line==nullptr)
+  {
+    double height = 1. - KAtomicData::m_uKbeta5_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKBeta5Line = new QCPItemLine(m_XRFPlot);
+    m_uKBeta5Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta5Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta5Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKBeta5Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKBeta5Line->start->setCoords(KAtomicData::m_uKbeta5_energy, 1.0);
+    m_uKBeta5Line->end->setCoords(KAtomicData::m_uKbeta5_energy, height);
+    m_uKBeta5Line->setPen(QPen(Qt::red));
+  }
+  //U KO23 
   if(m_uKO23Line==nullptr)
   {
-    m_uKO23Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKO23Line->point1->setCoords(115.377, 0); 
-    m_uKO23Line->point2->setCoords(115.377, 1);
+    double height = 1. - KAtomicData::m_uKO23_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKO23Line = new QCPItemLine(m_XRFPlot);
+    m_uKO23Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKO23Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKO23Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKO23Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKO23Line->start->setCoords(KAtomicData::m_uKO23_energy, 1.0);
+    m_uKO23Line->end->setCoords(KAtomicData::m_uKO23_energy, height);
     m_uKO23Line->setPen(QPen(Qt::red));
   }
-  //U KP23 McElroy MEXRF
+  //U KP23 
   if(m_uKP23Line==nullptr)
   {
-    m_uKP23Line = new QCPItemStraightLine(m_XRFPlot);
-    m_uKP23Line->point1->setCoords(115.580, 0); 
-    m_uKP23Line->point2->setCoords(115.580, 1);
+    double height = 1. - KAtomicData::m_uKP23_yield/KAtomicData::m_uKalpha1_yield;
+    if(height > minHeight)
+    {
+      height = minHeight;
+    }
+    m_uKP23Line = new QCPItemLine(m_XRFPlot);
+    m_uKP23Line->start->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKP23Line->start->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKP23Line->end->setTypeX(QCPItemPosition::ptPlotCoords);
+    m_uKP23Line->end->setTypeY(QCPItemPosition::ptAxisRectRatio);
+    m_uKP23Line->start->setCoords(KAtomicData::m_uKP23_energy, 1.0);
+    m_uKP23Line->end->setCoords(KAtomicData::m_uKP23_energy, height);
     m_uKP23Line->setPen(QPen(Qt::red));
   }
   m_uKAlpha1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKAlpha2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKAlpha3Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta1Line->setVisible(m_XRFUXrayCheckBox->isChecked());
-  m_uKBeta3Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta2Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta3Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKBeta4Line->setVisible(m_XRFUXrayCheckBox->isChecked());
+  m_uKBeta5Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKO23Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   m_uKP23Line->setVisible(m_XRFUXrayCheckBox->isChecked());
   if(m_XRFUXrayCheckBox->isChecked())
@@ -4067,25 +4259,19 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
   if(item == m_puKAlpha1Line)
   {
     QString alpha = QChar(0x03B1);
-    QString tooltipText = "Pu K" + alpha + "1: 103.734 keV";
+    QString tooltipText = "Pu K" + alpha + "1: " + QString::number(103.734) +" keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
-  if(item == m_puKAlpha2Line)
+  else if(item == m_puKAlpha2Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "Pu K" + alpha + "2: 99.5232 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
-  if(item == m_puKAlpha3Line)
+  else if(item == m_puKAlpha3Line)
   {
     QString alpha = QChar(0x03B1);
     QString tooltipText = "Pu K" + alpha + "3: 98.615 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
-  }
-  else if(item == m_puKBeta3Line)
-  {
-    QString beta = QChar(0x03B2);
-    QString tooltipText = "Pu K" + beta + "3: 116.241 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKBeta1Line)
@@ -4094,22 +4280,28 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
     QString tooltipText = "Pu K" + beta + "1: 117.232 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
-  else if(item == m_puKBeta2ILine)
+  else if(item == m_puKBeta2Line)
   {
     QString beta = QChar(0x03B2);
-    QString tooltipText = "Pu K" + beta + "2I: 120.674 keV";
+    QString tooltipText = "Pu K" + beta + "2: 120.674 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
-  else if(item == m_puKBeta2IILine)
+  else if(item == m_puKBeta3Line)
   {
     QString beta = QChar(0x03B2);
-    QString tooltipText = "Pu K" + beta + "2II: 120.4052 keV";
+    QString tooltipText = "Pu K" + beta + "3: 116.241 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
-  else if(item == m_puKBeta4ILine)
+  else if(item == m_puKBeta4Line)
   {
     QString beta = QChar(0x03B2);
-    QString tooltipText = "Pu K" + beta + "4I: 120.991 keV";
+    QString tooltipText = "Pu K" + beta + "4: 120.4052 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
+  else if(item == m_puKBeta5Line)
+  {
+    QString beta = QChar(0x03B2);
+    QString tooltipText = "Pu K" + beta + "5: 120.991 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_puKO23Line)
@@ -4134,16 +4326,16 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
     QString tooltipText = "U K" + alpha + "2: 94.653 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
+  else if(item == m_uKAlpha3Line)
+  {
+    QString alpha = QChar(0x03B1);
+    QString tooltipText = "U K" + alpha + "3: 94.653 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
   else if(item == m_uKBeta1Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "1: 111.296 keV";
-    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
-  }
-  else if(item == m_uKBeta3Line)
-  {
-    QString beta = QChar(0x03B2);
-    QString tooltipText = "U K" + beta + "3: 110.416 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKBeta2Line)
@@ -4152,10 +4344,22 @@ void MainWindow::on_XRF_item_clicked(QCPAbstractItem *item, QMouseEvent *event)
     QString tooltipText = "U K" + beta + "2: 114.117 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
+  else if(item == m_uKBeta3Line)
+  {
+    QString beta = QChar(0x03B2);
+    QString tooltipText = "U K" + beta + "3: 110.416 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
   else if(item == m_uKBeta4Line)
   {
     QString beta = QChar(0x03B2);
     QString tooltipText = "U K" + beta + "4: 115.011 keV";
+    QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
+  }
+  else if(item == m_uKBeta5Line)
+  {
+    QString beta = QChar(0x03B2);
+    QString tooltipText = "U K" + beta + "5: 115.011 keV";
     QToolTip::showText(event->globalPos(), tooltipText, m_XRFPlot);
   }
   else if(item == m_uKO23Line)
