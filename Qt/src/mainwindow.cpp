@@ -89,8 +89,7 @@ MainWindow::MainWindow(QWidget *parent)
   connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_results, this, &MainWindow::print_KED_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_results, this, &MainWindow::print_XRF_results);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_FWHM_calibration_results, this, &MainWindow::print_FWHM_cal_results);
-  //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
-  //connect(&KResultsManager::getInstance(), &KResultsManager::send_XRF_calibration_results, this, &MainWindow::display_XRF_cal_results);
+  connect(&KResultsManager::getInstance(), &KResultsManager::send_FWHM_model, this, &MainWindow::print_FWHM_model);
   connect(&KResultsManager::getInstance(), &KResultsManager::send_results_summary, this, &MainWindow::print_results_summary);
   connect(m_KEDPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(on_ked_mouse_pressed(QMouseEvent*)));
   connect(m_KEDPlot, SIGNAL(mouseRelease(QMouseEvent*)), this, SLOT(on_ked_mouse_released(QMouseEvent*)));
@@ -99,7 +98,6 @@ MainWindow::MainWindow(QWidget *parent)
   connect(this, &MainWindow::KED_widget_status, &KKEDPlotManager::getInstance(), &KKEDPlotManager::set_widget_status);
   connect(this, &MainWindow::XRF_widget_status, &KXRFPlotManager::getInstance(), &KXRFPlotManager::set_widget_status);
   connect(&KKEDPlotManager::getInstance(), &KKEDPlotManager::plot_fit_too_signal, this, &MainWindow::plot_KED_fit_curve);
-  //connect(&KResultsManager::getInstance(), &KResultsManager::send_KED_calibration_results, this, &MainWindow::display_KED_cal_results);
   connect(&KRunManager::getInstance(), &KRunManager::send_cal_XRF_success, this, &MainWindow::display_XRF_cal_results);
 }
 
@@ -1980,15 +1978,15 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
 
   //Horizontal layout for final FWHM plot
   QHBoxLayout* fwhmCalPlotHLayout = new QHBoxLayout();
-  m_fwhmPlotResultsPlot = new QCustomPlot(this);
-  //m_fwhmPlotResultsPlot->yAxis->setLabelFont(labelFontY);
-  m_fwhmPlotResultsPlot->xAxis->setTickLabels(false);
-  m_fwhmPlotResultsPlot->xAxis->setLabel("");
-  m_fwhmPlotResultsPlot->yAxis->setLabel("Counts");
-  m_fwhmPlotResultsPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
+  m_FWHMModelPlot = new QCustomPlot(this);
+  //m_FWHMModelPlot->yAxis->setLabelFont(labelFontY);
+  m_FWHMModelPlot->xAxis->setTickLabels(false);
+  m_FWHMModelPlot->xAxis->setLabel("Energy (keV)");
+  m_FWHMModelPlot->yAxis->setLabel("FWHM (keV)");
+  m_FWHMModelPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
   //
   fwhmCalPlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmCalPlotHLayout->addWidget(m_fwhmPlotResultsPlot);
+  fwhmCalPlotHLayout->addWidget(m_FWHMModelPlot);
   fwhmCalPlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
 //  // Make plot areas align
@@ -2016,9 +2014,9 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
 //          m_fwhmROI1ResultsPlot, SLOT(replot()));
 
   //Add the H layouts to the V layout
-  fwhmCalVLayout->addLayout(fwhmROI12PlotHLayout);
-  fwhmCalVLayout->addLayout(fwhmROI34PlotHLayout);
-  fwhmCalVLayout->addLayout(fwhmCalPlotHLayout);
+  fwhmCalVLayout->addLayout(fwhmROI12PlotHLayout, 1);
+  fwhmCalVLayout->addLayout(fwhmROI34PlotHLayout, 1);
+  fwhmCalVLayout->addLayout(fwhmCalPlotHLayout, 1);
 
   return fwhmCalResultsPage;
 }
@@ -3018,6 +3016,64 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   residualsX.assign(roi4.m_residualsX.begin(), roi4.m_residualsX.end());
   residualsY.assign(roi4.m_residualsY.begin(), roi4.m_residualsY.end());
   m_FWHMROI4->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
+}
+
+void MainWindow::print_FWHM_model(const KWidthModel& a_FWHMModel)
+{
+  if (!m_FWHMModelPlot || a_FWHMModel.m_pointEnergies.empty())
+  {
+    return;
+  }
+
+  m_FWHMModelPlot->clearPlottables();   // also removes the error bars
+  m_FWHMModelPlot->clearGraphs();
+
+  // split points into used / rejected so they get different colors
+  QVector<double> usedX, usedY, usedErr, rejX, rejY, rejErr;
+  for (std::size_t i = 0; i < a_FWHMModel.m_pointEnergies.size(); ++i)
+  {
+    const bool used = a_FWHMModel.m_pointUsed[i];
+    (used ? usedX   : rejX).push_back(a_FWHMModel.m_pointEnergies[i]);
+    (used ? usedY   : rejY).push_back(a_FWHMModel.m_pointFWHM[i]);
+    (used ? usedErr : rejErr).push_back(a_FWHMModel.m_pointFWHMErr[i]);
+  }
+
+  auto addPoints = [this](const QVector<double>& x, const QVector<double>& y,
+                          const QVector<double>& err, const QColor& color)
+  {
+    if (x.isEmpty()) { return; }
+    QCPGraph* g = m_FWHMModelPlot->addGraph();
+    g->setData(x, y);
+    g->setLineStyle(QCPGraph::lsNone);
+    g->setScatterStyle(QCPScatterStyle(QCPScatterStyle::ssCircle, color, 7));
+
+    QCPErrorBars* bars = new QCPErrorBars(m_FWHMModelPlot->xAxis, m_FWHMModelPlot->yAxis);
+    bars->setAntialiased(false);
+    bars->setDataPlottable(g);
+    bars->setData(err);
+    bars->setPen(QPen(color));
+  };
+  addPoints(usedX, usedY, usedErr, Qt::blue);
+  addPoints(rejX,  rejY,  rejErr,  Qt::gray);
+
+  // model curve, evaluated on a fine grid over the data range plus 5 keV of padding
+  const auto mm = std::minmax_element(a_FWHMModel.m_pointEnergies.begin(),
+                                      a_FWHMModel.m_pointEnergies.end());
+  const double lo = *mm.first - 5.0;
+  const double hi = *mm.second + 5.0;
+  QVector<double> curveX, curveY;
+  for (int i = 0; i <= 200; ++i)
+  {
+    const double e = lo + (hi - lo) * i / 200.0;
+    curveX.push_back(e);
+    curveY.push_back(a_FWHMModel.fwhm_at(e));
+  }
+  QCPGraph* line = m_FWHMModelPlot->addGraph();
+  line->setData(curveX, curveY);
+  line->setPen(QPen(Qt::red, 2));
+
+  m_FWHMModelPlot->rescaleAxes();
+  m_FWHMModelPlot->replot();
 }
 
 

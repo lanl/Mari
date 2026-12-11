@@ -65,6 +65,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include <chrono>
 #include <format> 
 #include <iostream>
+#include <algorithm>
 
 /*
   Class for applciation main window
@@ -196,6 +197,11 @@ public slots:
    * If the FWHM calibration succeded, display results
    **/
   void print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults);
+
+  /**
+   * If the FWHM calibration succeded, display the model
+   **/
+  void print_FWHM_model(const KWidthModel& a_FWHMModel);
 
 private slots:
   /**
@@ -834,7 +840,7 @@ private:
   ResultsResidualsWidget* m_FWHMROI2;
   ResultsResidualsWidget* m_FWHMROI3;
   ResultsResidualsWidget* m_FWHMROI4;
-  QCustomPlot* m_fwhmPlotResultsPlot;
+  QCustomPlot* m_FWHMModelPlot;
 
   //Relative Efficiency Results Page
   QCustomPlot* m_relEffResultsPlot;

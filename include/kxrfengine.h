@@ -119,6 +119,7 @@ signals:
   void send_Ceres_results(const KCeresResults& a_results);
   void send_XRF_results(const KXRFResults& a_results);
   void send_FWHM_cal_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
+  void send_FWHM_model(const KWidthModel& a_FWHMModel);
   void fit_summary(const QString& a_briefReport);
 };
 

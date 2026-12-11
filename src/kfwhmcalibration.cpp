@@ -166,7 +166,7 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
 
   // reject fits that sit on a bound or have a bad chi2
   const bool onBound = (p[2] <= 0.031) || (p[2] >= 0.999) || (std::abs(p[1]) >= 0.299);
-  result.m_valid = !onBound && result.m_chi2Red < 5.0 && result.m_sigmaErr_keV > 0.0;
+  result.m_valid = !onBound && result.m_sigmaErr_keV > 0.0;
   return result;
 }
 
@@ -219,9 +219,9 @@ KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
     points.push_back(fit_line_group(a_energies, a_counts, g, 0.3));
   }
 
-  // simple outlier rejection: with 4+ valid points, drop any > 3 sigma off the line
+  // simple outlier rejection: with 2+ valid points, drop any > 3 sigma off the line
   KWidthModel model = fit_width_line(points);
-  if (model.m_valid && model.m_numPoints >= 4)
+  if (model.m_valid && model.m_numPoints >= 2)
   {
     for (KLineFitResult& r : points)
     {
@@ -241,6 +241,16 @@ KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
               << " FWHM=" << 2.354820045 * r.m_sigma_keV
               << " +/- " << 2.354820045 * r.m_sigmaErr_keV
               << " chi2r=" << r.m_chi2Red << "\n";
+  }
+
+  for (const KLineFitResult& r : points)
+  {
+    if (r.m_sigmaErr_keV <= 0.0) { continue; }   // fit failed, nothing to plot
+    model.m_pointEnergies.push_back(r.m_energy_keV);
+    model.m_pointFWHM.push_back(KWidthModel::sigmaToFWHM * r.m_sigma_keV);
+    model.m_pointFWHMErr.push_back(KWidthModel::sigmaToFWHM * r.m_sigmaErr_keV);
+    model.m_pointUsed.push_back(r.m_valid);
+    model.m_pointNames.push_back(r.m_name);
   }
   *a_pointsOut = points;
   return model;

@@ -68,13 +68,34 @@ struct KWidthModel
   double m_b = 0.0;          // keV
   int    m_numPoints = 0;
   double m_fallbackSigma_keV = 0.3;  // used when the line fit isn't possible
+  // per-line calibration points, for plotting (all groups, valid or not)
+  std::vector<double> m_pointEnergies;   // keV
+  std::vector<double> m_pointFWHM;       // keV
+  std::vector<double> m_pointFWHMErr;    // keV
+  std::vector<bool>   m_pointUsed;       // true if used in the line fit
+  std::vector<std::string> m_pointNames;
+
+  static constexpr double sigmaToFWHM = 2.354820045;
 
   double sigma_at(double a_energy_keV) const
   {
-    if (!m_valid) { return m_fallbackSigma_keV; }
-    const double f2 = m_a + m_b * a_energy_keV;
-    if (f2 <= 0.0) { return m_fallbackSigma_keV; }
+    if (!m_valid) 
+    { 
+      return m_fallbackSigma_keV;
+    }
+    const double f2 = m_a + m_b*a_energy_keV;
+    
+    if (f2 <= 0.0) 
+    { 
+      return m_fallbackSigma_keV;
+    }
+    
     return std::sqrt(f2) / 2.354820045;
+  }
+
+  double fwhm_at(double a_energy_keV) const
+  {
+    return sigmaToFWHM * sigma_at(a_energy_keV);
   }
 };
 

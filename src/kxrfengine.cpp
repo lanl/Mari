@@ -26,6 +26,7 @@ bool KXRFEngine::XRF_fwhm_cal()
 
   m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_FWHMCalResults);
   emit send_FWHM_cal_results(m_FWHMCalResults);
+  emit send_FWHM_model(m_FWHMModel);
 
   return true;
 }
