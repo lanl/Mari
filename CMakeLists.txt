@@ -47,6 +47,7 @@ set(headers
   ${PROJECT_SOURCE_DIR}/Qt/include/aboutmarihelpdialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/loadspectrumdialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/analyzedialog.h
+  ${PROJECT_SOURCE_DIR}/Qt/include/advancedanadialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/calibratekeddialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/calibratexrfdialog.h
   ${PROJECT_SOURCE_DIR}/Qt/include/calibratexrfresultsdialog.h
@@ -109,6 +110,7 @@ set(sources
   ${PROJECT_SOURCE_DIR}/Qt/src/aboutmarihelpdialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/loadspectrumdialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/analyzedialog.cpp
+  ${PROJECT_SOURCE_DIR}/Qt/src/advancedanadialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/calibratekeddialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/calibratexrfdialog.cpp
   ${PROJECT_SOURCE_DIR}/Qt/src/calibratexrfresultsdialog.cpp

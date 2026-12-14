@@ -270,11 +270,16 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
 
   //Horizontal layout for ok and cancel buttons
   QHBoxLayout* okCancelHLayout = new QHBoxLayout();
+  m_advancedButton = new CancelButton();
+  m_advancedButton->setText("Advanced Options");
+  m_advancedButton->setFixedWidth(130);
   m_analyzeButton = new OkButton();
   m_analyzeButton->setText("Analyze");
   m_analyzeButton->setFixedWidth(85);
-
   CancelButton* cancelButton = new CancelButton();
+
+  okCancelHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  okCancelHLayout->addWidget(m_advancedButton);
   okCancelHLayout->addItem(new QSpacerItem(10, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
   okCancelHLayout->addWidget(m_analyzeButton);
   okCancelHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
@@ -326,6 +331,9 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
 
   //connect cancel button to Qt internal close (reject) mechanism
   connect(cancelButton, &QPushButton::clicked, this, &QDialog::reject);
+
+  //connect advanced button to internal slot
+  connect(m_advancedButton, &QPushButton::clicked, this, &AnalyzeDialog::on_advanced_button_clicked);
 
   //connect ok button to internal slot
   connect(m_analyzeButton, &QPushButton::clicked, this, &AnalyzeDialog::on_analyze_button_clicked);
@@ -521,6 +529,14 @@ void AnalyzeDialog::analysis_failure()
   WarningMsgBox msgBox("KED Analysis Failed! \n  1) Check your uploaded file \n  2) Check your energy calibration");
   int ret = msgBox.exec();
   return;
+}
+
+void AnalyzeDialog::on_advanced_button_clicked()
+{
+  KDevLogger::getInstance().logEvent("User selected Advanced Options");
+  AdvancedAnaDialog* dialog = new AdvancedAnaDialog(this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->exec();
 }
 
 void AnalyzeDialog::on_analyze_button_clicked()

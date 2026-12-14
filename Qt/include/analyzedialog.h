@@ -41,7 +41,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "nonupdatablelabel.h"
 #include "loadspectrumdialog.h"
 #include "custommsgbox.h"
-
+#include "advancedanadialog.h"
 //Project includes
 #include "krunmanager.h"
 #include "kfilemanager.h"
@@ -106,6 +106,7 @@ private:
   QComboBox* m_paramComboBox;
   UpdatableLabel* m_tempField;
 
+  CancelButton* m_advancedButton;
   OkButton* m_analyzeButton;
 
   unsigned int m_fieldHeight = 25;
@@ -130,6 +131,7 @@ private slots:
   void on_XRF_samp_delete_button_clicked();
   void on_XRF_bkgd_delete_button_clicked();
   void on_XRF_ref_delete_button_clicked();
+  void on_advanced_button_clicked();
   void on_analyze_button_clicked();
   void on_thread_finished();
 };
