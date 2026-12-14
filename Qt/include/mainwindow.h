@@ -362,6 +362,9 @@ private slots:
    **/
   void on_XRF_Pu_xray_checkBox_toggled();
   void on_XRF_U_xray_checkBox_toggled();
+  void on_XRF_Cm_xray_checkBox_toggled();
+  void on_XRF_Np_xray_checkBox_toggled();
+  void on_XRF_Am_xray_checkBox_toggled();
   void on_XRF_fission_checkBox_toggled();
 
   /**
@@ -730,6 +733,9 @@ private:
 
   QCheckBox* m_XRFPuXrayCheckBox;
   QCheckBox* m_XRFUXrayCheckBox;
+  QCheckBox* m_XRFNpXrayCheckBox;
+  QCheckBox* m_XRFAmXrayCheckBox;
+  QCheckBox* m_XRFCmXrayCheckBox;
   QCheckBox* m_XRFFissionCheckBox;
 
   QCheckBox* m_KEDFitCheckBox;
@@ -772,6 +778,39 @@ private:
   QCPItemLine* m_uKBeta5Line;
   QCPItemLine* m_uKO23Line;
   QCPItemLine* m_uKP23Line;
+
+  QCPItemLine* m_npKAlpha1Line;
+  QCPItemLine* m_npKAlpha2Line;
+  QCPItemLine* m_npKAlpha3Line;
+  QCPItemLine* m_npKBeta1Line;
+  QCPItemLine* m_npKBeta3Line;
+  QCPItemLine* m_npKBeta2Line;
+  QCPItemLine* m_npKBeta4Line;
+  QCPItemLine* m_npKBeta5Line;
+  QCPItemLine* m_npKO23Line;
+  QCPItemLine* m_npKP23Line;
+
+  QCPItemLine* m_amKAlpha1Line;
+  QCPItemLine* m_amKAlpha2Line;
+  QCPItemLine* m_amKAlpha3Line;
+  QCPItemLine* m_amKBeta1Line;
+  QCPItemLine* m_amKBeta3Line;
+  QCPItemLine* m_amKBeta2Line;
+  QCPItemLine* m_amKBeta4Line;
+  QCPItemLine* m_amKBeta5Line;
+  QCPItemLine* m_amKO23Line;
+  QCPItemLine* m_amKP23Line;
+
+  QCPItemLine* m_cmKAlpha1Line;
+  QCPItemLine* m_cmKAlpha2Line;
+  QCPItemLine* m_cmKAlpha3Line;
+  QCPItemLine* m_cmKBeta1Line;
+  QCPItemLine* m_cmKBeta3Line;
+  QCPItemLine* m_cmKBeta2Line;
+  QCPItemLine* m_cmKBeta4Line;
+  QCPItemLine* m_cmKBeta5Line;
+  QCPItemLine* m_cmKO23Line;
+  QCPItemLine* m_cmKP23Line;
 
   QCPItemStraightLine* m_eu154_123Line;
   QCPItemStraightLine* m_eu155_105Line;
