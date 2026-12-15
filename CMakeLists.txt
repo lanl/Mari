@@ -95,6 +95,7 @@ set(headers
   ${PROJECT_SOURCE_DIR}/include/kenergycalibrationprior.h
   #POD classes
   ${PROJECT_SOURCE_DIR}/include/kspectraldata.h
+  ${PROJECT_SOURCE_DIR}/include/kanalysisoptions.h
   ${PROJECT_SOURCE_DIR}/include/katomicdata.h
   ${PROJECT_SOURCE_DIR}/include/kkedresults.h
   ${PROJECT_SOURCE_DIR}/include/kxrfresults.h
@@ -158,6 +159,7 @@ set(sources
   ${PROJECT_SOURCE_DIR}/src/kcalxrfsourceterm.cpp
   #POD classes
   ${PROJECT_SOURCE_DIR}/src/kspectraldata.cpp
+  ${PROJECT_SOURCE_DIR}/src/kanalysisoptions.cpp
   ${PROJECT_SOURCE_DIR}/src/kkedresults.cpp
   ${PROJECT_SOURCE_DIR}/src/kxrfresults.cpp
   ${PROJECT_SOURCE_DIR}/src/kceresresults.cpp

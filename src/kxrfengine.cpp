@@ -310,7 +310,7 @@ void KXRFEngine::build_problem(ceres::Problem& a_problem,
   a_problem.SetManifold(a_params, new ceres::SubsetManifold(m_numParams, a_fixedIndices));
 }
 
-bool KXRFEngine::solve_stage(ceres::Problem& a_problem,
+bool KXRFEngine::solve_stage(ceres::Problem&    a_problem,
                              const std::string& a_stageName)
 {
   ceres::Solver::Options options;

@@ -23,6 +23,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kkedengine.h"
 #include "kxrfengine.h"
 #include "kresultsmanager.h"
+#include "kanalysisoptions.h"
 //Qt includes
 #include <QObject>
 #include <QThread>
@@ -136,17 +137,7 @@ private:
   std::optional<std::vector<KLineFitResult>> m_FWHMCalResults;
   std::optional<KWidthModel> m_FWHMModel;
   KResultsSummary m_resultsSummary;
-
-  /**
-   * Flags for analysis options
-   **/
-  bool m_doKED = false;
-  bool m_doXRF = false;
-  bool m_doLowCXRF = false;
-  bool m_doFittingAna = false;
-  bool m_doROIAna = false;
-  double m_sampTemp;
-
+  KAnalysisOptions m_anaOptions;
 };
 
 #endif

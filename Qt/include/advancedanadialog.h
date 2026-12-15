@@ -53,43 +53,35 @@ private:
 
   //Various widgets.
   //These are only the ones that need to be accessed at some point after creation.
-  QRadioButton* m_autoFWHMButton;
-  QRadioButton* m_parameterFWHMButton;
-  QuestionButton* m_autoFWHMQuestionButton;
-  QuestionButton* m_parameterFWHMQuestionButton;
+  QRadioButton*   m_autoFWHMButton;
+  QRadioButton*   m_parameterFWHMButton;
+  QuestionButton* m_FWHMQuestionButton;
 
-  QRadioButton* m_autoTailingButton;
-  QRadioButton* m_parameterTailingButton;
-  QuestionButton* m_autoTailingQuestionButton;
-  QuestionButton* m_parameterTailingQuestionButton;
+  QRadioButton*   m_autoTailingButton;
+  QRadioButton*   m_parameterTailingButton;
+  QuestionButton* m_tailingQuestionButton;
 
-  QRadioButton* m_czosnykaButton;
-  QRadioButton* m_fadeevaButton;
-  QuestionButton* m_czosnykaQuestionButton;
-  QuestionButton* m_fadeevaQuestionButton;
+  QRadioButton*   m_czosnykaButton;
+  QRadioButton*   m_fadeevaButton;
+  QuestionButton* m_voigtQuestionButton;
 
-  QRadioButton* m_qrButton;
-  QRadioButton* m_choleskyButton;
-  QuestionButton* m_qrQuestionButton;
-  QuestionButton* m_choleskyQuestionButton;
+  QRadioButton*   m_qrButton;
+  QRadioButton*   m_choleskyButton;
+  QuestionButton* m_algoQuestionButton;
 
   UpdatableLabel* m_iterationsField;
   QuestionButton* m_iterationsQuestionButton;
 
-  OkButton* m_applyButton;
+  OkButton*       m_applyButton;
 
 signals:
 
 
 private slots:
-void on_auto_FWHM_question_button_clicked();
-void on_parameter_FWHM_question_button_clicked();
-void on_auto_tailing_question_button_clicked();
-void on_parameter_tailing_question_button_clicked();
-void on_czosnyka_question_button_clicked();
-void on_fadeeva_question_button_clicked();
-void on_qr_question_button_clicked();
-void on_cholesky_question_button_clicked();
+void on_FWHM_question_button_clicked();
+void on_tailing_question_button_clicked();
+void on_voigt_question_button_clicked();
+void on_algo_question_button_clicked();
 void on_iterations_question_button_clicked();
 
 void on_apply_button_clicked();

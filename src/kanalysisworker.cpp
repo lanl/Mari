@@ -12,32 +12,32 @@ KAnalysisWorker::~KAnalysisWorker()
 
 void KAnalysisWorker::set_doKED(bool a_checkedState)
 {
-  m_doKED = a_checkedState;
+  m_anaOptions.m_doKED = a_checkedState;
 }
 
 void KAnalysisWorker::set_doXRF(bool a_checkedState)
 {
-  m_doXRF = a_checkedState;
+  m_anaOptions.m_doXRF = a_checkedState;
 }
 
 void KAnalysisWorker::set_doLowCXRF(bool a_checkedState)
 {
-  m_doLowCXRF = a_checkedState;
+  m_anaOptions.m_doLowCXRF = a_checkedState;
 }
 
 void KAnalysisWorker::set_doFittingAna(bool a_checkedState)
 {
-  m_doFittingAna = a_checkedState;
+  m_anaOptions.m_doFittingAna = a_checkedState;
 }
 
 void KAnalysisWorker::set_doROIAna(bool a_checkedState)
 {
-  m_doROIAna = a_checkedState;
+  m_anaOptions.m_doROIAna = a_checkedState;
 }
 
 void KAnalysisWorker::set_samp_temp(const double a_sampTemp)
 {
-  m_sampTemp = a_sampTemp;
+  m_anaOptions.m_sampTemp = a_sampTemp;
 }
 
 void KAnalysisWorker::set_date(const QDateTime& a_date)
@@ -112,7 +112,7 @@ void KAnalysisWorker::set_KED_mode(const int a_KEDMode)
 
 void KAnalysisWorker::do_analysis()
 {
-  if(m_doKED == true)
+  if(m_anaOptions.m_doKED == true)
   {
     bool KEDAnaSuccess = false;
     KKEDEngine kedEngine;
@@ -122,12 +122,12 @@ void KAnalysisWorker::do_analysis()
             this, &KAnalysisWorker::receive_KED_results);
 
     emit update_status("Doing KED Analysis");
-    if(m_doFittingAna == true)
+    if(m_anaOptions.m_doFittingAna == true)
     {
       emit update_status("Doing KED Spectral Fitting");
-      KEDAnaSuccess = kedEngine.fitting_analysis(m_sampTemp);
+      KEDAnaSuccess = kedEngine.fitting_analysis(m_anaOptions.m_sampTemp);
     }
-    if(m_doROIAna == true)
+    if(m_anaOptions.m_doROIAna == true)
     {
       emit update_status("Doing KED 2-ROI Analysis");
       KEDAnaSuccess = kedEngine.two_roi_analysis();
@@ -145,7 +145,7 @@ void KAnalysisWorker::do_analysis()
     }
   }
 
-  if(m_doXRF == true)
+  if(m_anaOptions.m_doXRF == true)
   {
     bool XRFAnaSuccess = false;
     bool XRFFWHMCalSuccess = false;
@@ -158,8 +158,7 @@ void KAnalysisWorker::do_analysis()
     emit update_status("Doing XRF Spectral Fitting");
 
     //do internal fwhm calibration
-    bool doFWHMCal = true; //FRY: change later to come from gui or something
-    if(doFWHMCal)
+    if(m_anaOptions.m_doFWHMCal)
     {
       //Receive the FWHM cal results from the XRF Engine
       connect(&xrfEngine, &KXRFEngine::send_FWHM_cal_results, 
