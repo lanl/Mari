@@ -202,6 +202,7 @@ AdvancedAnaDialog::AdvancedAnaDialog(QWidget *parent)
   connect(m_algoQuestionButton,       &QPushButton::clicked, this, &AdvancedAnaDialog::on_algo_question_button_clicked);
   connect(m_iterationsQuestionButton, &QPushButton::clicked, this, &AdvancedAnaDialog::on_iterations_question_button_clicked);
 
+  connect(m_applyButton, &QPushButton::clicked, this, &QDialog::accept);
   //connect cancel button to Qt internal close (reject) mechanism
   connect(cancelButton, &QPushButton::clicked, this, &QDialog::reject);
 }
@@ -233,6 +234,34 @@ void AdvancedAnaDialog::on_FWHM_question_button_clicked()
 
   CustomMsgBox msgBox(htmlTable);
   int ret = msgBox.exec();
+}
+
+bool AdvancedAnaDialog::get_doFWHMCal()
+{
+  return m_autoFWHMButton->isChecked();
+}
+
+bool AdvancedAnaDialog::get_doTailingCal()
+{
+  return m_autoTailingButton->isChecked();
+}
+
+unsigned int AdvancedAnaDialog::get_algoType()
+{
+  if(m_czosnykaButton->isChecked())
+  {
+    return 0;
+  }
+  else if(m_fadeevaButton->isChecked())
+  {
+    return 1;
+  }
+  return 0;
+}
+
+unsigned int AdvancedAnaDialog::get_maxIterations()
+{
+  return m_iterationsField->text().toUInt();
 }
 
 void AdvancedAnaDialog::on_tailing_question_button_clicked()

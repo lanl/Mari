@@ -170,87 +170,110 @@ KLineFitResult KFWHMCalibration::fit_line_group(const std::vector<double>& a_ene
   return result;
 }
 
-KWidthModel KFWHMCalibration::fit_width_line(const std::vector<KLineFitResult>& a_points)
+KWidthModel KFWHMCalibration::fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points)
 {
   constexpr double k = 2.354820045;   // FWHM = k * sigma
-  KWidthModel m;
+  KWidthModel model;
 
+  /*
+    The weighted sums used in the closed-form solution
+    w = weight, x = energy, y = fwhm*fwhm
+    S = SUM(w)
+    Sx = SUM(w*x)
+    Sy = SUM(w*y)
+    Sxx = SUM(w*x*x)
+    Sxy = SUM(w*x*y)
+  */
   double S = 0, Sx = 0, Sy = 0, Sxx = 0, Sxy = 0;
-  int n = 0;
-  for (const KLineFitResult& r : a_points)
-  {
-    if (!r.m_valid) { continue; }
-    const double fwhm = k * r.m_sigma_keV;
-    const double y    = fwhm * fwhm;
-    const double sy   = 2.0 * fwhm * k * r.m_sigmaErr_keV;   // error on FWHM^2
-    if (sy <= 0.0) { continue; }
-    const double w = 1.0 / (sy * sy);
-    S += w;  Sx += w * r.m_energy_keV;  Sy += w * y;
-    Sxx += w * r.m_energy_keV * r.m_energy_keV;
-    Sxy += w * r.m_energy_keV * y;
-    ++n;
-  }
-  m.m_numPoints = n;
-  if (n == 0) { return m; }
+  int numPoints = 0;
 
-  if (n == 1)   // one point: constant width, b = 0
+  for (const KLineFitResult& point : a_points)
   {
-    m.m_a = Sy / S;
-    m.m_b = 0.0;
-    m.m_valid = (m.m_a > 0.0);
-    return m;
+    if (!point.m_valid) 
+    { 
+      continue; 
+    }
+    const double fwhm = k * point.m_sigma_keV;
+    const double y = fwhm * fwhm;//just the y-axis variable
+    const double sigmaY   = 2.0 * fwhm * (k * point.m_sigmaErr_keV);   // error on FWHM^2
+    if (sigmaY <= 0.0) 
+    { 
+      continue;
+    }
+    const double weight = 1.0 / (sigmaY * sigmaY); 
+    S += weight;  Sx += weight * point.m_energy_keV;  Sy += weight * y;
+    Sxx += weight * point.m_energy_keV * point.m_energy_keV;
+    Sxy += weight * point.m_energy_keV * y;
+    ++numPoints;
   }
 
-  const double det = S * Sxx - Sx * Sx;
-  if (std::abs(det) < 1e-12) { return m; }
-  m.m_b = (S * Sxy - Sx * Sy) / det;
-  m.m_a = (Sy - m.m_b * Sx) / S;
-  m.m_valid = true;
-  return m;
+  model.m_numPoints = numPoints;
+  if (numPoints == 0) 
+  { 
+    return model; 
+  }
+
+  if (numPoints == 1)   // one point: constant width, b = 0
+  {
+    model.m_a = Sy / S;
+    model.m_b = 0.0;
+    model.m_valid = (model.m_a > 0.0);
+    return model;
+  }
+
+  const double determinant = S * Sxx - Sx * Sx;
+  if (std::abs(determinant) < 1e-12) 
+  { 
+    return model; 
+  }
+  model.m_b = (S * Sxy - Sx * Sy) / determinant;
+  model.m_a = (Sy - model.m_b * Sx) / S;
+  model.m_valid = true;
+  return model;
 }
 
 KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
                                           const std::vector<double>& a_counts,
                                           std::vector<KLineFitResult>* a_pointsOut)
 {
+  constexpr double k = 2.354820045;   // FWHM = k * sigma
   std::vector<KLineFitResult> points;
   for (const KLineGroup& g : build_u_line_groups())
   {
     points.push_back(fit_line_group(a_energies, a_counts, g, 0.3));
   }
 
-  // simple outlier rejection: with 2+ valid points, drop any > 3 sigma off the line
-  KWidthModel model = fit_width_line(points);
+  //fit the model to the points
+  KWidthModel model = fit_FWHM_model_debertin(points);
+  //Check for outliers, reject them, then refit
   if (model.m_valid && model.m_numPoints >= 2)
   {
-    for (KLineFitResult& r : points)
+    for (KLineFitResult& point : points)
     {
-      if (!r.m_valid) { continue; }
-      const double fwhm = 2.354820045 * r.m_sigma_keV;
-      const double pred = model.m_a + model.m_b * r.m_energy_keV;
-      const double sy   = 2.0 * fwhm * 2.354820045 * r.m_sigmaErr_keV;
-      if (std::abs(fwhm * fwhm - pred) > 3.0 * sy) { r.m_valid = false; }
+      if (!point.m_valid) 
+      { 
+        continue;
+      }
+      const double fwhm = k*point.m_sigma_keV;
+      const double prediction = model.m_a + model.m_b*point.m_energy_keV;
+      const double sigmaY = 2.0*fwhm*k*point.m_sigmaErr_keV;
+      //drop any points > 3 sigma off the line
+      if (std::abs(fwhm*fwhm - prediction) > 3.0*sigmaY) 
+      { 
+        point.m_valid = false;
+      }
     }
-    model = fit_width_line(points);
+    model = fit_FWHM_model_debertin(points);
   }
 
-  for (const KLineFitResult& r : points)
+  for (const KLineFitResult& point : points)
   {
-    std::cout << r.m_name << ": valid=" << r.m_valid
-              << " E=" << r.m_energy_keV
-              << " FWHM=" << 2.354820045 * r.m_sigma_keV
-              << " +/- " << 2.354820045 * r.m_sigmaErr_keV
-              << " chi2r=" << r.m_chi2Red << "\n";
-  }
-
-  for (const KLineFitResult& r : points)
-  {
-    if (r.m_sigmaErr_keV <= 0.0) { continue; }   // fit failed, nothing to plot
-    model.m_pointEnergies.push_back(r.m_energy_keV);
-    model.m_pointFWHM.push_back(KWidthModel::sigmaToFWHM * r.m_sigma_keV);
-    model.m_pointFWHMErr.push_back(KWidthModel::sigmaToFWHM * r.m_sigmaErr_keV);
-    model.m_pointUsed.push_back(r.m_valid);
-    model.m_pointNames.push_back(r.m_name);
+    if (point.m_sigmaErr_keV <= 0.0) { continue; }   // fit failed, nothing to plot
+    model.m_pointEnergies.push_back(point.m_energy_keV);
+    model.m_pointFWHM.push_back(KWidthModel::k*point.m_sigma_keV);
+    model.m_pointFWHMErr.push_back(KWidthModel::k*point.m_sigmaErr_keV);
+    model.m_pointUsed.push_back(point.m_valid);
+    model.m_pointNames.push_back(point.m_name);
   }
   *a_pointsOut = points;
   return model;

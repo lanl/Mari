@@ -50,7 +50,11 @@ public:
   void set_doLowCXRF(bool a_checkedState);
   void set_doFittingAna(bool a_checkedState);
   void set_doROIAna(bool a_checkedState);
-  void set_samp_temp(const double a_sampTemp);
+  void set_samp_temp(double a_sampTemp);
+  void set_doFWHMCal(bool a_optionsState);
+  void set_doTailingCal(bool a_optionsState);
+  void set_algoType(unsigned int a_type);
+  void set_maxIterations(unsigned int a_iterations);
 
   /**
    * Setters for analysis header info

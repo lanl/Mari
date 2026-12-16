@@ -35,9 +35,29 @@ void KAnalysisWorker::set_doROIAna(bool a_checkedState)
   m_anaOptions.m_doROIAna = a_checkedState;
 }
 
-void KAnalysisWorker::set_samp_temp(const double a_sampTemp)
+void KAnalysisWorker::set_samp_temp(double a_sampTemp)
 {
   m_anaOptions.m_sampTemp = a_sampTemp;
+}
+
+void KAnalysisWorker::set_doFWHMCal(bool a_optionsState)
+{
+  m_anaOptions.m_doFWHMCal = a_optionsState;
+}
+
+void KAnalysisWorker::set_doTailingCal(bool a_optionsState)
+{
+  m_anaOptions.m_doTailingCal = a_optionsState;
+}
+
+void KAnalysisWorker::set_algoType(unsigned int a_type)
+{
+  m_anaOptions.m_algoType = a_type;
+}
+
+void KAnalysisWorker::set_maxIterations(unsigned int a_iterations)
+{
+  m_anaOptions.m_maxIterations = a_iterations;
 }
 
 void KAnalysisWorker::set_date(const QDateTime& a_date)

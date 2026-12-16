@@ -115,6 +115,12 @@ private:
   QPointer<QThread> m_analysisThread;
   QPointer<KAnalysisWorker> m_analysisWorker;
 
+  //advanced options
+  bool m_doFWHMCal;
+  bool m_doTailingCal;
+  unsigned int m_algoType;
+  unsigned int m_maxIterations;
+
 signals:
   void load_new_spectra();
 

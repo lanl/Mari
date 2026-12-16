@@ -35,13 +35,13 @@ public:
   void reset_options();
 
   //basic options
-  bool m_doKED = false;
-  bool m_doXRF = false;
+  bool m_doKED = true;
+  bool m_doXRF = true;
   bool m_doLowCXRF = false;
-  bool m_doFittingAna = false;
+  bool m_doFittingAna = true;
   bool m_doROIAna = false;
-  double m_sampTemp;
-  
+  double m_sampTemp = 60.;
+
   //advanced options
   bool m_doFWHMCal = true;
   bool m_doTailingCal = true;

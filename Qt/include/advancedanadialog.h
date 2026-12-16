@@ -49,6 +49,11 @@ public:
   explicit AdvancedAnaDialog(QWidget* parent = nullptr);
   ~AdvancedAnaDialog();
 
+  bool get_doFWHMCal();
+  bool get_doTailingCal();
+  unsigned int get_algoType();
+  unsigned int get_maxIterations();
+  
 private:
 
   //Various widgets.

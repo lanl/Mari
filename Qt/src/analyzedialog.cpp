@@ -536,7 +536,15 @@ void AnalyzeDialog::on_advanced_button_clicked()
   KDevLogger::getInstance().logEvent("User selected Advanced Options");
   AdvancedAnaDialog* dialog = new AdvancedAnaDialog(this);
   dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->exec();
+  //dialog->exec();
+  if (dialog->exec() == QDialog::Accepted) 
+  {
+    // Runs ONLY if the user clicked OK
+    m_doFWHMCal = dialog->get_doFWHMCal();
+    m_doTailingCal = dialog->get_doTailingCal();
+    m_algoType = dialog->get_algoType();
+    m_maxIterations = dialog->get_maxIterations();
+  }
 }
 
 void AnalyzeDialog::on_analyze_button_clicked()
@@ -628,9 +636,11 @@ void AnalyzeDialog::on_thread_finished()
 
 void AnalyzeDialog::set_analysis_options(KAnalysisWorker* a_worker)
 {
+  //set the basic options
   a_worker->set_doKED(m_KEDCheckBox->isChecked());
   a_worker->set_doXRF(m_XRFCheckBox->isChecked());
   a_worker->set_doLowCXRF(m_lowCXrfCheckBox->isChecked());
+
   QString sampTempStr = m_tempField->text();
   bool ok = false;
   a_worker->set_samp_temp(sampTempStr.toDouble(&ok)); //No check if !ok since QDoubleValidator does this already
@@ -640,6 +650,12 @@ void AnalyzeDialog::set_analysis_options(KAnalysisWorker* a_worker)
     a_worker->set_doFittingAna(m_KEDFittingModeButton->isChecked());
     a_worker->set_doROIAna(m_KEDROIModeButton->isChecked());
   }
+
+  //set the advanced options
+  a_worker->set_doFWHMCal(m_doFWHMCal = m_doFWHMCal);
+  a_worker->set_doTailingCal(m_doTailingCal = m_doTailingCal);
+  a_worker->set_algoType(m_algoType = m_algoType);
+  a_worker->set_maxIterations(m_maxIterations = m_maxIterations);
 }
 
 void AnalyzeDialog::save_analysis_header_info(KAnalysisWorker* a_worker)
