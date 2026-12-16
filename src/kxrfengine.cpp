@@ -24,6 +24,14 @@ bool KXRFEngine::XRF_fwhm_cal()
   const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
 
+  auto peaks = KSpectrumTools::find_peaks_prominence(counts,5000, 10);
+  for (const auto& p : peaks) 
+  {
+    std::cout << "Index: " << p.index
+              << " | Height: " << p.value
+              << " | Prominence: " << p.prominence << '\n';
+  }
+
   m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_FWHMCalResults);
   emit send_FWHM_cal_results(m_FWHMCalResults);
   emit send_FWHM_model(m_FWHMModel);

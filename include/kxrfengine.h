@@ -29,6 +29,8 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kenergycalibrationprior.h"
 #include "kxrfresults.h"
 #include "katomicdata.h"
+#include "kspectrumtools.h"
+//C++ includes
 #include <iomanip>
 
 class KXRFEngine : public QObject, public KVAction

@@ -79,6 +79,7 @@ set(headers
   #Action classes
   ${PROJECT_SOURCE_DIR}/include/kvaction.h
   ${PROJECT_SOURCE_DIR}/include/kmath.h
+  ${PROJECT_SOURCE_DIR}/include/kspectrumtools.h
   ${PROJECT_SOURCE_DIR}/include/kvkedplotstate.h
   ${PROJECT_SOURCE_DIR}/include/kvxrfplotstate.h
   ${PROJECT_SOURCE_DIR}/include/kenergycalibration.h
@@ -144,6 +145,7 @@ set(sources
   #Action classes
   ${PROJECT_SOURCE_DIR}/src/kvaction.cpp
   ${PROJECT_SOURCE_DIR}/src/kmath.cpp
+  ${PROJECT_SOURCE_DIR}/src/kspectrumtools.cpp
   ${PROJECT_SOURCE_DIR}/src/kvkedplotstate.cpp
   ${PROJECT_SOURCE_DIR}/src/kvxrfplotstate.cpp
   ${PROJECT_SOURCE_DIR}/src/kenergycalibration.cpp
