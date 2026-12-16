@@ -25,6 +25,15 @@ bool KXRFEngine::XRF_fwhm_cal()
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
 
   auto peaks = KSpectrumTools::find_peaks_prominence(counts,5000, 10);
+  if(KSpectrumTools::is_pu_present(counts))
+  {
+    std::cout << "FOUND PU" << std::endl;
+  }
+  else
+  {
+    std::cout << "NO PU" <<std::endl;
+  }
+  
   for (const auto& p : peaks) 
   {
     std::cout << "Index: " << p.index

@@ -93,3 +93,43 @@ std::vector<Peak> KSpectrumTools::find_peaks_prominence(const std::vector<double
 }
 
 
+bool KSpectrumTools::is_pu_present(const std::vector<double>& a_data)
+{
+  std::vector<Peak> peaks = find_peaks_prominence(a_data, 5000, 10);
+  const float offset = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(0);
+  const float linear = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(1);
+  const float quadratic = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(2);
+  bool foundPuKalpha2 = false;
+  bool foundPuKalpha1 = false;
+  bool foundPuKbeta1  = false;
+
+  for(const auto& peak : peaks)
+  {
+    double energy = offset + linear*peak.index + quadratic*peak.index*peak.index;
+
+    if (!foundPuKalpha2 && is_peak_present(energy, KAtomicData::m_puKalpha2_energy)) 
+    {
+      foundPuKalpha2 = true;
+    }
+    if (!foundPuKalpha1 && is_peak_present(energy, KAtomicData::m_puKalpha1_energy)) 
+    {
+      foundPuKalpha1 = true;
+    }
+    if (!foundPuKbeta1 && is_peak_present(energy, KAtomicData::m_puKbeta1_energy)) 
+    {
+      foundPuKbeta1 = true;
+    }
+    //exit ionce all three are found
+    if (foundPuKalpha2 && foundPuKalpha1 && foundPuKbeta1) 
+    {
+        return true;
+    }
+  }
+
+  return false;
+}
+
+bool KSpectrumTools::is_peak_present(double a, double b, double epsilon) 
+{
+  return std::abs(a - b) <= epsilon;
+}
