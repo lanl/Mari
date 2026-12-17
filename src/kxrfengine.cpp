@@ -24,9 +24,9 @@ bool KXRFEngine::XRF_fwhm_cal()
   const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
   
-  auto peaks = KSpectrumTools::find_peaks_prominence(KSpectrumTools::normalize_data(counts), 0.01, 10);
+  //auto peaks = KSpectrumTools::find_peaks_prominence(KSpectrumTools::normalize_data(counts), 0.01, 10);
   
-  const bool puPresent = KSpectrumTools::is_pu_present(counts);
+  const bool puPresent = KSpectrumTools::is_pu_present(KSpectrumTools::normalize_data(counts));
   std::cout << (puPresent ? "FOUND PU" : "NO PU") << std::endl;
   
   m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, puPresent, &m_FWHMCalResults);

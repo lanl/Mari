@@ -56,8 +56,8 @@ public:
                                                  size_t a_min_distance = 1);
 
   /**
-   * Check to see if Pu x-rays are prsent in XRF data.
-   * Primarily used to decide which poeaks to use for the FWHM calibration.
+   * Check to see if Pu x-rays are present in XRF data.
+   * Primarily used to decide which peaks to use for the FWHM calibration.
    * Looks for Pu Kalpha1, Kalpha2, and Kbeta1 lines.
    * All three need to be present to return true.
    **/

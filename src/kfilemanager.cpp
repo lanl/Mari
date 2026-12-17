@@ -65,6 +65,11 @@ int KFileManager::load_with_SpecUtils(KSpectralData& a_dataset)
   a_dataset.m_energies = energies;
   float countsSum = accumulate(counts.begin(), counts.end(), 0.);
   a_dataset.m_coeffs = eCalObject->coefficients();
+  // The rest of the code assumes offset, linear and quadratic terms
+  while (a_dataset.m_coeffs.size() < 3)
+  {
+    a_dataset.m_coeffs.push_back(0.0f);
+  }
   //This flag is used to determine the plot state
   if(channels.size() > 0 && countsSum > 0)
   {

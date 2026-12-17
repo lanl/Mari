@@ -23,19 +23,24 @@ void KEnergyCalibration::receive(int a_message)
 
 std::array<float,3> KEnergyCalibration::get_energy_calibration(KSpectralData& a_dataset)
 {
-  std::array<float,3> eCalCoeffs = {0.,0.,0.};
-  eCalCoeffs.at(0) = a_dataset.m_coeffs.at(0);
-  eCalCoeffs.at(1) = a_dataset.m_coeffs.at(1);
-  eCalCoeffs.at(2) = a_dataset.m_coeffs.at(2);
+  std::array<float,3> eCalCoeffs = {0.f, 0.f, 0.f};
+  for (std::size_t i = 0; i < 3 && i < a_dataset.m_coeffs.size(); ++i)
+  {
+    eCalCoeffs[i] = a_dataset.m_coeffs[i];
+  }
   return eCalCoeffs;
 }
 
-void KEnergyCalibration::set_energy_calibration(KSpectralData& a_dataset, 
+void KEnergyCalibration::set_energy_calibration(KSpectralData& a_dataset,
                                                 const std::array<float,3> a_newCoeffs)
 {
-  a_dataset.m_coeffs.at(0) = a_newCoeffs.at(0);
-  a_dataset.m_coeffs.at(1) = a_newCoeffs.at(1);
-  a_dataset.m_coeffs.at(2) = a_newCoeffs.at(2);
+  if (a_dataset.m_coeffs.size() < 3)
+  {
+    a_dataset.m_coeffs.resize(3, 0.0f);   // new entries are zero
+  }
+  a_dataset.m_coeffs[0] = a_newCoeffs[0];
+  a_dataset.m_coeffs[1] = a_newCoeffs[1];
+  a_dataset.m_coeffs[2] = a_newCoeffs[2];
 }
 
 std::array<float,3> KEnergyCalibration::calibrate_from_mouse_drag(KSpectralData& a_dataset, 

@@ -95,18 +95,22 @@ std::vector<Peak> KSpectrumTools::find_peaks_prominence(const std::vector<double
 
 bool KSpectrumTools::is_pu_present(const std::vector<double>& a_data)
 {
-  std::vector<Peak> peaks = find_peaks_prominence(a_data, 5000, 10);
-  const float offset = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(0);
-  const float linear = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(1);
-  const float quadratic = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(2);
+
+  const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
+  if (energies.size() != a_data.size() || a_data.empty()) { return false; }
+  
+  std::vector<Peak> peaks = find_peaks_prominence(a_data, 0.01, 10);
+  //const float offset = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(0);
+  //const float linear = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(1);
+  //const float quadratic = KFileManager::getInstance().m_XRFSampData.m_coeffs.at(2);
   bool foundPuKalpha2 = false;
   bool foundPuKalpha1 = false;
   bool foundPuKbeta1  = false;
 
   for(const auto& peak : peaks)
   {
-    double energy = offset + linear*peak.index + quadratic*peak.index*peak.index;
-
+    //double energy = offset + linear*peak.index + quadratic*peak.index*peak.index;
+    const double energy = energies[peak.index];
     if (!foundPuKalpha2 && is_peak_present(energy, KAtomicData::m_puKalpha2_energy)) 
     {
       foundPuKalpha2 = true;
@@ -137,14 +141,19 @@ bool KSpectrumTools::is_peak_present(double a_a, double a_b, double a_epsilon)
 std::vector<double> KSpectrumTools::normalize_data(const std::vector<double>& a_data)
 {
   std::vector<double> normalizedData;
-  double maxVal;
-  
+  double maxVal = 0.0;
+
   if (!a_data.empty()) 
   {
     auto max_it = std::max_element(a_data.begin(), a_data.end());
     maxVal = *max_it;
   }
-  std::cout << "MAX VAL " << maxVal << std::endl;
+  
+  if (maxVal <= 0.0) 
+  { 
+    return std::vector<double>(a_data.size(), 0.0); 
+  }
+  
   for(int i=0; i<a_data.size(); i++)
   {
     normalizedData.push_back(a_data.at(i)/maxVal);
