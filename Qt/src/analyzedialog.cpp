@@ -57,6 +57,13 @@ AnalyzeDialog::AnalyzeDialog(QWidget *parent)
   QButtonGroup* kedModeGroup = new QButtonGroup(this);
   m_KEDFittingModeButton = new QRadioButton("Spectral Fitting Method");
   m_KEDROIModeButton = new QRadioButton("Two ROI Method");
+  //keep the layout space when these are hidden, so nothing else moves
+  QSizePolicy fittingPolicy = m_KEDFittingModeButton->sizePolicy();
+  fittingPolicy.setRetainSizeWhenHidden(true);
+  m_KEDFittingModeButton->setSizePolicy(fittingPolicy);
+  QSizePolicy roiPolicy = m_KEDROIModeButton->sizePolicy();
+  roiPolicy.setRetainSizeWhenHidden(true);
+  m_KEDROIModeButton->setSizePolicy(roiPolicy);
   kedModeGroup->addButton(m_KEDFittingModeButton);
   kedModeGroup->addButton(m_KEDROIModeButton);
   m_KEDFittingModeButton->setChecked(true);
