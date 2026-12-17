@@ -129,7 +129,26 @@ bool KSpectrumTools::is_pu_present(const std::vector<double>& a_data)
   return false;
 }
 
-bool KSpectrumTools::is_peak_present(double a, double b, double epsilon) 
+bool KSpectrumTools::is_peak_present(double a_a, double a_b, double a_epsilon) 
 {
-  return std::abs(a - b) <= epsilon;
+  return std::abs(a_a - a_b) <= a_epsilon;
+}
+
+std::vector<double> KSpectrumTools::normalize_data(const std::vector<double>& a_data)
+{
+  std::vector<double> normalizedData;
+  double maxVal;
+  
+  if (!a_data.empty()) 
+  {
+    auto max_it = std::max_element(a_data.begin(), a_data.end());
+    maxVal = *max_it;
+  }
+  std::cout << "MAX VAL " << maxVal << std::endl;
+  for(int i=0; i<a_data.size(); i++)
+  {
+    normalizedData.push_back(a_data.at(i)/maxVal);
+  }
+
+  return normalizedData;
 }

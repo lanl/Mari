@@ -23,25 +23,21 @@ bool KXRFEngine::XRF_fwhm_cal()
 {
   const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
-
-  auto peaks = KSpectrumTools::find_peaks_prominence(counts,5000, 10);
-  if(KSpectrumTools::is_pu_present(counts))
-  {
-    std::cout << "FOUND PU" << std::endl;
-  }
-  else
-  {
-    std::cout << "NO PU" <<std::endl;
-  }
   
-  for (const auto& p : peaks) 
-  {
-    std::cout << "Index: " << p.index
-              << " | Height: " << p.value
-              << " | Prominence: " << p.prominence << '\n';
-  }
+  auto peaks = KSpectrumTools::find_peaks_prominence(KSpectrumTools::normalize_data(counts), 0.01, 10);
+  
+  const bool puPresent = KSpectrumTools::is_pu_present(counts);
+  std::cout << (puPresent ? "FOUND PU" : "NO PU") << std::endl;
+  
+  m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, puPresent, &m_FWHMCalResults);
+  
+  //for (const auto& p : peaks) 
+  //{
+  //  std::cout << "Index: " << p.index
+  //            << " | Height: " << p.value
+  //            << " | Prominence: " << p.prominence << '\n';
+  //}
 
-  m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, &m_FWHMCalResults);
   emit send_FWHM_cal_results(m_FWHMCalResults);
   emit send_FWHM_model(m_FWHMModel);
 

@@ -27,20 +27,23 @@ perform publicly and display publicly, and to permit others to do so.
 #include <algorithm>
 #include <iostream>
 
-// One emission line inside a fit group
 struct KFitLine
 {
-  double m_energy_keV;   // nominal centroid
-  double m_lambda_keV;   // natural (Lorentzian) FWHM in keV
-  double m_weight;       // relative intensity inside the group (fixed)
+  double m_energy_keV;
+  double m_lambda_keV;
+  double m_yield;        // used ONLY for start values, not in the model
 };
 
-// A group of lines fitted together with ONE shared sigma and ONE shared shift
-struct KLineGroup
+struct KFitROI
 {
   std::string m_name;
-  std::vector<KFitLine> m_lines;
+  double m_lo_keV;
+  double m_hi_keV;
+  int    m_mainLine = 0;
+  int    m_slot = -1;
+  std::vector<KFitLine> m_lines;   // m_lines[m_mainLine] gives the width and energy for the FWHM plot
 };
+
 
 struct KLineFitResult
 {
@@ -54,6 +57,7 @@ struct KLineFitResult
   double m_amplitude = 0.0;
   double m_chi2Red = 0.0;
   int    m_numChannels = 0;
+  int    m_roiSlot = -1; 
   std::vector<double> m_fitROIEnergies;
   std::vector<double> m_fitROIDataCounts;
   std::vector<double> m_fitROIModelCounts;
@@ -116,23 +120,31 @@ public:
   static double calc_fwhm(double a_energy, double a_A1, double a_A2, double a_A3);
 
   /**
-   * Builds the four groups of uranium lines that are fitted together. 
+   * Builds the ROIs, and that ROI3 and the Pu Kalpha2 line is only included 
+   * when Pu is present.
    * Each group holds its lines' energies, natural Lorentzian widths and 
    * relative intensities, all taken from KAtomicData
   **/
-  static std::vector<KLineGroup> build_u_line_groups();
+  static std::vector<KFitROI> build_fit_rois(bool a_puPresent);
 
   /**
-   * Fits one group in a window around its lines with a Ceres least-squares problem. 
-   * The model is a shared-amplitude sum of Voigt peaks plus a linear background. 
-   * Free parameters are the amplitude, a centroid shift, the Gaussian sigma and 
-   * the two background terms. It returns a `KLineFitResult` with the fitted 
-   * sigma and its error, chi-sq, the ROI data and model curve, and a valid flag.
+   * Fits one ROI with a Ceres least-squares problem. Every line in the ROI has
+   * its own free amplitude. By default every line also has its own free Gaussian
+   * sigma, because the ROIs have lines of different elements and yields.
+   * The shift (energy calibration offset) and the linear background are shared.
+   * The result reports the sigma of the main line (roi.m_mainLine).
+   * Set a_sharedSigma true to force one sigma for all lines in the ROI.
    **/
-  static KLineFitResult fit_line_group(const std::vector<double>& a_energies,
-                                       const std::vector<double>& a_counts,
-                                       const KLineGroup& a_group,
-                                       double a_sigmaGuess_keV);
+  static KLineFitResult fit_roi(const std::vector<double>& a_energies,
+                                const std::vector<double>& a_counts,
+                                const KFitROI& a_roi,
+                                double a_sigmaGuess_keV,
+                                bool a_sharedSigma = false);
+
+  static KWidthModel fit_u_lines(const std::vector<double>& a_energies,
+                                 const std::vector<double>& a_counts,
+                                 bool a_puPresent,
+                                 std::vector<KLineFitResult>* a_pointsOut = nullptr);
 
 /**
  * Fits a straight line to FWHM*FWHM (Debertin & Helmer) vs. energy, 
@@ -142,16 +154,6 @@ public:
  **/
   static KWidthModel fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points);
 
-  /**
-   * This is the top-level routine. 
-   * It fits every U group with `fit_line_group`, then calls `fit_width_line`. 
-   * When at least two points are valid, it drops any point more than 3  sigma 
-   * off the line and refits. It alos fills the model's plotting points. 
-   * The per-line results go out through `a_pointsOut`.
-   **/
-  static KWidthModel fit_u_lines(const std::vector<double>& a_energies,
-                                 const std::vector<double>& a_counts,
-                                 std::vector<KLineFitResult>* a_pointsOut = nullptr);
 
 private:
   //int m_message;

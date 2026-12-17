@@ -31,11 +31,12 @@ perform publicly and display publicly, and to permit others to do so.
 
 //External includes
 
-struct Peak {
-              size_t index;
-              double value;
-              double prominence;
-            };
+struct Peak 
+{
+  size_t index;
+  double value;
+  double prominence;
+};
 
 /**
  * Class to store tools for spectrum analysis
@@ -46,7 +47,6 @@ class KSpectrumTools
 public:
   KSpectrumTools();
   ~KSpectrumTools();
- 
 
   /**
    * Find peaks in a spectrum using prominence based method
@@ -59,15 +59,21 @@ public:
    * Check to see if Pu x-rays are prsent in XRF data.
    * Primarily used to decide which poeaks to use for the FWHM calibration.
    * Looks for Pu Kalpha1, Kalpha2, and Kbeta1 lines.
-   * All three need to be present to return true
+   * All three need to be present to return true.
    **/
   static bool is_pu_present(const std::vector<double>& a_data);
 
   /** 
    * Helper function for is_pu_present()
    **/
-  static bool is_peak_present(double a, double b, double epsilon = 1);
+  static bool is_peak_present(double a_a, double a_b, double a_epsilon = 0.2);
 
+  /**
+   * Noramlize the spectrum data to have largest peak unit height.
+   * Used prior top peak searching so that the min prominenece cuttoff
+   * is independent of total counts.
+   **/
+  static std::vector<double> normalize_data(const std::vector<double>& a_data);
 };
 
 

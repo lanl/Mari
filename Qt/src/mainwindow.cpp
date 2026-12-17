@@ -2996,78 +2996,32 @@ void MainWindow::display_XRF_cal_results()
 
 void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwhmCalResults)
 {
-
-  if (!m_FWHMROI1 || 
-      !m_FWHMROI2 ||
-      !m_FWHMROI3 ||
-      !m_FWHMROI4 ||
-      a_fwhmCalResults.empty())
+  ResultsResidualsWidget* widgets[4] = { m_FWHMROI1, m_FWHMROI2, m_FWHMROI3, m_FWHMROI4 };
+  for (ResultsResidualsWidget* w : widgets)
   {
-    return;
+    if (!w) { return; }
   }
 
-  const KLineFitResult& roi1 = a_fwhmCalResults[0];
-  if (roi1.m_fitROIEnergies.empty()) 
+  // clear every widget first, so an absent ROI (no Pu) doesn't show stale data
+  const QVector<double> empty;
+  for (ResultsResidualsWidget* w : widgets)
   {
-    return;
+    w->fill_graphs(empty, empty, empty, empty, empty);
   }
-  QVector<double> dataX(roi1.m_fitROIEnergies.begin(), roi1.m_fitROIEnergies.end());
-  QVector<double> dataY(roi1.m_fitROIDataCounts.begin(),   roi1.m_fitROIDataCounts.end());
-  QVector<double> modelY(roi1.m_fitROIModelCounts.begin(), roi1.m_fitROIModelCounts.end());
-  QVector<double> residualsX(roi1.m_residualsX.begin(), roi1.m_residualsX.end());
-  QVector<double> residualsY(roi1.m_residualsY.begin(), roi1.m_residualsY.end());
-  m_FWHMROI1->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 
-  const KLineFitResult& roi2 = a_fwhmCalResults[1];
-  if (roi2.m_fitROIEnergies.empty()) 
+  for (const KLineFitResult& roi : a_fwhmCalResults)
   {
-    return;
+    if (roi.m_roiSlot < 0 || roi.m_roiSlot > 3 || roi.m_fitROIEnergies.empty())
+    {
+      continue;
+    }
+    const QVector<double> dataX(roi.m_fitROIEnergies.begin(),   roi.m_fitROIEnergies.end());
+    const QVector<double> dataY(roi.m_fitROIDataCounts.begin(), roi.m_fitROIDataCounts.end());
+    const QVector<double> modelY(roi.m_fitROIModelCounts.begin(), roi.m_fitROIModelCounts.end());
+    const QVector<double> resX(roi.m_residualsX.begin(), roi.m_residualsX.end());
+    const QVector<double> resY(roi.m_residualsY.begin(), roi.m_residualsY.end());
+    widgets[roi.m_roiSlot]->fill_graphs(dataX, dataY, modelY, resX, resY);
   }
-  dataX.clear();
-  dataY.clear();
-  modelY.clear();
-  residualsX.clear();
-  residualsY.clear();
-  dataX.assign(roi2.m_fitROIEnergies.begin(), roi2.m_fitROIEnergies.end());
-  dataY.assign(roi2.m_fitROIDataCounts.begin(),   roi2.m_fitROIDataCounts.end());
-  modelY.assign(roi2.m_fitROIModelCounts.begin(), roi2.m_fitROIModelCounts.end());
-  residualsX.assign(roi2.m_residualsX.begin(), roi2.m_residualsX.end());
-  residualsY.assign(roi2.m_residualsY.begin(), roi2.m_residualsY.end());
-  m_FWHMROI2->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
-
-  const KLineFitResult& roi3 = a_fwhmCalResults[2];
-  if (roi3.m_fitROIEnergies.empty()) 
-  {
-    return;
-  }
-  dataX.clear();
-  dataY.clear();
-  modelY.clear();
-  residualsX.clear();
-  residualsY.clear();
-  dataX.assign(roi3.m_fitROIEnergies.begin(), roi3.m_fitROIEnergies.end());
-  dataY.assign(roi3.m_fitROIDataCounts.begin(),   roi3.m_fitROIDataCounts.end());
-  modelY.assign(roi3.m_fitROIModelCounts.begin(), roi3.m_fitROIModelCounts.end());
-  residualsX.assign(roi3.m_residualsX.begin(), roi3.m_residualsX.end());
-  residualsY.assign(roi3.m_residualsY.begin(), roi3.m_residualsY.end());
-  m_FWHMROI3->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
-
-  const KLineFitResult& roi4 = a_fwhmCalResults[3];
-  if (roi4.m_fitROIEnergies.empty()) 
-  {
-    return;
-  }
-  dataX.clear();
-  dataY.clear();
-  modelY.clear();
-  residualsX.clear();
-  residualsY.clear();
-  dataX.assign(roi4.m_fitROIEnergies.begin(), roi4.m_fitROIEnergies.end());
-  dataY.assign(roi4.m_fitROIDataCounts.begin(),   roi4.m_fitROIDataCounts.end());
-  modelY.assign(roi4.m_fitROIModelCounts.begin(), roi4.m_fitROIModelCounts.end());
-  residualsX.assign(roi4.m_residualsX.begin(), roi4.m_residualsX.end());
-  residualsY.assign(roi4.m_residualsY.begin(), roi4.m_residualsY.end());
-  m_FWHMROI4->fill_graphs(dataX, dataY, modelY, residualsX, residualsY);
 }
 
 void MainWindow::print_FWHM_model(const KWidthModel& a_FWHMModel)
