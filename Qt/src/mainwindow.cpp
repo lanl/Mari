@@ -2028,7 +2028,86 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
   fwhmROI34PlotHLayout->addWidget(m_FWHMROI4);
   fwhmROI34PlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
-  //Horizontal layout for final FWHM plot
+  //Widget area object
+  QWidget* acceptFWHMCalWidgetArea = new QWidget();
+  acceptFWHMCalWidgetArea->setObjectName("acceptFWHMCalWidgetArea");
+  acceptFWHMCalWidgetArea->setStyleSheet(
+    "#acceptFWHMCalWidgetArea { border: 1px solid #006b75; border-radius: 8px; background-color: #f8f9fa}");
+
+  // Vertical layout inside the bordered widget/button area
+  QVBoxLayout* acceptFWHMCalVLayout = new QVBoxLayout(acceptFWHMCalWidgetArea);
+
+  //Horizontal layout for FWHM cal eqn title 
+  QHBoxLayout* FWHMCalEqnTitleHLayout = new QHBoxLayout();
+  QLabel* FWHMEqnTitleLabel = new QLabel;
+  FWHMEqnTitleLabel->setText("Save FWHM Calibration");
+  FWHMEqnTitleLabel->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
+  FWHMCalEqnTitleHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  FWHMCalEqnTitleHLayout->addWidget(FWHMEqnTitleLabel);
+  FWHMCalEqnTitleHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  
+  //Horizontal layout for FWHM cal eqn 
+  QHBoxLayout* FWHMCalEqnHLayout = new QHBoxLayout();
+  QLabel* FWHMCalEqn = new QLabel;
+  FWHMCalEqn->setText("FWHM<sup>2</sup> = a + b*E");
+  FWHMCalEqn->setStyleSheet("color: #005975; font-size: 13px;");
+  FWHMCalEqnHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  FWHMCalEqnHLayout->addWidget(FWHMCalEqn);
+  FWHMCalEqnHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+
+  //Horizontal layout for FWHM cal value boxes 
+  QHBoxLayout* FWHMCalBoxesHLayout = new QHBoxLayout();
+  QLabel* calALabel = new QLabel;
+  calALabel->setText("a:");
+  m_calAField = new NonUpdatableLabel;
+  QLabel* calBLabel = new QLabel;
+  calBLabel->setText("b:");
+  m_calBField = new NonUpdatableLabel;
+  FWHMCalBoxesHLayout->addWidget(calALabel);
+  FWHMCalBoxesHLayout->addWidget(m_calAField);
+  FWHMCalBoxesHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  FWHMCalBoxesHLayout->addWidget(calBLabel);
+  FWHMCalBoxesHLayout->addWidget(m_calBField);
+
+  //Horizontal layout for combo box
+  QHBoxLayout* FWHMComboBoxHLayout = new QHBoxLayout();
+  m_FWHMComboBox =  new QComboBox();
+  m_FWHMComboBox->setStyleSheet("border-top: 2px solid gray;"
+                                 "border-left: 2px solid gray;"
+                                 "border-bottom: 1px solid lightgray;"
+                                 "border-right: 1px solid lightgray;"
+                                 "background-color: white;");
+  //Fill out the combo box with the parameter set names from the database
+  for(int i=0; i<KFileManager::getInstance().m_listofParamSets.size(); i++)
+  {
+    //don't allow user to edit EXAMPLE parameter set
+    if(KFileManager::getInstance().m_listofParamSets.at(i) != "EXAMPLE")
+    {
+      m_FWHMComboBox->addItem(QString::fromStdString(KFileManager::getInstance().m_listofParamSets.at(i)));
+    }
+  }
+  FWHMComboBoxHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  FWHMComboBoxHLayout->addWidget(m_FWHMComboBox);
+  FWHMComboBoxHLayout->addItem(new QSpacerItem(20, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  
+  //Horizontal layout for accpet FWHM cal button 
+  QHBoxLayout* FWHMCalAcceptHLayout = new QHBoxLayout();
+  CancelButton* acceptFWHMCalButton = new CancelButton();//using cancel button color scheme
+  acceptFWHMCalButton->setText("Save");
+  acceptFWHMCalButton->setFixedWidth(80);
+  FWHMCalAcceptHLayout->addWidget(acceptFWHMCalButton);
+
+  //Add accept widget H layouts to V layout
+  acceptFWHMCalVLayout->addLayout(FWHMCalEqnTitleHLayout);
+  acceptFWHMCalVLayout->addLayout(FWHMCalEqnHLayout);
+  acceptFWHMCalVLayout->addItem(new QSpacerItem(1, 5, QSizePolicy::Minimum, QSizePolicy::Expanding));
+  acceptFWHMCalVLayout->addLayout(FWHMCalBoxesHLayout);
+  acceptFWHMCalVLayout->addItem(new QSpacerItem(1, 5, QSizePolicy::Minimum, QSizePolicy::Expanding));
+  acceptFWHMCalVLayout->addLayout(FWHMComboBoxHLayout);
+  acceptFWHMCalVLayout->addItem(new QSpacerItem(1, 5, QSizePolicy::Minimum, QSizePolicy::Expanding));
+  acceptFWHMCalVLayout->addLayout(FWHMCalAcceptHLayout);
+
+  //Horizontal layout for final FWHM plot & button area
   QHBoxLayout* fwhmCalPlotHLayout = new QHBoxLayout();
   m_FWHMModelPlot = new QCustomPlot(this);
   //m_FWHMModelPlot->yAxis->setLabelFont(labelFontY);
@@ -2038,7 +2117,8 @@ QWidget* MainWindow::layout_fwhm_cal_results_tab()
   m_FWHMModelPlot->setInteractions(QCP::iSelectItems | QCP::iRangeDrag | QCP::iRangeZoom);
   //
   fwhmCalPlotHLayout->addItem(new QSpacerItem(25, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  fwhmCalPlotHLayout->addWidget(m_FWHMModelPlot);
+  fwhmCalPlotHLayout->addWidget(m_FWHMModelPlot, 3);
+  fwhmCalPlotHLayout->addWidget(acceptFWHMCalWidgetArea, 1);
   fwhmCalPlotHLayout->addItem(new QSpacerItem(25 , 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
 
 //  // Make plot areas align

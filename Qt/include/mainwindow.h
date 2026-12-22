@@ -885,7 +885,10 @@ private:
   ResultsResidualsWidget* m_FWHMROI3;
   ResultsResidualsWidget* m_FWHMROI4;
   QCustomPlot* m_FWHMModelPlot;
-
+  NonUpdatableLabel* m_calAField;
+  NonUpdatableLabel* m_calBField;
+  QComboBox* m_FWHMComboBox;
+  
   //Relative Efficiency Results Page
   QCustomPlot* m_relEffResultsPlot;
   QCustomPlot* m_relEffResidualsPlot;

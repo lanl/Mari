@@ -1218,12 +1218,13 @@ QWidget* NewParameterDialog::layout_detector_tab()
   m_XRFFWHMBField =  new UpdatableLabel();
   m_XRFFWHMBField->setMinimumWidth(20);
   XRFFwhmHLayout->addWidget(XRFFWHMALabel);
-  XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   XRFFwhmHLayout->addWidget(m_XRFFWHMAField);
+  XRFFwhmHLayout->addItem(new QSpacerItem(15, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   XRFFwhmHLayout->addWidget(XRFFWHMBLabel);
-  XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
+  XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
   XRFFwhmHLayout->addWidget(m_XRFFWHMBField);
-  XRFFwhmHLayout->addItem(new QSpacerItem(60, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
+  XRFFwhmHLayout->addItem(new QSpacerItem(10, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
   m_XRFFWHMAField->setValidator(validator);
   connect(m_XRFFWHMAField, &QLineEdit::textChanged,
           this, [this](const QString& text)
