@@ -277,10 +277,10 @@ KLineFitResult KFWHMCalibration::fit_roi(const std::vector<double>& a_energies,
   return result;
 }
 
-KWidthModel KFWHMCalibration::fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points)
+KFWHMModel KFWHMCalibration::fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points)
 {
   constexpr double k = 2.354820045;   // FWHM = k * sigma
-  KWidthModel model;
+  KFWHMModel model;
 
   /*
     The weighted sums used in the closed-form solution
@@ -339,12 +339,12 @@ KWidthModel KFWHMCalibration::fit_FWHM_model_debertin(const std::vector<KLineFit
   return model;
 }
 
-KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
+KFWHMModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
                                           const std::vector<double>& a_counts,
                                           bool a_puPresent,
                                           std::vector<KLineFitResult>* a_pointsOut)
 {
-  constexpr double k = KWidthModel::k;   // FWHM = k * sigma
+  constexpr double k = KFWHMModel::k;   // FWHM = k * sigma
   std::vector<KLineFitResult> points;
   for (const KFitROI& roi : build_fit_rois(a_puPresent))
   {
@@ -352,7 +352,7 @@ KWidthModel KFWHMCalibration::fit_u_lines(const std::vector<double>& a_energies,
   }
 
   //fit the model to the points
-  KWidthModel model = fit_FWHM_model_debertin(points);
+  KFWHMModel model = fit_FWHM_model_debertin(points);
 
   //Check for outliers, reject them, then refit
   if (model.m_valid && model.m_numPoints >= 3)

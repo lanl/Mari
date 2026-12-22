@@ -202,7 +202,7 @@ public slots:
   /**
    * If the FWHM calibration succeded, display the model
    **/
-  void print_FWHM_model(const KWidthModel& a_FWHMModel);
+  void print_FWHM_model(const KFWHMModel& a_FWHMModel);
 
 private slots:
   /**

@@ -343,5 +343,5 @@ void AdvancedAnaDialog::on_iterations_question_button_clicked()
 
 void AdvancedAnaDialog::on_apply_button_clicked()
 {
-
+  KDevLogger::getInstance().logEvent("User selected Advanced Analysis Options Apply");
 }

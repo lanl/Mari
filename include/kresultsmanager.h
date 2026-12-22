@@ -108,7 +108,7 @@ public slots:
   /**
    * Receive the FWHM model from analysis worker
    **/
-  void receive_FWHM_model(const KWidthModel& a_FWHMModel);
+  void receive_FWHM_model(const KFWHMModel& a_FWHMModel);
 
   /**
    * Receive the analysis results summary
@@ -135,7 +135,7 @@ signals:
   void send_KED_calibration_results(const KCalibrateKEDResults& a_KEDCalResults);
   void send_XRF_calibration_results(const KCalibrateXRFResults& a_XRFCalResults);
   void send_FWHM_calibration_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
-  void send_FWHM_model(const KWidthModel& a_FWHMModel);
+  void send_FWHM_model(const KFWHMModel& a_FWHMModel);
   void send_results_summary(const KResultsSummary& a_resultsSummary);
 
   void printable_summary(const QString& a_summary);

@@ -311,7 +311,7 @@ void KAnalysisWorker::receive_FWHM_cal_results(const std::vector<KLineFitResult>
   m_FWHMCalResults = a_FWHMCalResults;
 }
 
-void KAnalysisWorker::receive_FWHM_model(const KWidthModel& a_FWHMModel) 
+void KAnalysisWorker::receive_FWHM_model(const KFWHMModel& a_FWHMModel) 
 {
   m_FWHMModel = a_FWHMModel;
 }

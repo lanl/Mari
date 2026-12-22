@@ -30,6 +30,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kxrfresults.h"
 #include "katomicdata.h"
 #include "kspectrumtools.h"
+#include "kfwhmcalibration.h"
 //C++ includes
 #include <iomanip>
 
@@ -112,16 +113,16 @@ private:
   static constexpr int m_numParams = 51;
 
   int a_message;
-
+  bool m_useFWHMCal = false;
   KXRFResults m_XRFResults;
-  KWidthModel m_FWHMModel;
+  KFWHMModel m_FWHMModel;
   std::vector<KLineFitResult> m_FWHMCalResults;
 
 signals:
   void send_Ceres_results(const KCeresResults& a_results);
   void send_XRF_results(const KXRFResults& a_results);
   void send_FWHM_cal_results(const std::vector<KLineFitResult>& a_FWHMCalResults);
-  void send_FWHM_model(const KWidthModel& a_FWHMModel);
+  void send_FWHM_model(const KFWHMModel& a_FWHMModel);
   void fit_summary(const QString& a_briefReport);
 };
 

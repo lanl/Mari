@@ -104,6 +104,7 @@ set(headers
   ${PROJECT_SOURCE_DIR}/include/kresultssummary.h
   ${PROJECT_SOURCE_DIR}/include/kcalibratekedresults.h
   ${PROJECT_SOURCE_DIR}/include/kcalibratexrfresults.h
+  ${PROJECT_SOURCE_DIR}/include/kfwhmmodel.h
 )
 
 set(sources

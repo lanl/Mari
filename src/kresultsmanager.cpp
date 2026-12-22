@@ -52,7 +52,7 @@ void KResultsManager::receive_FWHM_calibration_results(const std::vector<KLineFi
   emit send_FWHM_calibration_results(a_FWHMCalResults);
 }
 
-void KResultsManager::receive_FWHM_model(const KWidthModel& a_FWHMModel) 
+void KResultsManager::receive_FWHM_model(const KFWHMModel& a_FWHMModel) 
 {
   emit send_FWHM_model(a_FWHMModel);
 }

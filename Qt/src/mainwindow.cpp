@@ -3024,7 +3024,7 @@ void MainWindow::print_FWHM_cal_results(const std::vector<KLineFitResult>& a_fwh
   }
 }
 
-void MainWindow::print_FWHM_model(const KWidthModel& a_FWHMModel)
+void MainWindow::print_FWHM_model(const KFWHMModel& a_FWHMModel)
 {
   if (!m_FWHMModelPlot || a_FWHMModel.m_pointEnergies.empty())
   {

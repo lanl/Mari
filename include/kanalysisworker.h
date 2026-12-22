@@ -99,7 +99,7 @@ signals:
   /**
    * Send the FWHM model to the ResultsManager
    **/
-  void send_FWHM_model(const KWidthModel& a_FWHMModel);
+  void send_FWHM_model(const KFWHMModel& a_FWHMModel);
 
   /**
    * Send the final analysis results to the ResultsManager
@@ -132,14 +132,14 @@ public slots:
   /**
    * Receive the FWHM model from KXRFEngine
    **/
-  void receive_FWHM_model(const KWidthModel& a_FWHMModel);
+  void receive_FWHM_model(const KFWHMModel& a_FWHMModel);
 
 private:
   //use optionals since we can run the two analyses separately 
   std::optional<KKEDResults> m_KEDResults;
   std::optional<KXRFResults> m_XRFResults;
   std::optional<std::vector<KLineFitResult>> m_FWHMCalResults;
-  std::optional<KWidthModel> m_FWHMModel;
+  std::optional<KFWHMModel> m_FWHMModel;
   KResultsSummary m_resultsSummary;
   KAnalysisOptions m_anaOptions;
 };

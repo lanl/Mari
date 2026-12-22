@@ -22,6 +22,7 @@ perform publicly and display publicly, and to permit others to do so.
 #include "kvaction.h"
 #include "kxrfsourceterm.h"   // czosnyka_voigt, KAtomicData, ceres
 #include "kfilemanager.h"
+#include "kfwhmmodel.h"
 //C++ inclides
 #include <cmath>
 #include <algorithm>
@@ -65,43 +66,6 @@ struct KLineFitResult
   std::vector<double> m_residualsY;
 };
 
-struct KWidthModel
-{
-  bool   m_valid = false;
-  double m_a = 0.0;          // FWHM^2 = a + b*E   (keV^2)
-  double m_b = 0.0;          // keV
-  int    m_numPoints = 0;
-  double m_fallbackSigma_keV = 0.3;  // used when the line fit isn't possible
-  // per-line calibration points, for plotting (all groups, valid or not)
-  std::vector<double> m_pointEnergies;   // keV
-  std::vector<double> m_pointFWHM;       // keV
-  std::vector<double> m_pointFWHMErr;    // keV
-  std::vector<bool>   m_pointUsed;       // true if used in the line fit
-  std::vector<std::string> m_pointNames;
-
-  static constexpr double k = 2.354820045;
-
-  double sigma_at(double a_energy_keV) const
-  {
-    if (!m_valid) 
-    { 
-      return m_fallbackSigma_keV;
-    }
-    const double f2 = m_a + m_b*a_energy_keV;
-    
-    if (f2 <= 0.0) 
-    { 
-      return m_fallbackSigma_keV;
-    }
-    
-    return std::sqrt(f2) / k;
-  }
-
-  double fwhm_at(double a_energy_keV) const
-  {
-    return k*sigma_at(a_energy_keV);
-  }
-};
 
 class KFWHMCalibration : public KVAction
 {
@@ -141,7 +105,7 @@ public:
                                 double a_sigmaGuess_keV,
                                 bool a_sharedSigma = false);
 
-  static KWidthModel fit_u_lines(const std::vector<double>& a_energies,
+  static KFWHMModel fit_u_lines(const std::vector<double>& a_energies,
                                  const std::vector<double>& a_counts,
                                  bool a_puPresent,
                                  std::vector<KLineFitResult>* a_pointsOut = nullptr);
@@ -150,9 +114,9 @@ public:
  * Fits a straight line to FWHM*FWHM (Debertin & Helmer) vs. energy, 
  * using a weighted least-squares fit. 
  * It takes the per-line results (one `KLineFitResult` per line group) and 
- * returns a `KWidthModel` holding the line's intercept and slope.
+ * returns a `KFWHMModel` holding the line's intercept and slope.
  **/
-  static KWidthModel fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points);
+  static KFWHMModel fit_FWHM_model_debertin(const std::vector<KLineFitResult>& a_points);
 
 
 private:

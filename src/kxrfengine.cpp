@@ -23,7 +23,7 @@ bool KXRFEngine::XRF_fwhm_cal()
 {
   const std::vector<double>& energies = KFileManager::getInstance().m_XRFSampData.m_energies;
   const std::vector<double>& counts = KFileManager::getInstance().m_XRFSampData.m_originalCounts;
-  
+  const parameter_data::KParameterData& constants = KFileManager::getInstance().m_workingParameterSet;
   //auto peaks = KSpectrumTools::find_peaks_prominence(KSpectrumTools::normalize_data(counts), 0.01, 10);
   
   const bool puPresent = KSpectrumTools::is_pu_present(KSpectrumTools::normalize_data(counts));
@@ -31,17 +31,16 @@ bool KXRFEngine::XRF_fwhm_cal()
   
   m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, puPresent, &m_FWHMCalResults);
   
-  //for (const auto& p : peaks) 
-  //{
-  //  std::cout << "Index: " << p.index
-  //            << " | Height: " << p.value
-  //            << " | Prominence: " << p.prominence << '\n';
-  //}
+  m_FWHMModel.m_paramA = constants.m_XRFA1;
+  m_FWHMModel.m_paramB = constants.m_XRFA2;
 
   emit send_FWHM_cal_results(m_FWHMCalResults);
   emit send_FWHM_model(m_FWHMModel);
+  bool success = true;
 
-  return true;
+  m_useFWHMCal = success;
+
+  return success;
 }
 
 bool KXRFEngine::fitting_analysis()
@@ -55,6 +54,9 @@ bool KXRFEngine::fitting_analysis()
     std::cerr << "XRF fit failed: invalid spectrum data.\n";
     return false;
   }
+
+  m_FWHMModel.m_paramA = constants.m_XRFA1;
+  m_FWHMModel.m_paramB = constants.m_XRFA2;
 
   // p[0..9]   U
   // p[10..19] Pu
@@ -133,8 +135,8 @@ bool KXRFEngine::fitting_analysis()
     for (const std::size_t i : roiIndices)
     {
       const double sigma = std::sqrt(std::max(counts[i], 1.0));
-      const double residual = (counts[i] - KXRFSourceTerm::evaluate(energies[i], params)) / sigma;
-      const double unitTemplate = KXRFSourceTerm::evaluate(energies[i], templateParams) / sigma;
+      const double residual = (counts[i] - KXRFSourceTerm::evaluate(energies[i], params, m_FWHMModel)) / sigma;
+      const double unitTemplate = KXRFSourceTerm::evaluate(energies[i], templateParams, m_FWHMModel) / sigma;
 
       numerator += residual * unitTemplate;
       denominator2 += unitTemplate * unitTemplate;
@@ -228,7 +230,7 @@ bool KXRFEngine::fitting_analysis()
   {
     fittedEs.push_back(energies[i]);
     fitROIData.push_back(counts[i]);
-    fittedYs.push_back(KXRFSourceTerm::evaluate(energies[i], params));
+    fittedYs.push_back(KXRFSourceTerm::evaluate(energies[i], params, m_FWHMModel));
     fittedCoinces.push_back(coincCounts[i]);
   }
 
@@ -274,7 +276,7 @@ void KXRFEngine::initialize_element_params(double* a_params,
   double maxExcess = 0.0;
   for (std::ptrdiff_t i = first; i < last; ++i)
   {
-    const double prediction = KXRFSourceTerm::evaluate(a_energies[static_cast<std::size_t>(i)], a_params);
+    const double prediction = KXRFSourceTerm::evaluate(a_energies[static_cast<std::size_t>(i)], a_params, m_FWHMModel);
     maxExcess = std::max(maxExcess, counts[static_cast<std::size_t>(i)] - prediction);
   }
 
@@ -310,7 +312,7 @@ void KXRFEngine::build_problem(ceres::Problem& a_problem,
     }
 
     auto* cost = new ceres::AutoDiffCostFunction<KXRFSourceTerm, 1, m_numParams>(
-        new KXRFSourceTerm(energy, a_counts[i]));
+        new KXRFSourceTerm(energy, a_counts[i], m_FWHMModel));
     a_problem.AddResidualBlock(cost, loss, a_params);
   }
 
@@ -404,7 +406,7 @@ void KXRFEngine::compute_final_statistics(double* a_params,
     if (E <= a_constants.m_XRFFitLowerBound || 
         E >= a_constants.m_XRFFitUpperBound) continue;
     
-    auto* term = new KXRFSourceTerm(E, Y);
+    auto* term = new KXRFSourceTerm(E, Y, m_FWHMModel);
     //ceres::CostFunction* cost =
     //    new ceres::NumericDiffCostFunction<KXRFSourceTerm, ceres::CENTRAL, 1, m_numParams>(term);
     ceres::CostFunction* cost = new ceres::AutoDiffCostFunction<KXRFSourceTerm, 1, m_numParams>(term);
@@ -442,7 +444,7 @@ void KXRFEngine::compute_final_statistics(double* a_params,
     if (E <= a_constants.m_XRFFitLowerBound || 
         E >= a_constants.m_XRFFitUpperBound) continue;
     
-    double model_value = KXRFSourceTerm::evaluate(E, a_params);
+    double model_value = KXRFSourceTerm::evaluate(E, a_params, m_FWHMModel);
     double sigma = std::sqrt(std::max(Y, 1.0));
     double residual = (Y - model_value) / sigma;
     
