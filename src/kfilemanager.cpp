@@ -285,8 +285,7 @@ void KFileManager::write_database_to_disk()
   //ADL finds the to_json function
   json jsonDatabase = m_parameterDatabase;
 
-  fs::path dir_path = "C:/Users/389692/repos/hked/HKEDApp"; //FRY NEED TO UN-HARDCODE FRY
-  fs::path file_path = dir_path / "ParameterSets.json";
+  const fs::path file_path = parameter_set_path();
   std::ofstream output_file(file_path);
   if (!output_file.is_open()) 
   {
@@ -317,7 +316,7 @@ void KFileManager::write_database_to_disk()
 
 void KFileManager::read_in_parameter_set_database()
 {
-  fs::path file_path = "C:/Users/389692/repos/hked/HKEDApp/ParameterSets.json";//xxxUNHARDCODExxx
+  fs::path file_path = parameter_set_path();
   //make sure the file exists
   if (!fs::exists(file_path)) 
   {
@@ -439,4 +438,26 @@ void KFileManager::load_parameter_set(const std::string& a_paramSet)
     WarningMsgBox msgBox(QString::fromStdString(message));
     int ret = msgBox.exec();
   }
+}
+
+std::filesystem::path KFileManager::parameter_set_path()
+{
+  // e.g. C:/Users/<user>/AppData/Roaming/<org>/<app>/
+  const QString dirStr = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+  QDir().mkpath(dirStr);                       // create it if it doesn't exist
+  const fs::path dir = fs::path(dirStr.toStdWString());
+  const fs::path file = dir / "ParameterSets.json";
+
+  // first run: copy the default file that ships next to the exe
+  if (!fs::exists(file))
+  {
+    const fs::path shipped =
+        fs::path(QCoreApplication::applicationDirPath().toStdWString()) / "ParameterSets.json";
+    std::error_code ec;
+    if (fs::exists(shipped))
+    {
+      fs::copy_file(shipped, file, ec);
+    }
+  }
+  return file;
 }

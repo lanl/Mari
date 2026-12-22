@@ -31,8 +31,8 @@ bool KXRFEngine::XRF_fwhm_cal()
   
   m_FWHMModel = KFWHMCalibration::fit_u_lines(energies, counts, puPresent, &m_FWHMCalResults);
   
-  m_FWHMModel.m_paramA = constants.m_XRFA1;
-  m_FWHMModel.m_paramB = constants.m_XRFA2;
+  m_FWHMModel.m_paramA = constants.m_XRFFWHMA;
+  m_FWHMModel.m_paramB = constants.m_XRFFWHMB;
 
   emit send_FWHM_cal_results(m_FWHMCalResults);
   emit send_FWHM_model(m_FWHMModel);
@@ -55,8 +55,8 @@ bool KXRFEngine::fitting_analysis()
     return false;
   }
 
-  m_FWHMModel.m_paramA = constants.m_XRFA1;
-  m_FWHMModel.m_paramB = constants.m_XRFA2;
+  m_FWHMModel.m_paramA = constants.m_XRFFWHMA;
+  m_FWHMModel.m_paramB = constants.m_XRFFWHMB;
 
   // p[0..9]   U
   // p[10..19] Pu

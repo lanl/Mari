@@ -21,6 +21,9 @@ perform publicly and display publicly, and to permit others to do so.
 //Qt includes
 #include <QtCore/QObject>
 #include <QDebug>
+#include <QStandardPaths>
+#include <QCoreApplication>
+#include <QDir>
 //Project includes
 #include "kvmanager.h"
 #include "kenergycalibration.h"
@@ -48,6 +51,7 @@ The cleanest fix is to undef them in a common header that is included early
 //C++ includes
 #include <memory>
 #include <numeric>
+#include <algorithm>
 #include <algorithm>
 
 namespace fs = std::filesystem;
@@ -221,6 +225,8 @@ private:
  * Default destructor.
  **/
   ~KFileManager();
+
+  static std::filesystem::path parameter_set_path();
 
   bool m_fileCreated;
 

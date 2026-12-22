@@ -210,4 +210,8 @@ install(TARGETS Mari
     LIBRARY DESTINATION "C:/Users/389692/repos/QtMyApp1App/Working"
 )
 
+add_custom_command(TARGET Mari POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          ${PROJECT_SOURCE_DIR}/ParameterSets.json $<TARGET_FILE_DIR:Mari>)
+          
 target_compile_definitions(Mari PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)

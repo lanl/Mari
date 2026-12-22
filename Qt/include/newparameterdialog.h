@@ -163,9 +163,8 @@ private:
   UpdatableLabel* m_KEDT2Field;
   UpdatableLabel* m_KEDT3Field;
   UpdatableLabel* m_KEDT4Field;
-  UpdatableLabel* m_XRFA1Field;
-  UpdatableLabel* m_XRFA2Field;
-  UpdatableLabel* m_XRFA3Field;
+  UpdatableLabel* m_XRFFWHMAField;
+  UpdatableLabel* m_XRFFWHMBField;
   UpdatableLabel* m_XRFT1Field;
   UpdatableLabel* m_XRFT2Field;
   UpdatableLabel* m_XRFT3Field;

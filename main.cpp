@@ -112,8 +112,10 @@ int main(int argc, char *argv[])
   }
 
   //set org and app names for QSettings
+  //QCoreApplication::setOrganizationName("LANL");
+  //QCoreApplication::setApplicationName("UMAREKAWARI (Mari)");
   QCoreApplication::setOrganizationName("LANL");
-  QCoreApplication::setApplicationName("UMAREKAWARI (Mari)");
+  QCoreApplication::setApplicationName("Mari");
 
   MainWindow w;
   w.setObjectName("mainwindow");

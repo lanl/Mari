@@ -23,9 +23,8 @@ NewParameterDialog::NewParameterDialog(const int a_state, QWidget* parent)
       m_KEDT2Field(nullptr),
       m_KEDT3Field(nullptr),
       m_KEDT4Field(nullptr),
-      m_XRFA1Field(nullptr),
-      m_XRFA2Field(nullptr),
-      m_XRFA3Field(nullptr),
+      m_XRFFWHMAField(nullptr),
+      m_XRFFWHMBField(nullptr),
       m_XRFT1Field(nullptr),
       m_XRFT2Field(nullptr),
       m_XRFT3Field(nullptr),
@@ -1203,72 +1202,52 @@ QWidget* NewParameterDialog::layout_detector_tab()
   XRFFwhmHeader->setText("FWHM Calibration:");
   XRFFwhmHeader->setStyleSheet("color: #005975; font-weight: bold; font-size: 13px;");
   QLabel* XRFfwhmEqn = new QLabel;
-  XRFfwhmEqn->setText("(A<sub>1</sub> + A<sub>2</sub>*E + A<sub>3</sub>/E)<sup>0.5</sup>");
+  XRFfwhmEqn->setText("FWHM<sup>2</sup> = A<sub>1</sub> + A<sub>2</sub>*E");
   XRFfwhmEqn->setStyleSheet("color: #005975; font-size: 13px;");
   XRFFwhmHeaderHLayout->addWidget(XRFFwhmHeader);
   XRFFwhmHeaderHLayout->addWidget(XRFfwhmEqn);
 
   //Horizontal layout for XRF FWHM calibration box
   QHBoxLayout* XRFFwhmHLayout = new QHBoxLayout();
-  QLabel* XRFA1Label = new QLabel();
-  XRFA1Label->setText("A<sub>1</sub> *");
-  m_XRFA1Field =  new UpdatableLabel();
-  m_XRFA1Field->setMinimumWidth(20);
-  QLabel* XRFA2Label = new QLabel();
-  XRFA2Label->setText("A<sub>2</sub> *");
-  m_XRFA2Field =  new UpdatableLabel();
-  m_XRFA2Field->setMinimumWidth(20);
-  QLabel* XRFA3Label = new QLabel();
-  XRFA3Label->setText("A<sub>3</sub> *");
-  m_XRFA3Field =  new UpdatableLabel();
-  m_XRFA3Field->setMinimumWidth(20);
-  XRFFwhmHLayout->addWidget(XRFA1Label);
+  QLabel* XRFFWHMALabel = new QLabel();
+  XRFFWHMALabel->setText("A<sub>1</sub> *");
+  m_XRFFWHMAField =  new UpdatableLabel();
+  m_XRFFWHMAField->setMinimumWidth(20);
+  QLabel* XRFFWHMBLabel = new QLabel();
+  XRFFWHMBLabel->setText("A<sub>2</sub> *");
+  m_XRFFWHMBField =  new UpdatableLabel();
+  m_XRFFWHMBField->setMinimumWidth(20);
+  XRFFwhmHLayout->addWidget(XRFFWHMALabel);
   XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  XRFFwhmHLayout->addWidget(m_XRFA1Field);
-  XRFFwhmHLayout->addWidget(XRFA2Label);
+  XRFFwhmHLayout->addWidget(m_XRFFWHMAField);
+  XRFFwhmHLayout->addWidget(XRFFWHMBLabel);
   XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  XRFFwhmHLayout->addWidget(m_XRFA2Field);
-  XRFFwhmHLayout->addWidget(XRFA3Label);
-  XRFFwhmHLayout->addItem(new QSpacerItem(5, 1, QSizePolicy::Expanding, QSizePolicy::Minimum));
-  XRFFwhmHLayout->addWidget(m_XRFA3Field);
+  XRFFwhmHLayout->addWidget(m_XRFFWHMBField);
   XRFFwhmHLayout->addItem(new QSpacerItem(60, 1, QSizePolicy::Fixed, QSizePolicy::Minimum));
-  m_XRFA1Field->setValidator(validator);
-  connect(m_XRFA1Field, &QLineEdit::textChanged,
+  m_XRFFWHMAField->setValidator(validator);
+  connect(m_XRFFWHMAField, &QLineEdit::textChanged,
           this, [this](const QString& text)
           {
             QString copy = text;
             int pos = 0;
             const bool isValid = !copy.isEmpty() &&
-                                  m_XRFA1Field->validator() &&
-                                  m_XRFA1Field->validator()->validate(copy, pos) == QValidator::Acceptable;
-            m_XRFA1Field->set_isValid(isValid);
-            m_XRFA1Field->update_field_style();
+                                  m_XRFFWHMAField->validator() &&
+                                  m_XRFFWHMAField->validator()->validate(copy, pos) == QValidator::Acceptable;
+            m_XRFFWHMAField->set_isValid(isValid);
+            m_XRFFWHMAField->update_field_style();
             update_ok_button_state();
           });
-  m_XRFA2Field->setValidator(validator);
-  connect(m_XRFA2Field, &QLineEdit::textChanged,
+  m_XRFFWHMBField->setValidator(validator);
+  connect(m_XRFFWHMBField, &QLineEdit::textChanged,
           this, [this](const QString& text)
           {
             QString copy = text;
             int pos = 0;
             const bool isValid = !copy.isEmpty() &&
-                                  m_XRFA2Field->validator() &&
-                                  m_XRFA2Field->validator()->validate(copy, pos) == QValidator::Acceptable;
-            m_XRFA2Field->set_isValid(isValid);
-            m_XRFA2Field->update_field_style();
-            update_ok_button_state();
-          });
-  m_XRFA3Field->setValidator(validator);
-  connect(m_XRFA3Field, &QLineEdit::textChanged,
-          this, [this](const QString& text)
-          {
-            QString copy = text;
-            int pos = 0;
-            const bool isValid = !copy.isEmpty() &&
-                                  m_XRFA3Field->validator() &&
-                                  m_XRFA3Field->validator()->validate(copy, pos) == QValidator::Acceptable;
-            m_XRFA3Field->set_isValid(isValid);
-            m_XRFA3Field->update_field_style();
+                                  m_XRFFWHMBField->validator() &&
+                                  m_XRFFWHMBField->validator()->validate(copy, pos) == QValidator::Acceptable;
+            m_XRFFWHMBField->set_isValid(isValid);
+            m_XRFFWHMBField->update_field_style();
             update_ok_button_state();
           });
 
@@ -1963,20 +1942,15 @@ void NewParameterDialog::setup_for_new()
     m_KEDT4Field->setText("0.0");
     m_KEDT4Field->set_isValid(true);
   } 
-  if(m_XRFA1Field != nullptr)
+  if(m_XRFFWHMAField != nullptr)
   {
-    m_XRFA1Field->setText("0.06");
-    m_XRFA1Field->set_isValid(true);
+    m_XRFFWHMAField->setText("0.06");
+    m_XRFFWHMAField->set_isValid(true);
   } 
-  if(m_XRFA2Field != nullptr)
+  if(m_XRFFWHMBField != nullptr)
   {
-    m_XRFA2Field->setText("0.002");
-    m_XRFA2Field->set_isValid(true);
-  } 
-  if(m_XRFA3Field != nullptr)
-  {
-    m_XRFA3Field->setText("0.0");
-    m_XRFA3Field->set_isValid(true);
+    m_XRFFWHMBField->setText("0.002");
+    m_XRFFWHMBField->set_isValid(true);
   } 
   if(m_XRFT1Field != nullptr)
   {
@@ -2266,21 +2240,16 @@ void NewParameterDialog::setup_for_edit()
     m_KEDT4Field->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_KEDT4, 'f', 4));
     m_KEDT4Field->set_isValid(true);
   } 
-  if(m_XRFA1Field != nullptr)
+  if(m_XRFFWHMAField != nullptr)
   {
-    m_XRFA1Field->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFA1, 'f', 4));
-    m_XRFA1Field->set_isValid(true);
+    m_XRFFWHMAField->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFFWHMA, 'f', 4));
+    m_XRFFWHMAField->set_isValid(true);
   } 
-  if(m_XRFA2Field != nullptr)
+  if(m_XRFFWHMBField != nullptr)
   {
-    m_XRFA2Field->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFA2, 'f', 4));
-    m_XRFA2Field->set_isValid(true);
-  } 
-  if(m_XRFA3Field != nullptr)
-  {
-    m_XRFA3Field->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFA3, 'f', 4));
-    m_XRFA3Field->set_isValid(true);
-  } 
+    m_XRFFWHMBField->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFFWHMB, 'f', 4));
+    m_XRFFWHMBField->set_isValid(true);
+  }  
   if(m_XRFT1Field != nullptr)
   {
     m_XRFT1Field->set_validated_double_text(QString::number(KFileManager::getInstance().m_workingParameterSet.m_XRFT1, 'f', 4));
@@ -2484,9 +2453,8 @@ void NewParameterDialog::build_parameter_struct()
   m_workingParameterSet.m_KEDT2 = m_KEDT2Field->text().toDouble();
   m_workingParameterSet.m_KEDT3 = m_KEDT3Field->text().toDouble();
   m_workingParameterSet.m_KEDT4 = m_KEDT4Field->text().toDouble();
-  m_workingParameterSet.m_XRFA1 = m_XRFA1Field->text().toDouble();
-  m_workingParameterSet.m_XRFA2 = m_XRFA2Field->text().toDouble();
-  m_workingParameterSet.m_XRFA3 = m_XRFA3Field->text().toDouble();
+  m_workingParameterSet.m_XRFFWHMA = m_XRFFWHMAField->text().toDouble();
+  m_workingParameterSet.m_XRFFWHMB = m_XRFFWHMBField->text().toDouble();
   m_workingParameterSet.m_XRFT1 = m_XRFT1Field->text().toDouble();
   m_workingParameterSet.m_XRFT2 = m_XRFT2Field->text().toDouble();
   m_workingParameterSet.m_XRFT3 = m_XRFT3Field->text().toDouble();
@@ -2595,9 +2563,8 @@ void NewParameterDialog::update_ok_button_state()
      m_KEDT2Field->get_isValid() == true &&
      m_KEDT3Field->get_isValid() == true &&
      m_KEDT4Field->get_isValid() == true &&
-     m_XRFA1Field->get_isValid() == true &&
-     m_XRFA2Field->get_isValid() == true &&
-     m_XRFA3Field->get_isValid() == true &&
+     m_XRFFWHMAField->get_isValid() == true &&
+     m_XRFFWHMBField->get_isValid() == true &&
      m_XRFT1Field->get_isValid() == true &&
      m_XRFT2Field->get_isValid() == true &&
      m_XRFT3Field->get_isValid() == true &&

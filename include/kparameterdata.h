@@ -81,9 +81,8 @@ namespace parameter_data
     double m_KEDT2;
     double m_KEDT3;
     double m_KEDT4;
-    double m_XRFA1;
-    double m_XRFA2;
-    double m_XRFA3;
+    double m_XRFFWHMA;
+    double m_XRFFWHMB;
     double m_XRFT1;
     double m_XRFT2;
     double m_XRFT3;
@@ -140,9 +139,8 @@ namespace parameter_data
     j.at("KED_T2").get_to(i.m_KEDT2);
     j.at("KED_T3").get_to(i.m_KEDT3);
     j.at("KED_T4").get_to(i.m_KEDT4);
-    j.at("XRF_A1").get_to(i.m_XRFA1);
-    j.at("XRF_A2").get_to(i.m_XRFA2);
-    j.at("XRF_A3").get_to(i.m_XRFA3);
+    j.at("XRF_FWHM_A").get_to(i.m_XRFFWHMA);
+    j.at("XRF_FWHM_B").get_to(i.m_XRFFWHMB);
     j.at("XRF_T1").get_to(i.m_XRFT1);
     j.at("XRF_T2").get_to(i.m_XRFT2);
     j.at("XRF_T3").get_to(i.m_XRFT3);
@@ -205,9 +203,8 @@ namespace parameter_data
                         {"KED_T2", i.m_KEDT2},
                         {"KED_T3", i.m_KEDT3},
                         {"KED_T4", i.m_KEDT4},
-                        {"XRF_A1", i.m_XRFA1},
-                        {"XRF_A2", i.m_XRFA2},
-                        {"XRF_A3", i.m_XRFA3},
+                        {"XRF_FWHM_A", i.m_XRFFWHMA},
+                        {"XRF_FWHM_B", i.m_XRFFWHMB},
                         {"XRF_T1", i.m_XRFT1},
                         {"XRF_T2", i.m_XRFT2},
                         {"XRF_T3", i.m_XRFT3},
